@@ -69,6 +69,9 @@ middleware.js       # Markdown negotiation + AI-crawler sightings
 .well-known/        # mcp.json server card, mcp-registry-auth key
 server.json         # The official MCP registry entry
 scripts/agent-check.py      # Agent-readiness check: python3 scripts/agent-check.py https://universalagents.ai
+public-brain.txt            # The ua-brain files the site's agent may read (whole files, each line public)
+brain/                      # Their copy + manifest.json (source commit, sha256), served at /brain/<path>
+scripts/sync-public-brain.mjs  # Refreshes brain/ from ua-brain: UA_BRAIN=~/Developer/ua-brain node scripts/sync-public-brain.mjs
 assets/fonts/, assets/svg/, assets/video/
 ```
 
