@@ -21,6 +21,10 @@
   ],
   "rewrites": [
     {
+      "source": "/scorecard",
+      "destination": "/scorecard.html"
+    },
+    {
       "source": "/mcp",
       "destination": "/api/mcp"
     },
@@ -129,6 +133,10 @@
   "functions": {
     "api/mcp.mjs": {
       "includeFiles": "{llms.txt,views/card.html}"
+    },
+    "api/scorecard.py": {
+      "includeFiles": "scripts/**",
+      "maxDuration": 60
     }
   },
   "crons": [

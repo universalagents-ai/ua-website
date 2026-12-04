@@ -32,6 +32,10 @@ A daily job deletes sightings older than 35 days. It also publishes a summary of
 
 Each such request also writes one line to the runtime log: the user-agent token, the platform, the content group, the path and the time.
 
+## The agent-readiness scorecard
+
+When you enter an address at https://universalagents.ai/scorecard, our server fetches that site's public pages the way AI agents do and shows you the result. We don't store the address or the result. One line goes to the runtime log: how many checks ran and how long they took.
+
 ## Calls to our MCP server
 
 Our MCP server at https://universalagents.ai/mcp answers questions about Universal Agents. Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time. The arguments of a call are never logged. We keep the line to see which tools are called, by which clients, and whether they work.
