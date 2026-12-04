@@ -19,10 +19,6 @@
       "sha256": "d9416dcde8ae8976241e084bc6461bb23876d858c1919f3024eabf6e8fee35ec"
     },
     {
-      "path": "public/team.md",
-      "sha256": "82f2b71495df81eac1ec01a0cd033609c580ebdb9ea6c3d4ace915c4fb5c4831"
-    },
-    {
       "path": "public/data-and-trust.md",
       "sha256": "d63961d85dcf44c946283590a16bdd4df8ea8927737f7c2dfe704465183b3445"
     },

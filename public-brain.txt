@@ -8,6 +8,5 @@ public/README.md
 public/what-we-do.md
 public/agent-sprint.md
 public/interplay.md
-public/team.md
 public/data-and-trust.md
 public/faq.md
