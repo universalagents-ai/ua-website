@@ -3,4 +3,11 @@
 # the team on /trust, no delivery method, no price beyond the published ones, no unsourced claim.
 # A file that mixes public and private stays off until it is split in the brain.
 # After editing: node scripts/sync-public-brain.mjs, then commit brain/ with this file.
-# DRAFT: waiting on Stu's approval.
+# DRAFT: synced from ua-brain#829 (not merged); re-sync from main once it is.
+public/README.md
+public/what-we-do.md
+public/agent-sprint.md
+public/interplay.md
+public/team.md
+public/data-and-trust.md
+public/faq.md

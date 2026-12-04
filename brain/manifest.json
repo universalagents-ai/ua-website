@@ -1,5 +1,34 @@
 {
   "source": "universalagents-ai/ua-brain",
-  "commit": "24a637793db6665f9ec3e866b9efa40d1025afdb",
-  "files": []
+  "commit": "0ad1357ad1ff59d76a9b4ce00f7c34d891a3cab5",
+  "files": [
+    {
+      "path": "public/README.md",
+      "sha256": "f5962e0241be6f4d6c44145d7fac903bd298fcf9f9d59f535be18a499ff6eb62"
+    },
+    {
+      "path": "public/what-we-do.md",
+      "sha256": "14a94a2378b76eb79722e91016a6d0e9668a55c1b3af155c863df7bff1aa595f"
+    },
+    {
+      "path": "public/agent-sprint.md",
+      "sha256": "b702a60995102448bdedc17c22e8ecf9183f8d5ad8b6cb83424e3a21fc2dd40f"
+    },
+    {
+      "path": "public/interplay.md",
+      "sha256": "d9416dcde8ae8976241e084bc6461bb23876d858c1919f3024eabf6e8fee35ec"
+    },
+    {
+      "path": "public/team.md",
+      "sha256": "82f2b71495df81eac1ec01a0cd033609c580ebdb9ea6c3d4ace915c4fb5c4831"
+    },
+    {
+      "path": "public/data-and-trust.md",
+      "sha256": "d63961d85dcf44c946283590a16bdd4df8ea8927737f7c2dfe704465183b3445"
+    },
+    {
+      "path": "public/faq.md",
+      "sha256": "d7bcb8207fb875cd2f487ca35e2e9c6052fa6b38a59b1650fe0b8a718503ae89"
+    }
+  ]
 }
