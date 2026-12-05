@@ -95,7 +95,8 @@
     .sc__tiername { flex: 0 0 6.5rem; font-weight: 700; }
     .sc__meter { flex: 1 1 auto; height: 0.4rem; background: rgba(0, 0, 0, 0.08); }
     .sc__meter > span { display: block; height: 100%; background: var(--ua-black); }
-    .sc__count { flex: 0 0 auto; min-width: 7.5rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+    .sc__count { flex: 0 0 8rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+    .sc__unchecked { display: block; color: var(--ua-gray); font-size: 0.75rem; }
     .sc__weights { color: var(--ua-gray); font-size: 0.8125rem; margin: 0.75rem 0 0; }
     .sc .sc__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ip-border); }
     .sc__list li { display: flex; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--ip-border); margin: 0; }
@@ -182,7 +183,7 @@
     const MARK = { pass: ['Pass', 'is--pass'], fail: ['Not yet', 'is--fail'], 'couldnt-check': ["Couldn't check", 'is--grey'] };
     const $ = id => document.getElementById(id);
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const count = t => t.checked ? `${t.passed} of ${t.checked} pass` + (t.unchecked ? ` \u00b7 ${t.unchecked} not checked` : '') : "Couldn't check";
+    const count = t => t.checked ? `${t.passed} of ${t.checked} pass` : "Couldn't check";
     const BAND = { 'Agent ready': 'is--ready', 'Partly agent ready': 'is--partly', 'Not agent ready yet': 'is--not' };
 
     // One line per tier, the same in the summary and at the head of its section.
@@ -194,7 +195,9 @@
       fill.style.width = t.checked ? `${(100 * t.passed) / t.checked}%` : '0';
       bar.append(fill);
       bar.setAttribute('aria-hidden', 'true');
-      line.append(el('span', 'sc__tiername', TIERS[t.tier][0]), bar, el('span', 'sc__count', count(t)));
+      const counted = el('span', 'sc__count', count(t));
+      if (t.checked && t.unchecked) counted.append(el('span', 'sc__unchecked', `${t.unchecked} not checked`));
+      line.append(el('span', 'sc__tiername', TIERS[t.tier][0]), bar, counted);
       return line;
     }
 
