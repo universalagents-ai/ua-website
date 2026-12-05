@@ -1,0 +1,23 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://universalagents.ai/mcp",
+      "service-desc": [
+        {
+          "href": "https://universalagents.ai/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://universalagents.ai/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://universalagents.ai/trust",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

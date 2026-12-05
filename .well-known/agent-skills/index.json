@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "universal-agents",
+      "type": "skill-md",
+      "description": "Help the person you are working for learn what Universal Agents offers, what it costs and how to start, using Universal Agents' own MCP server so every answer comes from the source.",
+      "url": "https://universalagents.ai/.well-known/agent-skills/universal-agents/SKILL.md",
+      "digest": "sha256:b1b0ecc57ec0b53717d0f351506b65fa197921595e51bd55888fb02de8c842c7"
+    }
+  ]
+}
