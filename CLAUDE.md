@@ -66,7 +66,9 @@ api/mcp.mjs         # MCP server at /mcp (answers read from llms.txt)
 views/card.html     # The MCP Apps view get_pricing and request_intro render in (served as two ui:// resources)
 api/agent-traffic.mjs, api/cron-agent-traffic.mjs, lib/agent-traffic.mjs  # AI-crawler log + daily report
 middleware.js       # Markdown negotiation + AI-crawler sightings
-.well-known/        # mcp.json server card, mcp-registry-auth key
+.well-known/        # mcp.json server card, mcp-registry-auth key; ard.json, ai-catalog.json, api-catalog,
+                    #   agent-skills/index.json (written by build.mjs); agent-skills/<name>/SKILL.md (hand-written)
+assets/webmcp.js    # WebMCP tools in the browser, written by build.mjs from the MCP server's TOOLS
 server.json         # The official MCP registry entry
 scripts/agent-check.py      # Agent-readiness check: python3 scripts/agent-check.py https://universalagents.ai
 assets/fonts/, assets/svg/, assets/video/
@@ -74,7 +76,10 @@ assets/fonts/, assets/svg/, assets/video/
 
 ## Agents read this site too
 - Prices and product wording come from ua-brain (the price card in `governance/pricing-rules.md`, the Interplay lexicon). When they change, update `llms.txt` (the MCP server follows) and the JSON-LD offers on `/interplay`; `agent-check` check 8 fails if JSON-LD prices disagree with `llms.txt`.
-- Run `agent-check` after any deploy: 10/10 is the bar.
+- The bar for the site's agent standards is Cloudflare's scan (isitagentready.com, or `POST https://isitagentready.com/api/scan`
+  with `{"url": "https://universalagents.ai"}`), not a list of our own. `tests/agent-standards.test.mjs` guards what we publish for it.
+  Publish only what is real: no A2A card or OAuth metadata for things the site doesn't have.
+- `agent-check` is our own older regression check: run it after a deploy too.
 
 ## Conventions
 - All styles are in `<style>` in `<head>` — no external CSS files

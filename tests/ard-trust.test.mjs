@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import handler, { TRUST } from '../api/mcp.mjs';
-import { ARD, DID_DOCUMENT, trustHtml, trustMarkdown } from '../lib/trust.mjs';
+import { AI_CATALOG, API_CATALOG, ARD, DID_DOCUMENT, trustHtml, trustMarkdown } from '../lib/trust.mjs';
 
 const root = new URL('../', import.meta.url);
 const path = file => fileURLToPath(new URL(file, root));
@@ -101,6 +101,8 @@ test('the entry\'s trustManifest: did:web on the URN\'s domain, the accountable 
 test('node build.mjs writes ard.json, the card\'s trust block and /trust; each is stale-checked against its generator', () => {
   assert.deepEqual(json('.well-known/ard.json'), ARD, '.well-known/ard.json is stale: run node build.mjs');
   assert.deepEqual(json('.well-known/did.json'), DID_DOCUMENT, '.well-known/did.json is stale: run node build.mjs');
+  assert.deepEqual(json('.well-known/ai-catalog.json'), AI_CATALOG, '.well-known/ai-catalog.json is stale: run node build.mjs');
+  assert.deepEqual(json('.well-known/api-catalog'), API_CATALOG, '.well-known/api-catalog is stale: run node build.mjs');
   assert.deepEqual(json('.well-known/mcp.json').trust, TRUST, 'the card\'s trust block is stale: run node build.mjs');
   assert.equal(read('trust.md'), trustMarkdown(), 'trust.md is stale: run node build.mjs');
   assert.ok(read('trust.html').includes(trustHtml()), 'trust.html is stale: run node build.mjs');
@@ -175,7 +177,7 @@ test('the server card documents provenance and agent_may as a versioned field se
 
 test('no name is typed anywhere but provenance.json: every other file that carries one is generated from it', () => {
   // The generated files are stale-checked above, so a name in them came from provenance.json.
-  const GENERATED = ['.well-known/mcp.json', '.well-known/ard.json', 'trust.html', 'trust.md'];
+  const GENERATED = ['.well-known/mcp.json', '.well-known/ard.json', '.well-known/ai-catalog.json', 'trust.html', 'trust.md'];
   const SKIP = new Set(['node_modules', '.git', '.vercel', 'assets', 'tests', 'provenance.json', 'LAP-HANDOVER.md', '.lap-prompt.md', ...GENERATED]);
   const files = [];
   const walk = dir => readdirSync(path(dir || '.')).forEach(name => {
