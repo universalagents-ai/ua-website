@@ -22,6 +22,7 @@ check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 
 PER_FETCH = 8  # seconds; the check's own 20 is for a person at a terminal, not a page waiting
+BUDGET = 45  # seconds for the whole run: under the function's 60 (vercel.json), with room to reply
 MAX_BODY = 2_000
 
 _resolve = socket.getaddrinfo
@@ -84,17 +85,16 @@ class handler(BaseHTTPRequestHandler):
             return self.reply(422, {"error": "We can't reach that address on the public internet."})
         started = time.time()
         try:
-            results = check.check_site(site)
+            results = check.check_site(site, budget=BUDGET)
         except Exception as e:  # a check that breaks on an odd site must not take the page down
             print(json.dumps({"evt": "scorecard-error", "error": type(e).__name__}))
             return self.reply(502, {"error": "The check stopped partway on that site. Try again, or try another address."})
-        rows = [{"name": n, "verdict": v, "detail": d} for n, v, d in results]
+        rows = [{"name": n, "tier": check.tier(n), "verdict": v, "detail": d} for n, v, d in results]
         print(json.dumps({"evt": "scorecard", "checks": len(rows), "ms": int((time.time() - started) * 1000)}))
         return self.reply(200, {
             "site": site,
             "results": rows,
-            "passed": sum(r["verdict"] == check.PASS for r in rows),
-            "total": len(rows),
+            "tiers": check.tier_summary(results),
         })
 
     def do_GET(self):

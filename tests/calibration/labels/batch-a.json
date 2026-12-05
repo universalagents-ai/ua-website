@@ -1,0 +1,546 @@
+{
+ "labelled": "2026-12-04",
+ "by": "hand label, batch A",
+ "sites": {
+  "https://universalagents.ai": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt 200: 'User-agent: * / Allow: /'. All 5 bot UAs and the browser got 200 text/html, the same 164,822-byte page."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML with scripts/styles stripped holds about 926 words of page text ('Help every business become an agent... Introducing Agent Sprint')."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description is vague ('We empower people through agents.'), but llms.txt's > line says it: 'Universal Agents builds Interplay for independent creative agencies: your agency's living library and playbook'."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "llms.txt '## Pricing': 'Paid pilot: $24\u201328K for 8 to 10 weeks', then '$12\u201318K per month', licensing '$4\u20137K per month'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page and llms.txt carry mailto:hello@universalagents.ai ('Email us to book an intro call')."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Universal Agents' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "pass",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/markdown starting '# Universal Agents'."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Universal Agents', url 'https://universalagents.ai/'."
+   },
+   "4": {
+    "verdict": "pass",
+    "evidence": "/.well-known/mcp.json url https://universalagents.ai/mcp; initialize returned 200 JSON-RPC result (serverInfo universal-agents 1.4.0); tools/list gave 4 tools (about_universal_agents, get_pricing, answer_faq, request_intro)."
+   },
+   "10": {
+    "verdict": "pass",
+    "evidence": "Registry search ai.universalagents lists ai.universalagents/universal-agents (1.1.0\u20131.4.0) with remote https://universalagents.ai/mcp."
+   },
+   "11": {
+    "verdict": "unlabelled",
+    "evidence": "MCP endpoint exists; tool-description review is not hand-labelled."
+   },
+   "12": {
+    "verdict": "unlabelled",
+    "evidence": "/.well-known/ard.json returned 200 application/json with an entries list; validity needs the official tester."
+   },
+   "9": {
+    "verdict": "pass",
+    "evidence": "/.well-known/agent-traffic.json 200 application/json, 'updated': '2026-12-04T06:33:42.880Z' (today)."
+   }
+  },
+  "https://example.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt 404 (no rules); all 5 bot UAs and the browser got 200 text/html, the same 577-byte page."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML is static with no scripts; all of the page's text is there, but it is only about 25 words ('This domain is for use in documentation examples...')."
+   },
+   "6": {
+    "verdict": "fail",
+    "evidence": "No meta description or og:description; /llms.txt is 404."
+   },
+   "3": {
+    "verdict": "fail",
+    "evidence": "No llms.txt, no pricing link, no price or pricing statement on the page."
+   },
+   "5": {
+    "verdict": "fail",
+    "evidence": "The only link is 'Learn more' to iana.org; no contact, sign-up or email link."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt returned 404 text/html."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "Accept: text/markdown returned 200 text/html (the same HTML page)."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "No JSON-LD on the home page, and it has no same-site links."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint advertised: /.well-known/mcp.json 404, no llms.txt, nothing in page text."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (text/html)."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://stripe.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt '*' group disallows only /bitcoin/refund, /sources/*, /handoff etc., nothing at /. All 5 bot UAs and the browser got 200 text/html at https://stripe.com/en-ca (same 732,512 bytes)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 2,000 words ('Financial infrastructure to grow your revenue. Accept payments...')."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models and manage money movement.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home page links /en-ca/pricing, which says '2.9% + CA$0.30 per successful transaction for domestic cards'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page has 'Start now', 'Get started' and 'Contact sales' links."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Stripe' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Stripe', url 'https://stripe.com/'."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint advertised: /.well-known/mcp.json 404 (HTML not-found page), no MCP URL in llms.txt or home page."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (HTML not-found page)."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://vercel.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt '*' group: 'Disallow:' (empty) plus /api/, /oauth etc., nothing at /. All 5 bot UAs and the browser got 200 text/html, same 603,290 bytes."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 550 words (nav plus 'Agentic Infrastructure' sections)."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description is vague ('The autonomous stack for every app and agent.'), but llms.txt's > line: 'Vercel is the agentic infrastructure company... the platform where humans and AI agents build, deploy and run software together.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "llms.txt: 'Hobby: Free plan... Pro: A $20 monthly platform fee with one deploying seat and $20 of usage credit'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page has 'Get a Demo', /signup and /contact/sales links."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Vercel' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "pass",
+    "evidence": "Accept: text/markdown returned 200 text/markdown (front matter 'title: Vercel ...')."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Vercel Inc.', url 'https://vercel.com/'."
+   },
+   "4": {
+    "verdict": "pass",
+    "evidence": "llms.txt advertises Vercel MCP at https://mcp.vercel.com; anonymous initialize got 401 'No authorization provided' (OAuth required), so no tools listed. [Rubric amendment, 4 Dec: an endpoint that answers with the MCP spec's OAuth sign-in passes; was fail.]"
+   },
+   "10": {
+    "verdict": "pass",
+    "evidence": "Registry search com.vercel lists com.vercel/vercel-mcp with remote https://mcp.vercel.com."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "MCP endpoint advertised; not hand-labelled. [Rubric amendment, 4 Dec: tools behind sign-in can't be scanned from outside; was unlabelled.]"
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (text/plain 'Not Found')."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://cloudflare.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt '*': Allow: /, and explicit GPTBot, ChatGPT-User, PerplexityBot groups with Allow: /. All 5 bot UAs and the browser got 200 text/html at www.cloudflare.com (same page)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 1,170 words of page text."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description is vague ('Welcome to Cloudflare - Powering the next generation of applications'), but llms.txt's > line: 'Cloudflare is a global cloud connectivity company... unified platform spanning developer infrastructure, application security, Zero Trust / SASE and network services'."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "llms.txt '## Pricing': 'Free, Pro, Business, and Contract domain plans', 'Usage-based pricing for Workers...'; home page links /plans."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page has 'Contact sales', 'Start building' and 'Register' links."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Cloudflare' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "pass",
+    "evidence": "Accept: text/markdown returned 200 text/markdown with front matter 'title: \"Cloudflare - Global Serverless Platform\"'."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Cloudflare', url 'https://www.cloudflare.com'."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "/.well-known/mcp.json names transport url https://www.cloudflare.com/.well-known/webmcp.json; POST initialize returned that static JSON ('spec': 'webmcp/0.1'), not a JSON-RPC result."
+   },
+   "10": {
+    "verdict": "fail",
+    "evidence": "Registry search com.cloudflare lists com.cloudflare.mcp/mcp with *.mcp.cloudflare.com remotes only, not the advertised webmcp.json URL."
+   },
+   "11": {
+    "verdict": "unlabelled",
+    "evidence": "An MCP URL is advertised; not hand-labelled."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (text/plain 'not found')."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://supabase.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt 'User-agent: * / Allow: /'. All 5 bot UAs and the browser got 200 text/html, same 1,355,207 bytes."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 1,440 words of page text."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home page links /pricing, which shows 'Additional from $10/mo' and '$0.00325 per MAU'; meta description also says 'Start for free'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page has 'Start your project' and 'Sign in' links."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Supabase Docs'."
+   },
+   "2b": {
+    "verdict": "pass",
+    "evidence": "Accept: text/markdown returned 200 text/markdown starting '# Supabase'."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Supabase', url 'https://supabase.com'."
+   },
+   "4": {
+    "verdict": "pass",
+    "evidence": "llms.txt advertises https://mcp.supabase.com/mcp ('OAuth-protected'); anonymous initialize got 401 'No access token provided', so no tools listed. [Rubric amendment, 4 Dec: an endpoint that answers with the MCP spec's OAuth sign-in passes; was fail.]"
+   },
+   "10": {
+    "verdict": "pass",
+    "evidence": "Registry search com.supabase lists com.supabase/mcp with remote https://mcp.supabase.com/mcp."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "MCP endpoint advertised; not hand-labelled. [Rubric amendment, 4 Dec: tools behind sign-in can't be scanned from outside; was unlabelled.]"
+   },
+   "12": {
+    "verdict": "unlabelled",
+    "evidence": "/.well-known/ard.json returned 200 application/json ('specVersion': '1.0', an MCP server entry); validity needs the official tester."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404 (HTML page)."
+   }
+  },
+  "https://linear.app": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt '*' disallows only /api/ and /cdn-cgi/. All 5 bot UAs and the browser got 200 text/html (about 1.27 MB, same title)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 1,620 words ('The product development system for teams and agents...')."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "llms.txt > line: 'Linear is a purpose-built tool for planning and building products... Streamline issues, projects, and product roadmaps.' (meta: 'Purpose-built for planning and building products with AI agents.')"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "llms.txt: 'Pricing: Use Linear for free with your whole team. Upgrade to enable unlimited issues...'; home links /pricing."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page has 'Sign up' and 'Contact' links; llms.txt lists 'Talk to sales... request a demo'."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Linear' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "pass",
+    "evidence": "Accept: text/markdown returned 200 text/markdown ('# The product development s...')."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "No JSON-LD on the home page; /homepage, /customers, /now have none and /pricing has only WebPage/SoftwareApplication/Offer, no Organization."
+   },
+   "4": {
+    "verdict": "pass",
+    "evidence": "llms.txt advertises https://mcp.linear.app/mcp; anonymous initialize got 401 with 'WWW-Authenticate: Bearer realm=\"OAuth\"', so no tools listed. [Rubric amendment, 4 Dec: an endpoint that answers with the MCP spec's OAuth sign-in passes; was fail.]"
+   },
+   "10": {
+    "verdict": "pass",
+    "evidence": "Registry search app.linear lists app.linear/linear with remote https://mcp.linear.app/mcp."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "MCP endpoint advertised; not hand-labelled. [Rubric amendment, 4 Dec: tools behind sign-in can't be scanned from outside; was unlabelled.]"
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (HTML page)."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://www.anthropic.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt 'User-Agent: * / Allow: /'. All 5 bot UAs and the browser got 200 text/html, same 179,617 bytes."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 317 words ('AI research and products that put safety at the frontier...')."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "evidence": "/llms.txt 404; home page has no pricing link and no price figure (only '40% less to run' comparisons)."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page has 'Try Claude' links to https://claude.ai/ (sign-up/trial); no contact link found."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt returned 404 text/html."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Anthropic', url 'https://www.anthropic.com'."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint advertised: /.well-known/mcp.json 404, no llms.txt, no MCP URL in page text."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (HTML page)."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://github.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt has a group for GPTBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot (and others) with path-specific disallows only, nothing at /. All 5 bot UAs and the browser got 200 text/html (~539 KB)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 1,230 words of page text."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Join the world's most widely adopted, AI-powered developer platform where millions of developers... build software'; llms.txt > line: 'GitHub is a developer platform for building, shipping, and maintaining software'."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home page links /pricing, which shows 'Free $0 USD', 'Team $4 USD per user / month', '$21 USD per user / month'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page header has a Sign up link (/signup?ref_cta=Sign+up...)."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# GitHub' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "Accept: text/markdown returned 406 text/html."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "No JSON-LD on the home page; /login, /platform have none, /features/copilot has only FAQPage."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint advertised: llms.txt links the github-mcp-server repository and docs pages, but no endpoint URL; /.well-known/mcp.json 404."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (JSON 'Not Found')."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  },
+  "https://www.shopify.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt '*' group has path-specific disallows only (GoogleDocs alone is blocked from /). All 5 bot UAs and the browser got 200 text/html, same 707,156 bytes."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts/styles holds about 1,160 words of page text."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "llms.txt > line: 'Shopify is the leading commerce platform for starting, running, and growing a business... selling online, in person, on marketplaces'; meta description also mentions ecommerce software."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "llms.txt: 'Free trial: Try Shopify for free, then keep building for $1/month for 3 months.'; home links /pricing."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links https://admin.shopify.com/signup (paid_trial_experience); llms.txt links /free-trial."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt 200 text/plain, starts '# Shopify' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "No JSON-LD on the home page; first same-site links (locale homes /ar, /au, /at, /bd) and /pricing, /about have none."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint advertised: llms.txt says /catalog/agents.md 'gives coding agents the MCP endpoint' but names no endpoint URL itself; /.well-known/mcp.json 404."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "/.well-known/ard.json returned 404 (text/plain 'Not found')."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "/.well-known/agent-traffic.json returned 404."
+   }
+  }
+ }
+}

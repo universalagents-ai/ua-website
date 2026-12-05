@@ -2,20 +2,26 @@
 """Agent-readiness check: can an AI agent landing cold use this site?
 
 Fetches a site the way AI agents do and reports each check as
-pass, fail, or couldnt-check. An unrunnable check never passes.
+pass, fail, or couldnt-check. An unrunnable check never passes, and a check
+that cannot tell from outside says couldnt-check rather than guess.
 
-Checks 1-5: can an agent use the site cold. Checks 6-8 (numbered 8-10 in the
-roadmap): structured data, a published agent-traffic report, an MCP registry listing.
-Check 11: the MCP server's instructions, tools and replies carry no hidden instructions,
-invisible Unicode or terminal controls. Check 12: /.well-known/ard.json passes the official
-ARD conformance tester (vendored in scripts/vendor/ard-conformance/) with no errors or warnings,
-and /.well-known/did.json has the manifest's identity as its id.
+The checks sit in three tiers (TIERS below), so a business that has the essentials
+is not marked down for frontier standards it does not need yet:
+  Essentials: 1 agents get in, 2c words without JavaScript, 6 says what you do,
+              3 how pricing works, 5 a next step.
+  Better:     2a llms.txt, 2b markdown on request, 8 structured data.
+  Frontier:   4 an MCP server that answers, 10 listed in the MCP registry, 11 no hidden
+              instructions from that server, 12 an ARD manifest that passes the official
+              tester (vendored in scripts/vendor/ard-conformance/) with a matching did.json,
+              and 9 a public agent-traffic report (our own practice, not a standard).
 
 Usage: python3 scripts/agent-check.py [https://universalagents.ai ...]
 Exit:  0 all pass · 1 any fail · 2 no fail, but something couldn't be checked
 Stdlib only, to match the site's no-npm stance.
 """
+import contextvars
 import html
+import time
 import json
 import os
 import re
@@ -25,26 +31,60 @@ import tempfile
 import urllib.error
 import urllib.request
 import urllib.robotparser
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urljoin, urlparse
 
-AGENTS = {
+# The agents check 1 visits as. robots.txt is read for each of them.
+BOTS = {
     "ClaudeBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
     "Claude-User": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)",
     "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.1; +https://openai.com/gptbot)",
     "ChatGPT-User": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ChatGPT-User/1.0; +https://openai.com/bot)",
     "PerplexityBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
-    "plain-http": "Python-urllib/3",
 }
+# A browser is check 1's control: if the site turns a browser away too, it is screening our
+# server, not agents, and we cannot see what a real agent gets.
+AGENTS = {**BOTS,
+          "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          "plain-http": "Python-urllib/3"}
 CHALLENGE = re.compile(r"Attention Required|Just a moment\.\.\.|cf-chl|challenge-platform|captcha", re.I)
 # A price is an amount per something; a bare figure ("$490 million invested") is not a price.
-PRICE = re.compile(r"[$€£]\s?\d[\d,.]*\s?[kK]?(?:\s?[–-]\s?[$€£]?\d[\d,.]*\s?[kK]?)?\s*(?:/|per|a|an|each|for)\s*(?:\d+\s*(?:to|–|-)\s*)?\d*\s*(?:month|mo|year|yr|seat|user|call|credit|weeks?)\b", re.I)
+PRICE = re.compile(r"[$€£]\s?\d[\d,.]*\s?[kK]?(?:\s?[–-]\s?[$€£]?\d[\d,.]*\s?[kK]?)?\s*(?:/|per|a|an|each|for)\s*(?:\d+\s*(?:to|–|-)\s*)?\d*\s*(?:month|mo|year|yr|seat|user|member|call|credit|weeks?|hour|hr|day|night|person|guest|project|session|visit|license|licence)\b"
+                   r"|[$€£]\s?\d[\d,.]*\s?(?:USD|CAD|AUD|NZD|GBP|EUR)?\s+(?:total|in total)\b"
+                   r"|\b(?:from|starting at|plans? from)\s+[$€£]\s?\d[\d,.]*(?![\d,.])(?!\s*(?:million|billion|bn|m)\b)", re.I)
+# No figure, but the site says how pricing works: an agent can still tell its person what to expect.
+PRICING_HOW = re.compile(r"(?:pric(?:e|es|ing)|fees?|rates?|quotes?)\s+(?:is\s+|are\s+)?(?:available\s+)?(?:on|upon|by)\s+request"
+                         r"|(?:request|get|ask for|book)\s+(?:a\s+|your\s+)?(?:free\s+|custom\s+|tailored\s+)?(?:quote|proposal|estimate)"
+                         r"|contact\s+(?:us\s+|sales\s+|our team\s+)?(?:for|about)\s+(?:a\s+)?(?:pricing|prices|quote|fees)"
+                         r"|(?:custom|bespoke|tailored|enterprise)\s+pricing|pricing\s+(?:is\s+)?based\s+on|free\s+(?:to use|forever|plan|tier)", re.I)
+# A link on the page (an <a>, not a stylesheet) to a pricing page.
+PRICING_LINK = re.compile(r'<a\b[^>]*href="([^"#]*(?:pricing|plans|prices|fees|rates|tarif)[^"#.]*(?:\.html?)?/?)"', re.I)
 MCP = re.compile(r"https?://(?:mcp\.[^\s)\"'<>]+|[^\s)\"'<>]+/mcp/?)(?=[\s)\"'<>]|$)", re.I)
 NEXT_STEP = re.compile(r"\]\((mailto:[^)]+|https?://[^)]*(book|demo|contact|trial|sign-?up|get-started|calendly|cal\.com)[^)]*)\)", re.I)
+# The same on the page itself: a link an agent can hand its person.
+# The word must start a path part ("/book-a-demo", "?contact"), so "wikibooks.org" is not "book".
+NEXT_HREF = re.compile(r'href="(mailto:[^"]+|tel:[^"]+|[^"#]*(?:calendly\.com|cal\.com)[^"#]*|[^"#]*[/?=_-](?:book|demo|contact|trial|sign-?up|signup|register|get-started|'
+                       r'join|quote|enquir|inquir|appointment|reserv|talk-to)[^"#]*)"', re.I)
+# An empty element a script framework fills in: the page is a shell until JavaScript runs.
+SHELL = re.compile(r'<div[^>]+id="(?:root|app|__next|__nuxt|___gatsby|svelte)"[^>]*>\s*</div>|<app-root[^>]*>\s*</app-root>', re.I)
+# A link whose words are a next step ("Try Claude", "Talk to sales"), wherever it points.
+NEXT_TEXT = re.compile(r'<a\b[^>]*href="([^"#][^"]*)"[^>]*>(?:(?!</a>).){0,200}?\b(contact|book|demo|try|get started|sign ?up|start (?:free|now|your)|'
+                       r'talk to|get in touch|enquire|inquire|buy|shop now|subscribe|join|request a)\b', re.I | re.S)
+SUMMARY_META = re.compile(r'<meta[^>]+(?:name="description"|property="og:description")[^>]*>', re.I)
 MIN_WORDS = 150
 # Announce ourselves so the site's agent-traffic log can leave our fake agents out.
 SELF = {"X-Agent-Check": "ua-agent-check"}
 
 PASS, FAIL, GREY = "pass", "fail", "couldnt-check"
+
+# Each check's tier, by the id at the start of its name. Essentials are what any business needs.
+TIERS = {"1": "essentials", "2c": "essentials", "6": "essentials", "3": "essentials", "5": "essentials",
+         "2a": "better", "2b": "better", "8": "better",
+         "4": "frontier", "10": "frontier", "11": "frontier", "12": "frontier", "9": "frontier"}
+
+
+def tier(name):
+    return TIERS[name.split(" ")[0]]
 
 
 class _FollowAll(urllib.request.HTTPRedirectHandler):
@@ -60,11 +100,45 @@ class _FollowAll(urllib.request.HTTPRedirectHandler):
 
 urllib.request.install_opener(urllib.request.build_opener(_FollowAll))
 
-def fetch(url, agent="ClaudeBot", accept="*/*"):
-    """Return (status, content_type, body) or (None, None, error-text)."""
+# A run's deadline (check_site's budget). Past it, every fetch answers "ran out of time" at once, so
+# the checks still to come say couldnt-check and the run returns inside its caller's limit.
+_deadline = contextvars.ContextVar("deadline", default=None)
+OUT_OF_TIME = "ran out of time"
+
+
+def time_left(cap=20):
+    d = _deadline.get()
+    return cap if d is None else min(cap, d - time.time())
+
+
+def parallel(fn, items):
+    """fn over items on threads, each carrying the run's deadline. Results in order."""
+    contexts = [contextvars.copy_context() for _ in items]  # copied here, where the deadline is set
+    with ThreadPoolExecutor(max(1, len(items))) as pool:
+        return list(pool.map(lambda pair: pair[0].run(fn, pair[1]), zip(contexts, items)))
+
+
+def visit(url, agent="ClaudeBot", accept="*/*"):
+    """Return (status, content_type, body, landed_url) or (None, None, error-text, None)."""
+    if time_left() <= 0:
+        return None, None, OUT_OF_TIME, None
     req = urllib.request.Request(url, headers={"User-Agent": AGENTS[agent], "Accept": accept, **SELF})
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.urlopen(req, timeout=time_left()) as r:
+            return r.status, r.headers.get("Content-Type", ""), r.read(2_000_000).decode("utf-8", "replace"), r.geturl()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Content-Type", ""), e.read(200_000).decode("utf-8", "replace"), e.geturl()
+    except Exception as e:  # network, TLS, timeout
+        return None, None, str(e), None
+
+
+def fetch(url, agent="ClaudeBot", accept="*/*"):
+    """Return (status, content_type, body) or (None, None, error-text)."""
+    if time_left() <= 0:
+        return None, None, OUT_OF_TIME
+    req = urllib.request.Request(url, headers={"User-Agent": AGENTS[agent], "Accept": accept, **SELF})
+    try:
+        with urllib.request.urlopen(req, timeout=time_left()) as r:
             return r.status, r.headers.get("Content-Type", ""), r.read(2_000_000).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.headers.get("Content-Type", ""), e.read(200_000).decode("utf-8", "replace")
@@ -72,22 +146,16 @@ def fetch(url, agent="ClaudeBot", accept="*/*"):
         return None, None, str(e)
 
 
-def final_url(url, agent):
-    """Where a fetch actually lands after redirects, or None if it failed."""
-    req = urllib.request.Request(url, headers={"User-Agent": AGENTS[agent], **SELF})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.geturl()
-    except Exception:
-        return None
-
 def mcp_rpc(url, session, payload):
     """POST one JSON-RPC message to an MCP endpoint. Returns (status, reply or None)."""
     headers = {"User-Agent": AGENTS["Claude-User"], "Content-Type": "application/json",
-               "Accept": "application/json, text/event-stream", **SELF, **session}
+               "Accept": "application/json, text/event-stream", **SELF,
+               **{k: v for k, v in session.items() if not k.startswith("__")}}
+    if time_left() <= 0:
+        raise TimeoutError(OUT_OF_TIME)
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.urlopen(req, timeout=time_left()) as r:
             if r.headers.get("Mcp-Session-Id"):
                 session["Mcp-Session-Id"] = r.headers["Mcp-Session-Id"]
             text = r.read(1_000_000).decode("utf-8", "replace")
@@ -98,6 +166,8 @@ def mcp_rpc(url, session, payload):
                 text = data[-1] if data else "null"
             return r.status, json.loads(text)
     except urllib.error.HTTPError as e:
+        if e.code == 401:
+            session["__auth"] = e.headers.get("WWW-Authenticate", "")
         return e.code, None
     except (ValueError, json.JSONDecodeError):
         return 200, None
@@ -119,6 +189,9 @@ def mcp_probe(url):
             "clientInfo": {"name": "ua-agent-check", "version": "1.0"}}})
     except Exception as e:  # network, TLS, timeout
         return GREY, f"{url} unreachable: {e}"
+    if status == 401 and "bearer" in session.get("__auth", "").lower():
+        # The MCP spec's own sign-in: the server answers, and an agent with its person's account can use it.
+        return PASS, f"{url} answers and asks the agent to sign in (OAuth), as the MCP spec sets out; its tools are behind the sign-in"
     if status in (401, 403):
         return GREY, f"{url} needs auth ({status}); tools not verifiable cold"
     if not (init or {}).get("result", {}).get("protocolVersion"):
@@ -195,6 +268,8 @@ def mcp_scan(url):
             "protocolVersion": "2025-06-18", "capabilities": {},
             "clientInfo": {"name": "ua-agent-check", "version": "1.0"}}})
         if not (init or {}).get("result"):
+            if session.get("__auth"):
+                return GREY, f"{url} asks for sign-in, so its tools can't be scanned from outside"
             return GREY, f"{url} did not answer initialize; nothing to scan (see 4)"
         mcp_rpc(url, session, {"jsonrpc": "2.0", "method": "notifications/initialized"})
         _, listed = mcp_rpc(url, session, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
@@ -321,6 +396,25 @@ def ld_prices(node, found=None):
     return found
 
 
+# Organization and its schema.org subtypes (Corporation, LocalBusiness and the shop, firm and
+# service types under it, NGO, the Organization-suffixed ones). A Brand or WebSite is not one.
+ORG_TYPES = re.compile(r"Organi[sz]ation|Corporation|LocalBusiness|OnlineBusiness|OnlineStore|Store|Restaurant|"
+                       r"ProfessionalService|LegalService|FinancialService|Attorney|Bank|Hotel|NGO|Consortium|Airline", re.I)
+
+
+def walk_ld(nodes):
+    """Every object inside JSON-LD nodes, nested ones too (a WebPage's publisher is an organisation)."""
+    out, stack = [], list(nodes)
+    while stack:
+        n = stack.pop()
+        if isinstance(n, dict):
+            out.append(n)
+            stack.extend(n.values())
+        elif isinstance(n, list):
+            stack.extend(n)
+    return out
+
+
 def reverse_dns(host):
     return ".".join(reversed(host.removeprefix("www.").split(".")))
 
@@ -329,37 +423,65 @@ def visible_text(page):
     return html.unescape(re.sub(r"<[^>]+>", " ", page))
 
 
-def check_site(base):
+def check_site(base, budget=None):
+    """Every check on one site. budget: seconds the whole run may take (the scorecard's function
+    has a hard limit); checks that would run past it say couldnt-check."""
+    token = _deadline.set(time.time() + budget if budget else None)
+    try:
+        return _check_site(base)
+    finally:
+        _deadline.reset(token)
+
+
+def _check_site(base):
     base = base.rstrip("/") + "/"
     results = []
 
     def record(name, verdict, detail):
         results.append((name, verdict, detail))
 
-    # 1. Get in — every agent gets a real page, and robots.txt lets it.
-    home, blocked, unreachable = None, [], []
-    for agent in AGENTS:
-        status, _, body = fetch(base, agent)
-        landed = final_url(base, agent)
+    # 1. Get in. robots.txt is the site's own word, so a block there is a fail. A page that turns our
+    #    test visit away is not proof: sites often check that a visit claiming to be ClaudeBot really
+    #    comes from Anthropic, and ours comes from our server. So that is couldnt-check, with why.
+    home, walled, turned_away, unreachable = None, [], [], []
+    for agent, (status, _, body, landed) in zip(BOTS, parallel(lambda a: visit(base, a), list(BOTS))):
         if status is None:
             unreachable.append(agent)
         elif landed and urlparse(landed).netloc.removeprefix("www.") != urlparse(base).netloc.removeprefix("www."):
-            blocked.append(f"{agent}=redirected to {urlparse(landed).netloc}")  # a login wall is not the site
+            walled.append(f"{agent} was sent to {urlparse(landed).netloc}")  # a login wall is not the site
         elif status >= 400 or CHALLENGE.search(body[:20000]):
-            blocked.append(f"{agent}={status}")
+            turned_away.append(agent)
         elif home is None:
             home = body
     rp = urllib.robotparser.RobotFileParser()
     r_status, _, r_body = fetch(urljoin(base, "robots.txt"))
+    robots_blocked = []
     if r_status == 200:
         rp.parse(r_body.splitlines())
-        blocked += [f"{a}=robots" for a in AGENTS if a != "plain-http" and not rp.can_fetch(a, base)]
-    if blocked:
-        record("1 get in", FAIL, "blocked: " + ", ".join(blocked))
+        robots_blocked = [a for a in BOTS if not rp.can_fetch(a, base)]
+    agents_got_it = home is not None
+    if home is None and not unreachable:
+        # The other checks are about what the page says, so they read a browser's copy when agents
+        # were refused one: "if an agent got in, would it understand you?" still has an answer.
+        b_status, _, b_body = fetch(base, "browser")
+        if b_status is not None and b_status < 400 and not CHALLENGE.search(b_body[:20000]):
+            home = b_body
+    if robots_blocked:
+        record("1 get in", FAIL, "robots.txt blocks " + ", ".join(robots_blocked))
+    elif walled:
+        record("1 get in", FAIL, "; ".join(walled))
+    elif turned_away:
+        if home is None:
+            record("1 get in", GREY, f"the site turned our test visits away, even as a browser, so it is screening our "
+                                     f"server, not agents; robots.txt allows {', '.join(BOTS)}")
+        else:
+            who = "other agents" if agents_got_it else "a browser"
+            record("1 get in", GREY, f"robots.txt allows them, and {who} got in, but our visits as {', '.join(turned_away)} "
+                                     f"were turned away. Real ones may be let in by address, or blocked: we can't tell from outside")
     elif unreachable:
         record("1 get in", GREY, "unreachable for: " + ", ".join(unreachable))
     else:
-        record("1 get in", PASS, f"{len(AGENTS)} agents got the page; robots.txt allows them")
+        record("1 get in", PASS, f"{len(BOTS)} agents got the page; robots.txt allows them")
 
     # 2. Understand it in one read — llms.txt, markdown pages, text without JavaScript.
     l_status, l_type, llms = fetch(urljoin(base, "llms.txt"))
@@ -382,68 +504,128 @@ def check_site(base):
         record("2c text without JS", GREY, "no agent got the page")
     else:
         words = len(visible_text(home).split())
-        record("2c text without JS", PASS if words >= MIN_WORDS else FAIL,
-               f"{words} words in the raw HTML (need {MIN_WORDS})")
+        scripts = sum(len(x) for x in re.findall(r"(?is)<script[^>]*>.*?</script>", home)) + 2000 * len(re.findall(r"(?i)<script[^>]+src=", home))
+        if words >= MIN_WORDS:
+            record("2c text without JS", PASS, f"{words} words in the raw HTML")
+        elif scripts > 5000 or SHELL.search(home):
+            record("2c text without JS", FAIL, f"only {words} words without JavaScript: the page is built by scripts an agent won't run")
+        else:
+            record("2c text without JS", PASS, f"a short page ({words} words), all of it in the HTML")
 
     # 3-5 read what an agent reads: llms.txt first, else the raw page.
     corpus = (llms if has_llms else "") + "\n" + (visible_text(home) if home else "")
-    if home is None and not has_llms:
-        for name in ("3 find the price", "4 use the product (MCP)", "5 next step"):
+    readable = home is not None or has_llms
+    if not readable:
+        for name in ("6 says what you do", "3 how pricing works", "5 next step"):
             record(name, GREY, "nothing readable to search")
-        return results
 
-    # 3. Find the price — as plain text an agent can quote.
-    m = PRICE.search(corpus)
-    record("3 find the price", PASS if m else FAIL, f"found '{m.group(0).strip()}'" if m else "no price in text")
+    if readable:
+        # 6. Says what you do: a one-line summary an agent can quote (llms.txt's summary line, or the
+        #    page's description). We can't judge if it is a good line without reading it as a person would.
+        summary = re.search(r"^>\s*(.+)$", llms, re.M) if has_llms else None
+        meta = None
+        for tag in SUMMARY_META.findall(home or ""):
+            content = re.search(r'content="([^"]*)"', tag)
+            if content and len(content.group(1).split()) >= 5:
+                meta = html.unescape(content.group(1)).strip()
+                break
+        if summary and len(summary.group(1).split()) >= 5:
+            record("6 says what you do", PASS, f"llms.txt: '{summary.group(1).strip()[:140]}'")
+        elif meta:
+            record("6 says what you do", PASS, f"page description: '{meta[:140]}'")
+        elif home is None:
+            record("6 says what you do", GREY, "no agent got the page, and llms.txt has no summary line")
+        else:
+            record("6 says what you do", FAIL, "no summary line in llms.txt and no page description of five words or more")
+
+        # 3. How pricing works: a price an agent can quote, on the page, in llms.txt or on a linked
+        #    pricing page; or, with no figure, a plain word on how pricing works ("quotes on request").
+        m = PRICE.search(corpus)
+        where = ""
+        pricing_text = ""
+        if not m:
+            page_links = [urljoin(base, h) for h in PRICING_LINK.findall(home or "")]
+            llms_links = [u for u in re.findall(r"\]\((https?://[^)\s]+)\)", llms if has_llms else "") if PRICING_LINK.search(f'href="{u}"')]
+            for u in [u for u in page_links + llms_links if urlparse(u).netloc.removeprefix("www.") == urlparse(base).netloc.removeprefix("www.")][:1]:
+                p_status, _, p_body = fetch(u)
+                if p_status == 200:
+                    pricing_text = visible_text(p_body)
+                    m = PRICE.search(pricing_text)
+                    where = f" on {urlparse(u).path or '/'}"
+        if m:
+            record("3 how pricing works", PASS, f"found '{m.group(0).strip()}'{where}")
+        else:
+            how = PRICING_HOW.search(corpus + "\n" + pricing_text)
+            if how:
+                record("3 how pricing works", PASS, f"no figure, but it says how pricing works: '{how.group(0).strip()}'")
+            else:
+                record("3 how pricing works", FAIL, "no price, and nothing on how pricing works" + (where and f" (looked{where} too)"))
 
     # 4. Use the product — an advertised MCP endpoint that actually answers.
     candidates = []
     wk_status, wk_type, wk_body = fetch(urljoin(base, ".well-known/mcp.json"))
     if wk_status == 200 and "json" in (wk_type or ""):  # an HTML fallback is not a manifest
         try:
-            card_url = json.loads(wk_body).get("url")
-            if card_url:
+            card = json.loads(wk_body)
+            card_url = card.get("url") or card.get("endpoint")  # cards in the wild use either name
+            if isinstance(card_url, str) and card_url.startswith(("https://", "http://")):
                 candidates.append(card_url)
         except (ValueError, AttributeError):
             pass
-    candidates += [u for u in MCP.findall(corpus) if u not in candidates]
+    found = list(dict.fromkeys(u.rstrip("`.,;:*_") for u in MCP.findall(corpus)))  # markdown around an address is not part of it
+    # A bare host named beside its full endpoint ("mcp.example.com", then "mcp.example.com/api/v1/connect")
+    # is the same server: the full address is the one that answers.
+    candidates += [u for u in found if u not in candidates
+                   and not any(o != u and o.startswith(u.rstrip("/") + "/") for o in found)]
     if not candidates:
         record("4 use the product (MCP)", FAIL, "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json")
     else:
-        verdict, detail = mcp_probe(candidates[0])
+        try:
+            verdict, detail = mcp_probe(candidates[0])
+        except Exception as e:  # out of time, or a reply we can't read
+            verdict, detail = GREY, f"{candidates[0]}: {e}"
         record("4 use the product (MCP)", verdict, detail)
 
-    # 5. Next step — a link in llms.txt an agent can act on for its person.
-    if not has_llms:
-        record("5 next step", GREY, "needs llms.txt to judge (see 2a)")
-    else:
-        m = NEXT_STEP.search(llms)
-        record("5 next step", PASS if m else FAIL, m.group(1) if m else "no contact / book / trial link in llms.txt")
-
+    if readable:
+        # 5. Next step: a link an agent can hand its person, in llms.txt or on the page.
+        m = NEXT_STEP.search(llms) if has_llms else None
+        if m:
+            record("5 next step", PASS, f"llms.txt: {m.group(1)}")
+        else:
+            h = NEXT_HREF.search(home or "")
+            t = None if h else NEXT_TEXT.search(home or "")
+            if h:
+                record("5 next step", PASS, f"on the page: {h.group(1)[:120]}")
+            elif t:
+                record("5 next step", PASS, f"on the page: a '{t.group(2)}' link to {t.group(1)[:100]}")
+            elif home is None:
+                record("5 next step", GREY, "no agent got the page, and llms.txt has no contact, booking or trial link")
+            else:
+                record("5 next step", FAIL, "no contact, booking, trial or sign-up link in llms.txt or on the page")
 
     # 8. Structured data — schema.org JSON-LD names the organization, and any price in it
     #    matches llms.txt (prices have drifted between copies here before).
     pages = [home or ""]
-    links = set()
+    links = {}  # in page order: the first links are the ones a reader (and the site's nav) leads with
     for href in re.findall(r'href="([^"#?]+)"', home or ""):
         u = urljoin(base, href)
         if urlparse(u).netloc == urlparse(base).netloc and not re.search(r"\.(css|js|png|svg|ico|jpg|mp4|xml|txt|md|json)$", u) \
                 and u.rstrip("/") != base.rstrip("/"):
-            links.add(u)
-    for u in sorted(links)[:5]:
-        _, _, body = fetch(u)
-        pages.append(body or "")
+            links[u] = True
+    pages += [body or "" for _, _, body in parallel(fetch, list(links)[:5])]
     nodes = [n for p in pages for n in ld_nodes(p)]
-    orgs = [n for n in nodes if "Organization" in str(n.get("@type")) and n.get("name") and n.get("url")]
-    ld_money = ld_prices(nodes)
+    orgs = [n for n in walk_ld(nodes) if ORG_TYPES.search(str(n.get("@type"))) and n.get("name") and n.get("url")]
+    ld_money = ld_prices(nodes) - {0}  # a free plan is not a figure that can drift
+    llms_money = money_values(llms) if has_llms else set()
     if home is None:
         record("8 structured data", GREY, "no agent got the page")
     elif not orgs:
         record("8 structured data", FAIL, f"no schema.org Organization with name and url ({len(nodes)} JSON-LD nodes)")
-    elif ld_money and has_llms and not ld_money <= money_values(llms):
-        record("8 structured data", FAIL, f"JSON-LD prices {sorted(ld_money - money_values(llms))} are not in llms.txt")
+    elif ld_money and llms_money and not ld_money <= llms_money:
+        # Only when llms.txt gives prices too: then the two copies must agree (ours drifted once).
+        record("8 structured data", FAIL, f"JSON-LD prices {sorted(ld_money - llms_money)} are not in llms.txt")
     else:
-        extra = f"; {len(ld_money)} prices, all match llms.txt" if ld_money and has_llms else ""
+        extra = f"; {len(ld_money)} prices, all match llms.txt" if ld_money and llms_money else ""
         record("8 structured data", PASS, f"Organization '{orgs[0]['name']}' in {len(nodes)} JSON-LD nodes{extra}")
 
     # 9. Agent traffic — the site publishes which AI platforms read it. Private logs can't be
@@ -481,9 +663,14 @@ def check_site(base):
             record("10 MCP registry", GREY, f"registry unreachable (status {r_status})")
         else:
             entries = [e.get("server", e) for e in json.loads(r_body).get("servers", [])]
-            listed = [e["name"] for e in entries if any(r.get("url") == candidates[0] for r in e.get("remotes") or [])]
-            if listed:
-                record("10 MCP registry", PASS, f"{listed[0]} lists {candidates[0]}")
+            remotes = [(e["name"], r.get("url") or "") for e in entries for r in e.get("remotes") or []]
+            exact = [n for n, u in remotes if u.rstrip("/") == candidates[0].rstrip("/")]
+            host = urlparse(candidates[0]).netloc
+            same_host = [(n, u) for n, u in remotes if urlparse(u).netloc == host]
+            if exact:
+                record("10 MCP registry", PASS, f"{exact[0]} lists {candidates[0]}")
+            elif same_host:
+                record("10 MCP registry", PASS, f"{same_host[0][0]} lists {same_host[0][1]}, on the advertised host")
             else:
                 record("10 MCP registry", FAIL, f"no registry entry under {ns} lists {candidates[0]}")
 
@@ -501,14 +688,28 @@ def check_site(base):
     return results
 
 
+def tier_summary(results):
+    """Per tier: how many checks passed out of those we could check, and how many we couldn't.
+    A check we couldn't run is left out of the count, never counted against the site."""
+    out = []
+    for t in ("essentials", "better", "frontier"):
+        verdicts = [v for n, v, _ in results if tier(n) == t]
+        out.append({"tier": t, "passed": verdicts.count(PASS), "checked": len(verdicts) - verdicts.count(GREY),
+                    "unchecked": verdicts.count(GREY)})
+    return out
+
+
 def main(argv):
     sites = argv or ["https://universalagents.ai", "https://interplay.md"]
     verdicts = []
     for site in sites:
         print(f"\n{site}")
-        for name, verdict, detail in check_site(site):
+        results = check_site(site)
+        for name, verdict, detail in results:
             verdicts.append(verdict)
-            print(f"  {verdict:<14} {name:<26} {detail}")
+            print(f"  {verdict:<14} {tier(name):<11} {name:<26} {detail}")
+        print("  " + " · ".join(f"{t['tier']} {t['passed']}/{t['checked']}" + (f" ({t['unchecked']} couldn't check)" if t["unchecked"] else "")
+                               for t in tier_summary(results)))
     passed = verdicts.count(PASS)
     print(f"\n{passed}/{len(verdicts)} pass · {verdicts.count(FAIL)} fail · {verdicts.count(GREY)} couldnt-check")
     return 1 if FAIL in verdicts else 2 if GREY in verdicts else 0

@@ -1,0 +1,546 @@
+{
+  "labelled": "2026-12-04",
+  "by": "hand label, batch C",
+  "sites": {
+    "https://www.mckinsey.com": {
+      "1": {
+        "verdict": "couldnt-check",
+        "evidence": "robots.txt (only a User-agent: * group, no Disallow: /) allows all five. GPTBot and ChatGPT-User got 200 with the real page; ClaudeBot, Claude-User, PerplexityBot and the browser control were refused (HTTP/2 stream reset, curl error 92), on three tries."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML (fetched as GPTBot) with scripts stripped holds about 440 words of real copy: \"Game-changing work. People and AI powering growth. At McKinsey, we help you think bigger...\""
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "llms.txt summary: \"> McKinsey & Company is a global management consulting firm that helps organizations ... create change\"; meta description says the same in other words."
+      },
+      "3": {
+        "verdict": "fail",
+        "evidence": "No price figure or pricing statement on the home page or in llms.txt, and no pricing link on the home page."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "llms.txt lists \"[Contact us](https://www.mckinsey.com/contact-us): Main public contact entry point.\""
+      },
+      "2a": {
+        "verdict": "pass",
+        "evidence": "/llms.txt 200 text/plain, starts \"# McKinsey & Company\" then a \"> \" summary line."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown (GPTBot UA, the browser UA is refused) returned 200 text/html."
+      },
+      "8": {
+        "verdict": "fail",
+        "evidence": "No application/ld+json on the home page, nor on /about-us/overview, /contact-us or /careers/home."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "No MCP endpoint in llms.txt or home page text; /.well-known/mcp.json redirects to /notfound (404)."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json redirects to /notfound, 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json redirects to /notfound, 404."
+      }
+    },
+    "https://www.deloitte.com": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt has only a User-agent: * group with path disallows (/languages/, /content/...), none on /. All five bot UAs and the browser got 200, redirected to the same-domain /ca/en.html home page (~349 KB)."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML of /ca/en.html with scripts stripped holds about 1,390 words of real nav and page copy."
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "meta/og description: \"Get forward-thinking business advice. With over 150 years of experience, Deloitte is one of the leading professional services firms in Canada.\""
+      },
+      "3": {
+        "verdict": "fail",
+        "evidence": "No price figure or statement of how pricing works on the home page; no llms.txt; no pricing link (only a \"Submit RFP\" link and a Transfer Pricing tax-service page)."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home page links \"Contact Us\" (/ca/en/contact/contact-us.html), \"Get in touch\" and \"Submit RFP\"."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 text/html."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+      },
+      "8": {
+        "verdict": "fail",
+        "evidence": "Home page JSON-LD is only ImageObject; /ca/en/contact/contact-us.html has none; /ca/en/about.html has VideoObject and Person only. No Organization."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "No llms.txt, no MCP URL in home page text, /.well-known/mcp.json 404."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    },
+    "https://www.cliffordchance.com": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt User-agent: * has \"Allow: /home.html\" and only Disallow: /client-portal/*. All five bot UAs and the browser got 200 at the same-domain /home.html (195 KB, identical)."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML with scripts stripped holds about 1,400 words (offices, expertise, insights, careers copy)."
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "meta/og description: \"One of the largest international law firms, dedicated to creating advantage for our clients.\""
+      },
+      "3": {
+        "verdict": "fail",
+        "evidence": "No price figure or pricing statement on the home page, no llms.txt, no pricing link."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home page links \"Contact us\" (https://www.cliffordchance.com/contact.html)."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 text/html."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html (/home.html)."
+      },
+      "8": {
+        "verdict": "fail",
+        "evidence": "No JSON-LD in the raw HTML; an inline script injects a WebSite (not Organization) schema with JavaScript. /contact.html, /about_us.html and /careers.html have no JSON-LD."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "No llms.txt, no MCP URL in page text; /.well-known/mcp.json returned 403."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json returned 403 text/html (the whole /.well-known/ path is refused), so no manifest is served."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 403, not served."
+      }
+    },
+    "https://www.nhs.uk": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt User-agent: * disallows only specific paths (/Conditions/, /search/, ...), no group names the five agents. All five bot UAs and the browser got 200 with the same 32 KB home page."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML with scripts stripped holds about 380 words: \"Find information and services to help you manage your health  Health A to Z ...\""
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "meta/og description: \"Find information and services to help you manage your health.\" with og:title \"NHS website for England\"."
+      },
+      "3": {
+        "verdict": "fail",
+        "evidence": "No price figure or plain statement of how charging works on the home page (only a link \"Find a pharmacy that offers free flu vaccination\"); no llms.txt; no pricing link."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home page links \"Find out how to register with a GP surgery\" and \"Find out how to book an appointment at your GP surgery\"."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 text/html."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+      },
+      "8": {
+        "verdict": "pass",
+        "evidence": "Home has no JSON-LD, but the first nav link /health-a-to-z/ has JSON-LD Organization name \"NHS website\", url \"https://www.nhs.uk\" (same on /nhs-services/)."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "No llms.txt, no MCP URL in page text, /.well-known/mcp.json 404."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    },
+    "https://www.ft.com": {
+      "1": {
+        "verdict": "fail",
+        "evidence": "robots.txt has \"User-agent: ClaudeBot / Disallow: /\" and \"User-agent: PerplexityBot / Disallow: /\". All UAs, the browser too, got 403 Security verification."
+      },
+      "2c": {
+        "verdict": "couldnt-check",
+        "evidence": "Every home page fetch (all bot UAs and the browser) returned 403 \"Security verification | Financial Times\" (error CG000), so the real page could not be read."
+      },
+      "6": {
+        "verdict": "couldnt-check",
+        "evidence": "Every home page fetch (all bot UAs and the browser) returned 403 \"Security verification | Financial Times\" (error CG000), so the real page could not be read. No llms.txt (404)."
+      },
+      "3": {
+        "verdict": "couldnt-check",
+        "evidence": "Every home page fetch (all bot UAs and the browser) returned 403 \"Security verification | Financial Times\" (error CG000), so the real page could not be read. No llms.txt (404)."
+      },
+      "5": {
+        "verdict": "couldnt-check",
+        "evidence": "Every home page fetch (all bot UAs and the browser) returned 403 \"Security verification | Financial Times\" (error CG000), so the real page could not be read. No llms.txt (404)."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 (no content type), not a challenge page."
+      },
+      "2b": {
+        "verdict": "couldnt-check",
+        "evidence": "GET / with Accept: text/markdown returned the 403 Security verification HTML page."
+      },
+      "8": {
+        "verdict": "couldnt-check",
+        "evidence": "Every home page fetch (all bot UAs and the browser) returned 403 \"Security verification | Financial Times\" (error CG000), so the real page could not be read."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "/llms.txt 404 and /.well-known/mcp.json 404; home page text unreadable (403), so nothing advertised where we can see."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    },
+    "https://www.patagonia.com": {
+      "1": {
+        "verdict": "couldnt-check",
+        "evidence": "Every path (/, /robots.txt, /llms.txt, /.well-known/*), for every UA and the browser, returned the same 200 text/html 3.3 KB maintenance page: \"We’re working on it. System maintenance is in progress.\" (3 tries). robots.txt is not readable."
+      },
+      "2c": {
+        "verdict": "couldnt-check",
+        "evidence": "Every path (/, /robots.txt, /llms.txt, /.well-known/*), for every UA and the browser, returned the same 200 text/html 3.3 KB maintenance page: \"We’re working on it. System maintenance is in progress.\" (3 tries)."
+      },
+      "6": {
+        "verdict": "couldnt-check",
+        "evidence": "Every path (/, /robots.txt, /llms.txt, /.well-known/*), for every UA and the browser, returned the same 200 text/html 3.3 KB maintenance page: \"We’re working on it. System maintenance is in progress.\" (3 tries). Its meta description is the maintenance notice, not the real site."
+      },
+      "3": {
+        "verdict": "couldnt-check",
+        "evidence": "Every path (/, /robots.txt, /llms.txt, /.well-known/*), for every UA and the browser, returned the same 200 text/html 3.3 KB maintenance page: \"We’re working on it. System maintenance is in progress.\" (3 tries)."
+      },
+      "5": {
+        "verdict": "couldnt-check",
+        "evidence": "Every path (/, /robots.txt, /llms.txt, /.well-known/*), for every UA and the browser, returned the same 200 text/html 3.3 KB maintenance page: \"We’re working on it. System maintenance is in progress.\" (3 tries). (The placeholder does carry a customer-service mailto and Help Center link.)"
+      },
+      "2a": {
+        "verdict": "couldnt-check",
+        "evidence": "/llms.txt returned the maintenance HTML page (200 text/html), so the real file cannot be known."
+      },
+      "2b": {
+        "verdict": "couldnt-check",
+        "evidence": "Accept: text/markdown on / returned the maintenance HTML page."
+      },
+      "8": {
+        "verdict": "couldnt-check",
+        "evidence": "Every path (/, /robots.txt, /llms.txt, /.well-known/*), for every UA and the browser, returned the same 200 text/html 3.3 KB maintenance page: \"We’re working on it. System maintenance is in progress.\" (3 tries)."
+      },
+      "4": {
+        "verdict": "couldnt-check",
+        "evidence": "/llms.txt, /.well-known/mcp.json and / all return the maintenance page."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/ard.json returned the maintenance HTML page (200 text/html), not a real answer."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned the maintenance HTML page, not JSON."
+      }
+    },
+    "https://www.ikea.com": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt blocks only Amazonbot/AmazonProductDiscoverybot site-wide; User-agent: * disallows only paths like */search/?q=*, /compare*. All five bot UAs and the browser got 200 with the same 144 KB IKEA Global page."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML with scripts stripped holds about 410 words (\"Welcome to IKEA Global! ... Statement-making storage with BILLY ...\")."
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "meta/og description: \"Furniture, home accessories, design ideas and inspiration for big dreams and small budgets.\""
+      },
+      "3": {
+        "verdict": "fail",
+        "evidence": "The global home page (country chooser plus stories) shows no price figure or pricing statement and has no pricing link; no llms.txt."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home page links \"Contact IKEA / Submit complaint\" (/global/en/support/contact-ikea-submit-complaint/)."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 text/plain \"Not Found\"."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+      },
+      "8": {
+        "verdict": "pass",
+        "evidence": "Home page JSON-LD: Organization name \"IKEA\", url \"https://www.ikea.com/\"."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "No llms.txt, no MCP URL in page text, /.well-known/mcp.json 404."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    },
+    "https://monzo.com": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt User-agent: * disallows only paths (/docs/, /referral/, ...). All five bot UAs and the browser got 200 with the 929 KB home page."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML with scripts stripped holds about 2,750 words (\"Personal Current accounts It all starts with our personal current account ...\")."
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "meta/og description: \"Your salary sorted into Pots. Your spare change turned into savings. Your money, doing what it should with Monzo.\" (title \"Monzo | Open a Free Account\")."
+      },
+      "3": {
+        "verdict": "pass",
+        "evidence": "Home page: \"Upgrade your personal account from £3 a month\"; /current-account/plans repeats £3 a month."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home page links \"Sign up\" and \"Open a free Monzo account\" (https://monzo.com/sign-up)."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 text/html."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+      },
+      "8": {
+        "verdict": "pass",
+        "evidence": "Home page JSON-LD: Organization name \"Monzo Bank\", url \"https://monzo.com/\"."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "No llms.txt, no MCP URL in page text, /.well-known/mcp.json 404."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    },
+    "https://basecamp.com": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt: \"User-agent: * / Allow: / / Disallow: /demos/\". All five bot UAs and the browser got 200 with the 95 KB home page."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML with scripts stripped holds about 1,200 words of page copy."
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "meta/og description: \"Basecamp puts everything you need to get work done in one place. It’s the calm, organized way to manage projects, work with clients, and communicate company-wide.\""
+      },
+      "3": {
+        "verdict": "pass",
+        "evidence": "Home links \"Pricing & trial\" to /pricing, which shows \"$29 /mo\", \"$79 /mo\", \"$99 /mo\"; home also says \"Try Basecamp free\"."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home page has \"Sign up free\" / \"Try Basecamp free\" links and a mailto:jason@basecamp.com."
+      },
+      "2a": {
+        "verdict": "fail",
+        "evidence": "/llms.txt returned 404 text/html."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+      },
+      "8": {
+        "verdict": "pass",
+        "evidence": "Home page JSON-LD: Organization name \"Basecamp\", url \"https://basecamp.com\" (parent Organization \"37signals\")."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "Home says \"Bring your AI agents to Basecamp\" but gives no MCP URL; no llms.txt; /.well-known/mcp.json 404."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry."
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    },
+    "https://calendly.com": {
+      "1": {
+        "verdict": "pass",
+        "evidence": "robots.txt User-Agent: * disallows only /abuse_reports/new, /*?* and /app/; named groups are only ia_archiver and CCBot. All five bot UAs and the browser got 200 with the 953 KB home page."
+      },
+      "2c": {
+        "verdict": "pass",
+        "evidence": "Raw HTML with scripts stripped holds about 1,740 words of product and solution copy."
+      },
+      "6": {
+        "verdict": "pass",
+        "evidence": "llms.txt: \"> Calendly is an AI-powered meeting and scheduling platform that handles the work around meetings\"; meta description says the same."
+      },
+      "3": {
+        "verdict": "pass",
+        "evidence": "llms.txt: \"Plans range from a free tier for individuals to enterprise deployments\"; /pricing (linked \"Pricing\" on home) shows \"$10 /seat/mo\", \"$16 /seat/mo\"."
+      },
+      "5": {
+        "verdict": "pass",
+        "evidence": "Home links \"Get started for free\" (/signup), \"Talk to sales\" (/contact) and \"Product tour\" (/demo)."
+      },
+      "2a": {
+        "verdict": "pass",
+        "evidence": "/llms.txt 200 text/plain, starts \"# Calendly\" then a \"> \" summary line."
+      },
+      "2b": {
+        "verdict": "fail",
+        "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+      },
+      "8": {
+        "verdict": "pass",
+        "evidence": "Home page JSON-LD: Organization name \"Calendly\", url \"https://calendly.com\"."
+      },
+      "4": {
+        "verdict": "fail",
+        "evidence": "llms.txt links only a blog post about the Calendly MCP server (/blog/mcp-server), no endpoint URL; none in home text; /.well-known/mcp.json 404 (JSON)."
+      },
+      "10": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised, so nothing to look up in the registry. (A registry search for com.calendly returned no servers.)"
+      },
+      "11": {
+        "verdict": "couldnt-check",
+        "evidence": "No MCP endpoint advertised."
+      },
+      "12": {
+        "verdict": "fail",
+        "evidence": "/.well-known/ard.json 404."
+      },
+      "9": {
+        "verdict": "couldnt-check",
+        "evidence": "/.well-known/agent-traffic.json returned 404."
+      }
+    }
+  }
+}

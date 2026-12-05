@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Is your website agent ready? Enter your address and run the 12 checks Universal Agents holds its own site to.">
+  <meta name="description" content="Is your website agent ready? Enter your address and run the checks Universal Agents holds its own site to: the essentials any business needs, then the frontier.">
   <meta name="theme-color" content="#f8f8f8">
   <meta name="color-scheme" content="light">
   <title>Is your website agent ready? — Universal Agents</title>
@@ -92,6 +92,10 @@
     .sc__next h2 { border: 0; padding: 0; margin: 0 0 0.5rem; color: var(--ua-mint); }
     .sc__next p { margin: 0 0 1rem; }
     .sc__footer a { color: inherit; text-underline-offset: 0.2em; }
+    .sc__verdict { margin: 0 0 1rem; }
+    .sc h3.sc__tier { font-size: 1rem; margin: 2rem 0 0.15rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .sc__count { font-variant-numeric: tabular-nums; }
+    .sc__tierwhy { color: var(--ua-gray); margin: 0 0 0.75rem; font-size: 0.8125rem; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -103,7 +107,7 @@
 
   <main id="main" class="sc">
 <h1>Is your website agent ready?</h1>
-<p class="sc__lede">AI agents now read websites on people's behalf. They look for what you do, what it costs and how to take the next step. Enter your address and we'll run the 12 checks we hold our own site to.</p>
+<p class="sc__lede">AI agents now read websites on people's behalf. They look for what you do, what it costs and how to take the next step. Enter your address and we'll run the checks we hold our own site to: first the essentials any business needs, then the frontier.</p>
 
 <form class="sc__form" id="sc-form" novalidate>
   <label class="skip-link" for="sc-url">Website address</label>
@@ -114,9 +118,10 @@
 <p class="sc__status" id="sc-status" role="status" aria-live="polite"></p>
 
 <section id="sc-result" hidden aria-labelledby="sc-score">
-  <p class="sc__score" id="sc-score"></p>
+  <p class="sc__score" id="sc-score" tabindex="-1"></p>
   <p class="sc__site" id="sc-site"></p>
-  <ul class="sc__list" id="sc-list"></ul>
+  <p class="sc__verdict" id="sc-verdict"></p>
+  <div id="sc-tiers"></div>
   <div class="sc__next">
     <h2>Make your business agent ready</h2>
     <p>A website agents can read is the start. An Agent Sprint sets up your business's own universal agent: one that understands how you work, because it runs on your playbook.</p>
@@ -131,48 +136,71 @@
 
   <script>
     const CHECKS = {
-      '1': ['Agents can get in', 'AI crawlers get your page, not a block or a challenge, and robots.txt lets them.'],
+      '1': ['Agents can get in', 'AI agents get your page, and robots.txt lets them. If the site turns our test visit away we say we couldn\'t check: many sites let a real agent in by where it comes from, and we can\'t tell from outside.'],
+      '2c': ['Readable without JavaScript', 'Most agents do not run scripts: your words must be in the page itself.'],
+      '6': ['Says what you do in a line', 'A summary line an agent can quote: your page description, or the summary in llms.txt.'],
+      '3': ['Says how pricing works', 'People ask agents what things cost. A price, or a plain word on how pricing works (\u201cquotes on request\u201d), lets the agent answer.'],
+      '5': ['A next step an agent can take', 'A contact, booking, sign-up or trial link the agent can hand to its person.'],
       '2a': ['A summary written for agents', 'An llms.txt file tells an agent who you are in one read.'],
       '2b': ['Pages in markdown on request', 'An agent that asks for markdown gets clean text, not a page of code.'],
-      '2c': ['Readable without JavaScript', 'Most agents do not run scripts: your words must be in the page itself.'],
-      '3': ['A price an agent can quote', 'People ask agents what things cost. Without a price, the agent guesses or moves on.'],
-      '4': ['Agents can use you', 'An MCP server lets an agent ask you questions directly, and get answers it can trust.'],
-      '5': ['A next step an agent can take', 'A contact, booking or trial link the agent can hand to its person.'],
       '8': ['Structured data', 'schema.org data names your organisation, and its prices match what you say elsewhere.'],
-      '9': ['Public agent-traffic report', 'You publish which AI platforms read your site, so anyone can check.'],
+      '4': ['Agents can use you', 'An MCP server lets an agent ask you questions directly, and get answers it can trust.'],
       '10': ['Listed in the MCP registry', 'Agents can find your MCP server in the official registry.'],
       '11': ['No hidden instructions', 'Nothing your MCP server says to an agent hides an instruction or invisible text.'],
       '12': ['Agent resource manifest', 'An ARD manifest lists your agent resources and passes the official tester.'],
+      '9': ['Public agent-traffic report', 'Our own practice, not a standard: we publish which AI platforms read our site, so anyone can check.'],
+    };
+    const TIERS = {
+      essentials: ['Essentials', 'What any business needs, so an agent can say what you do, what it costs and how to start.'],
+      better: ['Better', 'Makes an agent\'s reading faster and surer.'],
+      frontier: ['Frontier', 'New standards that let agents work with you directly. Few sites have these yet.'],
     };
     const MARK = { pass: ['Pass', 'is--pass'], fail: ['Not yet', 'is--fail'], 'couldnt-check': ["Couldn't check", 'is--grey'] };
     const $ = id => document.getElementById(id);
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const count = t => t.checked ? `${t.passed} of ${t.checked} pass` + (t.unchecked ? ` \u00b7 ${t.unchecked} couldn't check` : '') : "Couldn't check";
+
+    function verdict(e) {
+      if (!e.checked) return "We couldn't check the essentials from outside: the site turned our visits away.";
+      if (e.passed === e.checked && !e.unchecked) return 'Agents can find what they need on your site.';
+      if (e.passed === e.checked) return 'Agents can find what they need here, as far as we could check from outside.';
+      return 'Agents will miss things on your site. The essentials below say what.';
+    }
 
     async function run(url) {
       $('sc-go').disabled = true;
       $('sc-result').hidden = true;
       $('sc-status').className = 'sc__status';
-      $('sc-status').textContent = 'Checking, the way six different agents would. This takes up to a minute.';
+      $('sc-status').textContent = 'Checking, the way five different agents would. This takes up to a minute.';
       try {
         const res = await fetch('/api/scorecard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || 'The check could not run. Try again in a moment.');
-        $('sc-score').textContent = `${body.passed} of ${body.total}`;
-        $('sc-site').textContent = `checks passed for ${body.site}`;
-        const list = $('sc-list');
-        list.replaceChildren(...body.results.map(r => {
-          const [what, why] = CHECKS[r.name.split(' ')[0]] || [r.name, ''];
-          const [label, cls] = MARK[r.verdict] || [r.verdict, 'is--grey'];
-          const li = el('li');
-          const text = el('div');
-          text.append(el('p', 'sc__what', what), el('p', 'sc__why', why), el('p', 'sc__detail', r.detail));
-          li.append(el('span', `sc__mark ${cls}`, label), text);
-          return li;
+        const essentials = body.tiers.find(t => t.tier === 'essentials');
+        $('sc-score').textContent = essentials.checked ? `${essentials.passed} of ${essentials.checked}` : '\u2014';
+        $('sc-site').textContent = `essentials pass for ${body.site}`;
+        $('sc-verdict').textContent = verdict(essentials);
+        $('sc-tiers').replaceChildren(...body.tiers.flatMap(t => {
+          const [label, why] = TIERS[t.tier];
+          const head = el('h3', 'sc__tier');
+          head.append(el('span', '', label), el('span', 'sc__count', count(t)));
+          const list = el('ul', 'sc__list');
+          list.append(...body.results.filter(r => r.tier === t.tier).map(r => {
+            const [what, whyCheck] = CHECKS[r.name.split(' ')[0]] || [r.name, ''];
+            const [mark, cls] = MARK[r.verdict] || [r.verdict, 'is--grey'];
+            const li = el('li');
+            const text = el('div');
+            text.append(el('p', 'sc__what', what), el('p', 'sc__why', whyCheck), el('p', 'sc__detail', r.detail));
+            li.append(el('span', `sc__mark ${cls}`, mark), text);
+            return li;
+          }));
+          return [head, el('p', 'sc__tierwhy', why), list];
         }));
-        $('sc-mail').href = 'mailto:hello@universalagents.ai?subject=' + encodeURIComponent(`Agent ready: ${body.site} scored ${body.passed} of ${body.total}`);
+        const subject = `Agent ready: ${body.site}, essentials ${essentials.passed} of ${essentials.checked}`;
+        $('sc-mail').href = 'mailto:hello@universalagents.ai?subject=' + encodeURIComponent(subject);
         $('sc-status').textContent = '';
         $('sc-result').hidden = false;
-        $('sc-score').focus?.();
+        $('sc-score').focus({ preventScroll: false });
       } catch (e) {
         $('sc-status').className = 'sc__status is--error';
         $('sc-status').textContent = e.message;
