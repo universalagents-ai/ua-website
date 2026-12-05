@@ -93,8 +93,8 @@
     .sc__tierline { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; color: inherit; text-decoration: none; }
     a.sc__tierline:hover .sc__tiername { text-decoration: underline; text-underline-offset: 0.2em; }
     .sc__tiername { flex: 0 0 6.5rem; font-weight: 700; }
-    .sc__bar { flex: 1 1 auto; height: 0.4rem; background: rgba(0, 0, 0, 0.08); }
-    .sc__bar > span { display: block; height: 100%; background: var(--ua-black); }
+    .sc__meter { flex: 1 1 auto; height: 0.4rem; background: rgba(0, 0, 0, 0.08); }
+    .sc__meter > span { display: block; height: 100%; background: var(--ua-black); }
     .sc__count { flex: 0 0 auto; min-width: 7.5rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
     .sc__weights { color: var(--ua-gray); font-size: 0.8125rem; margin: 0.75rem 0 0; }
     .sc .sc__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ip-border); }
@@ -189,7 +189,7 @@
     function tierLine(t, tag) {
       const line = el(tag, 'sc__tierline');
       if (tag === 'a') line.href = `#tier-${t.tier}`;
-      const bar = el('span', 'sc__bar');
+      const bar = el('span', 'sc__meter');
       const fill = el('span');
       fill.style.width = t.checked ? `${(100 * t.passed) / t.checked}%` : '0';
       bar.append(fill);
