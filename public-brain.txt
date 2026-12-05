@@ -1,0 +1,12 @@
+# The UA brain files the site's agent may read: one path per line, as it sits in ua-brain.
+# A file goes on this list only if every line in it can be public: no client named, no person beyond
+# the team on /trust, no delivery method, no price beyond the published ones, no unsourced claim.
+# A file that mixes public and private stays off until it is split in the brain.
+# After editing: node scripts/sync-public-brain.mjs, then commit brain/ with this file.
+# DRAFT: synced from ua-brain#829 (not merged); re-sync from main once it is.
+public/README.md
+public/what-we-do.md
+public/agent-sprint.md
+public/interplay.md
+public/data-and-trust.md
+public/faq.md

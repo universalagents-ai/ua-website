@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Is your website agent ready? Enter your address and run the checks Universal Agents holds its own site to: the essentials any business needs, then the frontier.">
+  <meta name="theme-color" content="#f8f8f8">
+  <meta name="color-scheme" content="light">
+  <title>Is your website agent ready? — Universal Agents</title>
+
+  <link rel="canonical" href="https://universalagents.ai/scorecard">
+  <link rel="ard" href="/.well-known/ard.json">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+
+  <style>
+    @font-face {
+      font-family: 'GeistMono';
+      src: url('assets/fonts/GeistMono-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'GeistMono';
+      src: url('assets/fonts/GeistMono-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ua-mint: #3FFF8C;
+      --ua-black: #0a0a0a;
+      --ua-gray: #787878;
+      --ip-dark: #1a1a1a;
+      --ip-border: rgba(0, 0, 0, 0.08);
+      --ip-bg: #f8f8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--ip-bg);
+      color: var(--ip-dark);
+      font-family: 'GeistMono', monospace;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 1rem; top: 1rem; background: var(--ua-mint); color: var(--ua-black); padding: 0.5rem; }
+
+    .sc__bar, .sc, .sc__footer { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+    .sc__bar { padding-block: 1.5rem; }
+    .sc__home { color: var(--ua-black); font-weight: 700; text-decoration: none; }
+
+    .sc h1 { font-size: 1.75rem; line-height: 1.2; margin: 2rem 0 1rem; }
+    .sc h2 { font-size: 1.125rem; margin: 2.5rem 0 0.75rem; padding-top: 1.5rem; border-top: 1px solid var(--ip-border); }
+    .sc__lede { color: var(--ua-gray); }
+    .sc ul { padding-left: 1.25rem; }
+    .sc li { margin-bottom: 0.4rem; }
+    .sc a { color: inherit; text-underline-offset: 0.2em; }
+    .sc code { background: rgba(63, 255, 140, 0.25); padding: 0 0.2em; }
+
+    .sc__footer { color: var(--ua-gray); padding-block: 3rem; }
+
+    .sc__form { display: flex; gap: 0.5rem; margin: 1.5rem 0 0.5rem; flex-wrap: wrap; }
+    .sc__form input { flex: 1 1 16rem; font: inherit; padding: 0.75rem 0.9rem; border: 1px solid rgba(0,0,0,0.25); background: #fff; color: var(--ip-dark); }
+    .sc__form input:focus-visible, .sc__form button:focus-visible, .sc__ask:focus-visible { outline: 2px solid var(--ua-black); outline-offset: 2px; }
+    .sc__form button, .sc__ask { font: inherit; font-weight: 700; padding: 0.75rem 1.1rem; background: var(--ua-mint); color: var(--ua-black); border: 0; cursor: pointer; text-decoration: none; display: inline-block; }
+    .sc__form button[disabled] { opacity: 0.6; cursor: progress; }
+    .sc__hint { color: var(--ua-gray); font-size: 0.8125rem; }
+    .sc__status { min-height: 1.6em; margin-top: 1rem; }
+    .sc__status.is--error { color: #b3261e; }
+    .sc__summary { margin-top: 2rem; padding: 1.5rem; background: #fff; border: 1px solid var(--ip-border); }
+    .sc__site { color: var(--ua-gray); margin: 0; word-break: break-all; font-size: 0.8125rem; }
+    .sc__score { margin: 0.5rem 0 0; line-height: 1; font-variant-numeric: tabular-nums; }
+    .sc__num { font-size: 3.5rem; font-weight: 700; }
+    .sc__num:focus { outline: none; }
+    .sc__outof { font-size: 1.25rem; color: var(--ua-gray); margin-left: 0.25rem; }
+    .sc__band { font-weight: 700; margin: 0.75rem 0 0.25rem; }
+    .sc__band.is--ready { color: #0b7a3b; } .sc__band.is--partly { color: #8a5a00; } .sc__band.is--not { color: #b3261e; }
+    .sc__verdict { margin: 0 0 1.25rem; }
+    .sc .sc__tiers { list-style: none; padding: 0; margin: 0; }
+    .sc .sc__tiers li { margin: 0; border-top: 1px solid var(--ip-border); }
+    .sc__tierline { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; color: inherit; text-decoration: none; }
+    a.sc__tierline:hover .sc__tiername { text-decoration: underline; text-underline-offset: 0.2em; }
+    .sc__tiername { flex: 0 0 6.5rem; font-weight: 700; }
+    .sc__meter { flex: 1 1 auto; height: 0.4rem; background: rgba(0, 0, 0, 0.08); }
+    .sc__meter > span { display: block; height: 100%; background: var(--ua-black); }
+    .sc__count { flex: 0 0 8rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+    .sc__unchecked { display: block; color: var(--ua-gray); font-size: 0.75rem; }
+    .sc__weights { color: var(--ua-gray); font-size: 0.8125rem; margin: 0.75rem 0 0; }
+    .sc .sc__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ip-border); }
+    .sc__list li { display: flex; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--ip-border); margin: 0; }
+    .sc__mark { flex: 0 0 6.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.15rem; }
+    .sc__mark.is--pass { color: #0b7a3b; } .sc__mark.is--fail { color: #b3261e; } .sc__mark.is--grey { color: var(--ua-gray); }
+    .sc__what { margin: 0; font-weight: 700; }
+    .sc__why { margin: 0.15rem 0 0; }
+    .sc__detail { margin: 0.25rem 0 0; color: var(--ua-gray); font-size: 0.8125rem; word-break: break-word; }
+    .sc__next { margin-top: 2.5rem; padding: 1.5rem; background: var(--ua-black); color: #fff; }
+    .sc__next h2 { border: 0; padding: 0; margin: 0 0 0.5rem; color: var(--ua-mint); }
+    .sc__next p { margin: 0 0 1rem; }
+    .sc__footer a { color: inherit; text-underline-offset: 0.2em; }
+    .sc__verdict { margin: 0 0 1rem; }
+    .sc__tiersection { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+    .sc h3.sc__tierhead { font-size: inherit; font-weight: inherit; margin: 0; border-bottom: 2px solid var(--ua-black); }
+    .sc__tierwhy { color: var(--ua-gray); margin: 0.6rem 0 0.5rem; font-size: 0.8125rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="sc__bar">
+    <a class="sc__home" href="/">Universal Agents</a>
+  </header>
+
+  <main id="main" class="sc">
+<h1>Is your website agent ready?</h1>
+<p class="sc__lede">AI agents now read websites on people's behalf. They look for what you do, what it costs and how to take the next step. Enter your address and we'll run the checks we hold our own site to: first the essentials any business needs, then the frontier.</p>
+
+<form class="sc__form" id="sc-form" novalidate>
+  <label class="skip-link" for="sc-url">Website address</label>
+  <input id="sc-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourcompany.com" required>
+  <button id="sc-go" type="submit">Check my site</button>
+</form>
+<p class="sc__hint">We fetch your site the way AI agents do. We don't store the address or the result. <a href="#" id="sc-ours">Try it on us</a>.</p>
+<p class="sc__status" id="sc-status" role="status" aria-live="polite"></p>
+
+<section id="sc-result" hidden aria-labelledby="sc-score">
+  <div class="sc__summary">
+    <p class="sc__site" id="sc-site"></p>
+    <p class="sc__score"><span class="sc__num" id="sc-score" tabindex="-1"></span><span class="sc__outof" id="sc-outof">/ 100</span></p>
+    <p class="sc__band" id="sc-band"></p>
+    <p class="sc__verdict" id="sc-verdict"></p>
+    <ul class="sc__tiers" id="sc-tiersum"></ul>
+    <p class="sc__weights">The score: Essentials count for 60 points, Better for 25, Frontier for 15. A check we couldn't run never counts against you.</p>
+  </div>
+  <div id="sc-tiers"></div>
+  <div class="sc__next">
+    <h2>Make your business agent ready</h2>
+    <p>A website agents can read is the start. An Agent Sprint sets up your business's own universal agent: one that understands how you work, because it runs on your playbook.</p>
+    <a class="sc__ask" id="sc-mail" href="mailto:hello@universalagents.ai">Talk to us</a>
+  </div>
+</section>
+
+<h2>How accurate is this?</h2>
+<p>We ran it on 30 public websites and compared each verdict with an independent judgement made from the raw pages, by separate AI reviewers that never saw the checker's answers. Then we checked every disagreement. It agreed on 265 of 269. Where it can't tell from outside, it says so rather than guess, and that never counts against you. <a href="https://github.com/universalagents-ai/ua-website/blob/main/tests/calibration/README.md">The method, the sites and what it still gets wrong</a>.</p>
+  </main>
+
+  <footer class="sc__footer">
+    <p><a href="/privacy">Privacy</a>. &copy; 2026 Universal Agents</p>
+  </footer>
+
+  <script>
+    const CHECKS = {
+      '1': ['Agents can get in', 'AI agents get your page, and robots.txt lets them. If the site turns our test visit away we say we couldn\'t check: many sites let a real agent in by where it comes from, and we can\'t tell from outside.'],
+      '2c': ['Readable without JavaScript', 'Most agents do not run scripts: your words must be in the page itself.'],
+      '6': ['Says what you do in a line', 'A summary line an agent can quote: your page description, or the summary in llms.txt.'],
+      '3': ['Says how pricing works', 'People ask agents what things cost. A price, or a plain word on how pricing works (\u201cquotes on request\u201d), lets the agent answer.'],
+      '5': ['A next step an agent can take', 'A contact, booking, sign-up or trial link the agent can hand to its person.'],
+      '2a': ['A summary written for agents', 'An llms.txt file tells an agent who you are in one read.'],
+      '2b': ['Pages in markdown on request', 'An agent that asks for markdown gets clean text, not a page of code.'],
+      '8': ['Structured data', 'schema.org data names your organisation, and its prices match what you say elsewhere.'],
+      '4': ['Agents can use you', 'An MCP server lets an agent ask you questions directly, and get answers it can trust.'],
+      '10': ['Listed in the MCP registry', 'Agents can find your MCP server in the official registry.'],
+      '11': ['No hidden instructions', 'Nothing your MCP server says to an agent hides an instruction or invisible text.'],
+      '12': ['Agent resource manifest', 'An ARD manifest lists your agent resources and passes the official tester.'],
+      '9': ['Public agent-traffic report', 'Our own practice, not a standard: we publish which AI platforms read our site, so anyone can check.'],
+    };
+    const TIERS = {
+      essentials: ['Essentials', 'What any business needs, so an agent can say what you do, what it costs and how to start.'],
+      better: ['Better', 'Makes an agent\'s reading faster and surer.'],
+      frontier: ['Frontier', 'New standards that let agents work with you directly. Few sites have these yet.'],
+    };
+    const MARK = { pass: ['Pass', 'is--pass'], fail: ['Not yet', 'is--fail'], 'couldnt-check': ["Couldn't check", 'is--grey'] };
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const count = t => t.checked ? `${t.passed} of ${t.checked} pass` : "Couldn't check";
+    const BAND = { 'Agent ready': 'is--ready', 'Partly agent ready': 'is--partly', 'Not agent ready yet': 'is--not' };
+
+    // One line per tier, the same in the summary and at the head of its section.
+    function tierLine(t, tag) {
+      const line = el(tag, 'sc__tierline');
+      if (tag === 'a') line.href = `#tier-${t.tier}`;
+      const bar = el('span', 'sc__meter');
+      const fill = el('span');
+      fill.style.width = t.checked ? `${(100 * t.passed) / t.checked}%` : '0';
+      bar.append(fill);
+      bar.setAttribute('aria-hidden', 'true');
+      const counted = el('span', 'sc__count', count(t));
+      if (t.checked && t.unchecked) counted.append(el('span', 'sc__unchecked', `${t.unchecked} not checked`));
+      line.append(el('span', 'sc__tiername', TIERS[t.tier][0]), bar, counted);
+      return line;
+    }
+
+    function verdict(overall, e) {
+      if (overall.score === null) return "The site turned our visits away, so we couldn't score it from outside.";
+      if (overall.band === 'Agent ready') return 'Agents can find what they need here, and act on it for their person.';
+      if (e.passed < e.checked) return `Agents will miss ${e.checked - e.passed} of the ${e.checked} essentials. Start there: they are below.`;
+      return 'You have the essentials. The rest makes agents surer, and lets them work with you directly.';
+    }
+
+    async function run(url) {
+      $('sc-go').disabled = true;
+      $('sc-result').hidden = true;
+      $('sc-status').className = 'sc__status';
+      $('sc-status').textContent = 'Checking, the way five different agents would. This takes up to a minute.';
+      try {
+        const res = await fetch('/api/scorecard', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }) });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'The check could not run. Try again in a moment.');
+        const essentials = body.tiers.find(t => t.tier === 'essentials');
+        const { score, band } = body.overall;
+        $('sc-site').textContent = `Agent readiness of ${body.site}`;
+        $('sc-score').textContent = score === null ? '\u2014' : String(score);
+        $('sc-outof').hidden = score === null;
+        $('sc-band').textContent = band;
+        $('sc-band').className = `sc__band ${BAND[band] || ''}`;
+        $('sc-verdict').textContent = verdict(body.overall, essentials);
+        $('sc-tiersum').replaceChildren(...body.tiers.map(t => { const li = el('li'); li.append(tierLine(t, 'a')); return li; }));
+        $('sc-tiers').replaceChildren(...body.tiers.map(t => {
+          const section = el('section', 'sc__tiersection');
+          section.id = `tier-${t.tier}`;
+          const head = el('h3', 'sc__tierhead');
+          head.append(tierLine(t, 'span'));
+          const list = el('ul', 'sc__list');
+          list.append(...body.results.filter(r => r.tier === t.tier).map(r => {
+            const [what, whyCheck] = CHECKS[r.name.split(' ')[0]] || [r.name, ''];
+            const [mark, cls] = MARK[r.verdict] || [r.verdict, 'is--grey'];
+            const li = el('li');
+            const text = el('div');
+            text.append(el('p', 'sc__what', what), el('p', 'sc__why', whyCheck), el('p', 'sc__detail', r.detail));
+            li.append(el('span', `sc__mark ${cls}`, mark), text);
+            return li;
+          }));
+          section.append(head, el('p', 'sc__tierwhy', TIERS[t.tier][1]), list);
+          return section;
+        }));
+        const subject = `Agent ready? ${body.site} scored ${score === null ? 'no score' : score + '/100'}`;
+        $('sc-mail').href = 'mailto:hello@universalagents.ai?subject=' + encodeURIComponent(subject);
+        $('sc-status').textContent = '';
+        $('sc-result').hidden = false;
+        $('sc-score').focus({ preventScroll: false });
+      } catch (e) {
+        $('sc-status').className = 'sc__status is--error';
+        $('sc-status').textContent = e.message;
+      } finally {
+        $('sc-go').disabled = false;
+      }
+    }
+
+    $('sc-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const url = $('sc-url').value.trim();
+      if (!url) { $('sc-status').className = 'sc__status is--error'; $('sc-status').textContent = 'Enter a website address, like yourcompany.com.'; return; }
+      history.replaceState(null, '', '?site=' + encodeURIComponent(url));
+      run(url);
+    });
+    $('sc-ours').addEventListener('click', e => { e.preventDefault(); $('sc-url').value = 'universalagents.ai'; $('sc-form').requestSubmit(); });
+    const preset = new URLSearchParams(location.search).get('site');
+    if (preset) { $('sc-url').value = preset; run(preset); }
+  </script>
+
+  <!-- Vercel Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

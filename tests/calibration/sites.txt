@@ -1,0 +1,33 @@
+# The calibration set: public websites, each verdict checked by hand (labels.json).
+# A mix of agent-native companies, big consumer sites, professional services and public bodies.
+# No client, prospect or partner of ours is on it, and none may be added.
+https://universalagents.ai
+https://example.com
+https://stripe.com
+https://vercel.com
+https://cloudflare.com
+https://supabase.com
+https://linear.app
+https://www.anthropic.com
+https://github.com
+https://www.shopify.com
+https://zapier.com
+https://www.hubspot.com
+https://www.notion.com
+https://mailchimp.com
+https://www.airbnb.com
+https://www.nytimes.com
+https://www.bbc.co.uk
+https://www.amazon.com
+https://www.wikipedia.org
+https://www.gov.uk
+https://www.mckinsey.com
+https://www.deloitte.com
+https://www.cliffordchance.com
+https://www.nhs.uk
+https://www.ft.com
+https://www.patagonia.com
+https://www.ikea.com
+https://monzo.com
+https://basecamp.com
+https://calendly.com

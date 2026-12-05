@@ -1,0 +1,546 @@
+{
+ "labelled": "2026-12-04",
+ "by": "hand label, batch B",
+ "sites": {
+  "https://zapier.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt allows / for * and has an explicit group naming GPTBot, ChatGPT-User, ClaudeBot, Claude-User, PerplexityBot that only disallows app paths; all 5 bot UAs and the browser got 200 text/html with title 'Zapier: Automate AI Workflows, Agents, and Apps'."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML with scripts/styles stripped holds about 4,200 words of real page text ('AI-powered automation across 10,000+ apps...')."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta and og:description: 'Build and scale AI workflows and agents across 10,000+ apps with Zapier\u2014the most connected AI orchestration platform.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home links /pricing ('Plans and pricing'); /pricing returned 200 with figures '$0 /month', '$19.99 /month', '$69 /month'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Contact sales' (/l/contact-sales) and 'Contact Support'."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt returned 200 text/plain, markdown starting '# Zapier'."
+   },
+   "2b": {
+    "verdict": "pass",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/markdown, front matter then '# Build automations with your AI age...'."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Zapier', url 'https://zapier.com'."
+   },
+   "4": {
+    "verdict": "pass",
+    "evidence": "llms.txt advertises 'https://mcp.zapier.com/api/v1/connect'; initialize POST returned 401 JSON-RPC error 'Missing authorization header or token query parameter' with an OAuth WWW-Authenticate, so tool listing can't be seen without an account. [Rubric amendment, 4 Dec: an endpoint that answers with the MCP spec's OAuth sign-in passes; was couldnt-check.]"
+   },
+   "10": {
+    "verdict": "pass",
+    "evidence": "Registry search com.zapier lists com.zapier/mcp (1.0.0-1.0.2) with remote 'https://mcp.zapier.com/api/v1/connect', the advertised URL."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "An MCP endpoint is advertised; hidden-instruction review can't be done by hand here. [Rubric amendment, 4 Dec: tools behind sign-in can't be scanned from outside; was unlabelled.]"
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://www.hubspot.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt has only a * group with path-specific Disallows (/_hcms/..., /meetings), none matching /; all 5 bot UAs got 200 text/html with the homepage title (browser 200 too)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts holds about 2,300 words of real text (nav, 'Get a demo', 'Get started free', product copy)."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'HubSpot's customer platform includes all the marketing, sales, customer service, and CRM software you need to grow your business.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home page says 'Get started free with HubSpot's free tools' and links 'Free and premium plans'; llms.txt has a Pricing section."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Contact Sales', 'Get a demo' (offers.hubspot.com/crm-platform-demo) and signup (app.hubspot.com/signup-hubspot/crm)."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt returned 200 text/plain, markdown starting '# HubSpot' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 406 with an empty body."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'HubSpot', url 'https://www.hubspot.com'."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint in llms.txt (no 'mcp' mentions) or home page; /.well-known/mcp.json returned 404."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://www.notion.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt 'User-Agent: *' 'Allow: /', no groups for the five agents; all 5 bot UAs and the browser got 200 text/html titled 'A shared brain for your team and agents | Notion'."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts holds about 370 words of real text ('Notion turns your team's knowledge into...', Pricing, Request a demo)."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Notion is where your company's knowledge and context lives so your team and agents can get more done, faster.'; llms.txt '>' line calls it 'the connected workspace... notes and docs to projects and wikis'."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home links /pricing; it returned 200 with '$0', '$10', '$20', '$10/month'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Request a demo' (/contact-sales) and 'Try Notion' / 'Get Notion free' (/signup)."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt returned 200 text/plain, markdown starting '# Notion' with a '>' summary."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Notion', url 'https://www.notion.com/'."
+   },
+   "4": {
+    "verdict": "pass",
+    "evidence": "/.well-known/mcp.json (200 application/json) gives 'endpoint': 'https://mcp.notion.com/mcp' (no 'url' field); initialize POST returned 401 with OAuth WWW-Authenticate, so tool listing can't be seen without an account. [Rubric amendment, 4 Dec: an endpoint that answers with the MCP spec's OAuth sign-in passes; was couldnt-check.]"
+   },
+   "10": {
+    "verdict": "pass",
+    "evidence": "Registry search com.notion lists com.notion/mcp (1.0.0-1.2.0) with remote 'https://mcp.notion.com/mcp'."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "An MCP endpoint is advertised (mcp.json); hidden-instruction review can't be done by hand here. [Rubric amendment, 4 Dec: tools behind sign-in can't be scanned from outside; was unlabelled.]"
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://mailchimp.com": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt is just 'User-agent: *' with no rules (all allowed); all 5 bot UAs and the browser got 200 text/html titled 'Email & SMS Marketing Platform | Mailchimp'."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts holds about 1,800 words of real text ('Join Mailchimp with a free 14-day trial...', features)."
+   },
+   "6": {
+    "verdict": "fail",
+    "evidence": "Meta/og description 'Utilize real-time user behavior data and artificial intelligence to convert more customers. Easy to use, get started for free!' never says email/SMS marketing; llms.txt '>' line is 'Comprehensive analysis and documentation of web content'."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home page says 'Join Mailchimp with a free 14-day trial or save 15%'; /pricing/marketing/ returned 200 with '$299' and 'Start Free Trial'."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Start Free Trial' (login.mailchimp.com/signup/) and a sales phone number."
+   },
+   "2a": {
+    "verdict": "pass",
+    "evidence": "/llms.txt returned 200 text/plain, markdown starting '# Mailchimp - Complete Web Content Analysis'."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home page JSON-LD has Organization name 'Mailchimp', url 'https://mailchimp.com/'."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No MCP endpoint in llms.txt (no 'mcp' mentions) or home page; /.well-known/mcp.json returned 404."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://www.airbnb.com": {
+   "1": {
+    "verdict": "fail",
+    "evidence": "robots.txt has 'User-agent: GPTBot' 'Disallow: /' and 'User-agent: ClaudeBot' 'Disallow: /'; all 5 bot UAs also got 403 Akamai 'Access Denied' (browser got 200)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "The served page (fetched with the browser UA) holds about 970 words of real text in raw HTML (listings, 'Become a host', prices); a plain browser request first got a geo hand-off form to airbnb.ca."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Get an Airbnb for every kind of trip \u2192 7 million vacation rentals \u2192 2 million Guest Favourites \u2192 220+ countries and regions worldwide'."
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Home page shows listing prices such as '$638 CAD total'; no pricing link, but price figures are on the page."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Log in or sign up' (/signup_login) and help/contact-us."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt redirected to /404, 404 text/html."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "Home page JSON-LD is only WebSite/SearchAction; /homes has the same and /help has none. No Organization."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No llms.txt; /.well-known/mcp.json 404; no MCP URL in home page text."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 (redirect to /404)."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 (redirect to /404), so there is no report."
+   }
+  },
+  "https://www.nytimes.com": {
+   "1": {
+    "verdict": "fail",
+    "evidence": "robots.txt has 'Disallow: /' groups for ChatGPT-User, ClaudeBot, Claude-User, GPTBot and PerplexityBot; all bot UAs got 403."
+   },
+   "2c": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page unreachable from here: every UA, browser included, got 403 'Not Authorized - The New York Times'."
+   },
+   "6": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 403 to every UA, so its meta description can't be read; no llms.txt (404)."
+   },
+   "3": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 403 to every UA; no llms.txt (404)."
+   },
+   "5": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 403 to every UA; no llms.txt (404)."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt returned 404 text/html."
+   },
+   "2b": {
+    "verdict": "couldnt-check",
+    "evidence": "GET / with Accept: text/markdown returned 403 text/html (same block as every request)."
+   },
+   "8": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 403 to every UA, so JSON-LD can't be read."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "/llms.txt 404 and /.well-known/mcp.json 404; home page text unreadable (403), so nothing advertised where it could be seen."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://www.bbc.co.uk": {
+   "1": {
+    "verdict": "fail",
+    "evidence": "robots.txt has 'Disallow: /' groups for ClaudeBot, GPTBot, ChatGPT-User and PerplexityBot (Claude-User falls to *, allowed); all UAs got 200 'BBC - Home'."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts holds about 1,900 words of real text (headlines and summaries)."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'The best of the BBC, with the latest news and sport headlines, weather, TV & radio highlights and much more from across the whole of BBC Online.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "evidence": "No price figure or statement of how pricing works on the home page (only video titles mentioning the licence fee); no pricing link; no llms.txt."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Contact the BBC' (https://www.bbc.co.uk/contact)."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt returned 404 text/html."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "pass",
+    "evidence": "Home JSON-LD publisher is NewsMediaOrganization name 'BBC' with no url (only a logo url); /news and /sport have the same shape ('BBC News', 'BBC Sport', no url). [Reviewed 4 Dec after the checker disagreed: /schedules/p00fzl9m, one of the home page's first five same-site links, has Organization \"BBC\" with url https://www.bbc.co.uk/. Label corrected from fail.]"
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No llms.txt; /.well-known/mcp.json 404; no MCP URL in home page text."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://www.amazon.com": {
+   "1": {
+    "verdict": "fail",
+    "evidence": "robots.txt has 'Disallow: /' groups for GPTBot, PerplexityBot, ClaudeBot, Claude-User and ChatGPT-User; home page returned 202 with an empty body to every UA."
+   },
+   "2c": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 202 with an empty body to every UA, browser included (a bot challenge), so the HTML can't be read."
+   },
+   "6": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 202 empty to every UA; no llms.txt (404)."
+   },
+   "3": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 202 empty to every UA; no llms.txt (404)."
+   },
+   "5": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 202 empty to every UA; no llms.txt (404)."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt returned 404 text/html."
+   },
+   "2b": {
+    "verdict": "couldnt-check",
+    "evidence": "GET / with Accept: text/markdown returned 202 with an empty body, like every request."
+   },
+   "8": {
+    "verdict": "couldnt-check",
+    "evidence": "Home page returned 202 empty to every UA, so JSON-LD can't be read."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "/llms.txt 404 and /.well-known/mcp.json 404; home page unreadable, so nothing advertised where it could be seen."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  },
+  "https://www.wikipedia.org": {
+   "1": {
+    "verdict": "couldnt-check",
+    "evidence": "robots.txt (www redirects to en.wikipedia.org/robots.txt) has no groups for the five agents and the * group only disallows /w/, /api/, /wiki/Special: etc.; Claude-User, GPTBot, ChatGPT-User, PerplexityBot got 200, but ClaudeBot got 403 'Too many requests. Please contact bot-traffic@wikimedia.org' (twice)."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts holds about 1,100 words of real text (language editions, article counts, project links)."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'Wikipedia is a free online encyclopedia, created and edited by volunteers around the world and hosted by the Wikimedia Foundation.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "evidence": "Meta description and page say it is a 'free online encyclopedia'; the donation banner gives '$2.75'."
+   },
+   "5": {
+    "verdict": "fail",
+    "evidence": "Home page has only donation links ('Donate now', donate.wikimedia.org) and project links; no contact, sign-up, register or email link."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt redirected to en.wikipedia.org/llms.txt, 404 text/html."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "Home page has no JSON-LD; en.wikipedia.org/ has Organization 'Wikimedia Foundation, Inc.' as publisher but no url (and is another host)."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No llms.txt; /.well-known/mcp.json 404; no MCP URL in home page text."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 (redirected to en.wikipedia.org)."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 (redirected to en.wikipedia.org), so there is no report."
+   }
+  },
+  "https://www.gov.uk": {
+   "1": {
+    "verdict": "pass",
+    "evidence": "robots.txt * group only disallows /*/print$ and /search/all*, no groups for the five agents; all 5 bot UAs and the browser got 200 'Welcome to GOV.UK'."
+   },
+   "2c": {
+    "verdict": "pass",
+    "evidence": "Raw HTML stripped of scripts holds about 800 words of real text (cookie notice, topic list, services)."
+   },
+   "6": {
+    "verdict": "pass",
+    "evidence": "Meta description: 'GOV.UK - The best place to find government services and information.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "evidence": "No price figure, pricing link or statement of how pricing works on the home page; no llms.txt."
+   },
+   "5": {
+    "verdict": "pass",
+    "evidence": "Home page links 'Contact' (/contact) and 'HMRC account: sign in or set up' (/log-in-register-hmrc-online-services)."
+   },
+   "2a": {
+    "verdict": "fail",
+    "evidence": "/llms.txt returned 404 text/html."
+   },
+   "2b": {
+    "verdict": "fail",
+    "evidence": "GET / with Accept: text/markdown returned 200 text/html."
+   },
+   "8": {
+    "verdict": "fail",
+    "evidence": "No JSON-LD on the home page, /browse or /government/organisations (first same-site links)."
+   },
+   "4": {
+    "verdict": "fail",
+    "evidence": "No llms.txt; /.well-known/mcp.json 404; no MCP URL in home page text."
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised, so there is no URL to look up in the registry."
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "evidence": "No MCP endpoint advertised."
+   },
+   "12": {
+    "verdict": "fail",
+    "evidence": "GET /.well-known/ard.json returned 404 text/html."
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "evidence": "GET /.well-known/agent-traffic.json returned 404 text/html, so there is no report."
+   }
+  }
+ }
+}

@@ -102,6 +102,9 @@
 <p>A daily job deletes sightings older than 35 days. It also publishes a summary of the last 30 days: for each platform, the days it was seen and the kinds of content it read. The summary is public at <a href="https://universalagents.ai/.well-known/agent-traffic.json">https://universalagents.ai/.well-known/agent-traffic.json</a></p>
 <p>Each such request also writes one line to the runtime log: the user-agent token, the platform, the content group, the path and the time.</p>
 
+<h2>The agent-readiness scorecard</h2>
+<p>When you enter an address at <a href="https://universalagents.ai/scorecard">https://universalagents.ai/scorecard</a>, our server fetches that site's public pages the way AI agents do and shows you the result. We don't store the address or the result. One line goes to the runtime log: how many checks ran and how long they took.</p>
+
 <h2>Calls to our MCP server</h2>
 <p>Our MCP server at <a href="https://universalagents.ai/mcp">https://universalagents.ai/mcp</a> answers questions about Universal Agents. Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time. The arguments of a call are never logged. We keep the line to see which tools are called, by which clients, and whether they work.</p>
 <p><code>request_intro</code> drafts an intro email, with a mailto link, for the person to send themselves. It sends nothing and stores nothing.</p>

@@ -1,0 +1,1626 @@
+{
+ "ran": "2026-12-04",
+ "from": "local",
+ "sites": {
+  "https://universalagents.ai": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "pass",
+    "detail": "Accept: text/markdown returned text/markdown; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "928 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Your agency in your pocket. Universal Agents builds Interplay for independent creative agencies: your agency's living library and playbook, '"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$24\u201328K for 8 to 10 weeks'"
+   },
+   "4": {
+    "verdict": "pass",
+    "detail": "https://universalagents.ai/mcp: 4 tools; called about_universal_agents and got an answer"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: mailto:hello@universalagents.ai"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Universal Agents' in 4 JSON-LD nodes; 6 prices, all match llms.txt"
+   },
+   "9": {
+    "verdict": "pass",
+    "detail": "report updated 0d ago; platforms: Amazon, Anthropic, ByteDance, Common Crawl, DuckDuckGo, Google, Meta, OpenAI, Perplexity"
+   },
+   "10": {
+    "verdict": "pass",
+    "detail": "ai.universalagents/universal-agents lists https://universalagents.ai/mcp"
+   },
+   "11": {
+    "verdict": "pass",
+    "detail": "4 tools, 4 calls and 2 views scanned: no hidden instructions, invisible Unicode or terminal controls"
+   },
+   "12": {
+    "verdict": "pass",
+    "detail": "https://universalagents.ai/.well-known/ard.json: 0 errors, 0 warnings (ARD tester, spec v0.91); https://universalagents.ai/.well-known/did.json: id did:web:universalagents.ai is the manifest's identity"
+   }
+  },
+  "https://example.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html; charset=utf-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "a short page (27 words), all of it in the HTML"
+   },
+   "6": {
+    "verdict": "fail",
+    "detail": "no summary line in llms.txt and no page description of five words or more"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "fail",
+    "detail": "no contact, booking, trial or sign-up link in llms.txt or on the page"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://example.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://stripe.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "2012 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Stripe is a technology company that provides financial infrastructure for businesses. Businesses of every size\u2014from new startups to establis'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$10.00\n  \n\n  \n\n  \n\n  \n  \n \n     \n  \n\n  \n     \n       per\u00a0month' on /en-ca/pricing"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://stripe.com/contact/sales"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Stripe' in 12 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://stripe.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://vercel.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "pass",
+    "detail": "Accept: text/markdown returned text/markdown; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "556 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Vercel is the agentic infrastructure company. As the team behind Next.js, AI SDK and eve, Vercel is the platform where humans and AI agents '"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$0  /mo' on /pricing"
+   },
+   "4": {
+    "verdict": "pass",
+    "detail": "https://mcp.vercel.com answers and asks the agent to sign in (OAuth), as the MCP spec sets out; its tools are behind the sign-in"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://vercel.com/get-started.md"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Vercel Inc.' in 3 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "pass",
+    "detail": "com.vercel/vercel-mcp lists https://mcp.vercel.com"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "https://mcp.vercel.com asks for sign-in, so its tools can't be scanned from outside"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://vercel.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://cloudflare.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "pass",
+    "detail": "Accept: text/markdown returned text/markdown; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1180 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Cloudflare is a global cloud connectivity company operating in 335+ cities worldwide. It provides a unified platform spanning developer infr'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$0  /month'"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /fonts/STKBureauSans-Book.otf"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Cloudflare' in 12 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://cloudflare.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://supabase.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "pass",
+    "detail": "Accept: text/markdown returned text/markdown; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1444 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Supabase is a Postgres development platform. Each index below lists every page in one area of the docs: a guide section, an SDK, the CLI, or'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$ 0  / month' on /pricing"
+   },
+   "4": {
+    "verdict": "pass",
+    "detail": "https://mcp.supabase.com/mcp answers and asks the agent to sign in (OAuth), as the MCP spec sets out; its tools are behind the sign-in"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://supabase.com/docs/guides/auth/social-sign-in/auth-facebook.md"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Supabase' in 6 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "pass",
+    "detail": "com.supabase/mcp lists https://mcp.supabase.com/mcp"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "https://mcp.supabase.com/mcp asks for sign-in, so its tools can't be scanned from outside"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://supabase.com/.well-known/ard.json: conformant, but 1 warnings"
+   }
+  },
+  "https://linear.app": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "pass",
+    "detail": "Accept: text/markdown returned text/markdown; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1629 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Linear is a purpose-built tool for planning and building products. Meet the system for modern software development. Streamline issues, proje'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$10 per user' on /pricing"
+   },
+   "4": {
+    "verdict": "pass",
+    "detail": "https://mcp.linear.app/mcp answers and asks the agent to sign in (OAuth), as the MCP spec sets out; its tools are behind the sign-in"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://linear.app/contact.md"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (2 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "pass",
+    "detail": "app.linear/linear lists https://mcp.linear.app/mcp"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "https://mcp.linear.app/mcp asks for sign-in, so its tools can't be scanned from outside"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://linear.app/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.anthropic.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html; charset=utf-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "320 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: a 'Try' link to https://claude.ai/"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Anthropic' in 1 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.anthropic.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://github.com": {
+   "1": {
+    "verdict": "couldnt-check",
+    "detail": "the site turned our test visits away, even as a browser, so it is screening our server, not agents; robots.txt allows ClaudeBot, Claude-User, GPTBot, ChatGPT-User, PerplexityBot"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "status 406"
+   },
+   "2c": {
+    "verdict": "couldnt-check",
+    "detail": "no agent got the page"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'GitHub is a developer platform for building, shipping, and maintaining software. It provides cloud-based Git repository hosting, CI/CD via G'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "no figure, but it says how pricing works: 'free to use'"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://docs.github.com/en/copilot/get-started/best-practices"
+   },
+   "8": {
+    "verdict": "couldnt-check",
+    "detail": "no agent got the page"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://github.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.shopify.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1169 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: '[Shopify](https://www.shopify.com/about) is the leading commerce platform for starting, running, and growing a business. Millions of busines'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$1/month'"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://www.shopify.com/free-trial"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.shopify.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://zapier.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "pass",
+    "detail": "Accept: text/markdown returned text/markdown; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "4229 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Root map for AI agents and developer tools. Per-surface indexes live in [Surfaces](#surfaces); topic-keyed cross-references live in [Topics]'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$150,000 a year'"
+   },
+   "4": {
+    "verdict": "pass",
+    "detail": "https://mcp.zapier.com/api/v1/connect answers and asks the agent to sign in (OAuth), as the MCP spec sets out; its tools are behind the sign-in"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://docs.zapier.com/mcp/get-started/quickstart.md"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Zapier' in 20 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "pass",
+    "detail": "com.zapier/mcp lists https://mcp.zapier.com/api/v1/connect"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "https://mcp.zapier.com/api/v1/connect asks for sign-in, so its tools can't be scanned from outside"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://zapier.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.hubspot.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html;charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "2366 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'HubSpot is an AI-powered customer platform connecting marketing, sales, service, content, data, commerce, and AI in one system built around '"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$0    /mo' on /pricing/marketing"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://www.hubspot.com/products/get-started"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'HubSpot' in 11 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.hubspot.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.notion.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "374 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Notion is the connected workspace where better, faster work happens. From notes and docs to projects and wikis, Notion's highly customizable'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$0  per seat' on /pricing"
+   },
+   "4": {
+    "verdict": "pass",
+    "detail": "https://mcp.notion.com/mcp answers and asks the agent to sign in (OAuth), as the MCP spec sets out; its tools are behind the sign-in"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://www.notion.com/contact-sales"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Notion' in 18 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "pass",
+    "detail": "com.notion/mcp lists https://mcp.notion.com/mcp"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "https://mcp.notion.com/mcp asks for sign-in, so its tools can't be scanned from outside"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.notion.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://mailchimp.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=UTF-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1828 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Comprehensive analysis and documentation of web content'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$299 per month' on /pricing/marketing/"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://mailchimp.com/help/about-predicted-demographics/"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Mailchimp' in 18 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://mailchimp.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.airbnb.com": {
+   "1": {
+    "verdict": "fail",
+    "detail": "robots.txt blocks ClaudeBot, GPTBot"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 403, text/html"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "status 403"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "559 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Get an Airbnb for every kind of trip \u2192 7 million vacation rentals \u2192 2 million Guest Favourites \u2192 220+ countries and regions worldwide'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /signup_login"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (1 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.airbnb.com/.well-known/ard.json: status 403"
+   }
+  },
+  "https://www.nytimes.com": {
+   "1": {
+    "verdict": "fail",
+    "detail": "robots.txt blocks ClaudeBot, Claude-User, GPTBot, ChatGPT-User, PerplexityBot"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 403, no type"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "status 403"
+   },
+   "2c": {
+    "verdict": "couldnt-check",
+    "detail": "no agent got the page"
+   },
+   "6": {
+    "verdict": "couldnt-check",
+    "detail": "nothing readable to search"
+   },
+   "3": {
+    "verdict": "couldnt-check",
+    "detail": "nothing readable to search"
+   },
+   "5": {
+    "verdict": "couldnt-check",
+    "detail": "nothing readable to search"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "8": {
+    "verdict": "couldnt-check",
+    "detail": "no agent got the page"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.nytimes.com/.well-known/ard.json: status 403"
+   }
+  },
+  "https://www.bbc.co.uk": {
+   "1": {
+    "verdict": "fail",
+    "detail": "robots.txt blocks ClaudeBot, GPTBot, ChatGPT-User, PerplexityBot"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html; charset=utf-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "2060 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'The best of the BBC, with the latest news and sport headlines, weather, TV & radio highlights and much more from across the whole of BBC Onl'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: https://www.bbc.co.uk/contact"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'BBC' in 62 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.bbc.co.uk/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.amazon.com": {
+   "1": {
+    "verdict": "fail",
+    "detail": "robots.txt blocks ClaudeBot, Claude-User, GPTBot, ChatGPT-User, PerplexityBot"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 503, text/html"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "status 202"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "a short page (0 words), all of it in the HTML"
+   },
+   "6": {
+    "verdict": "fail",
+    "detail": "no summary line in llms.txt and no page description of five words or more"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "fail",
+    "detail": "no contact, booking, trial or sign-up link in llms.txt or on the page"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.amazon.com/.well-known/ard.json: status 503"
+   }
+  },
+  "https://www.wikipedia.org": {
+   "1": {
+    "verdict": "couldnt-check",
+    "detail": "robots.txt allows them, and other agents got in, but our visits as ClaudeBot were turned away. Real ones may be let in by address, or blocked: we can't tell from outside"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 403, text/plain"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "status 403"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1109 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Wikipedia is a free online encyclopedia, created and edited by volunteers around the world and hosted by the Wikimedia Foundation.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "fail",
+    "detail": "no contact, booking, trial or sign-up link in llms.txt or on the page"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.wikipedia.org/.well-known/ard.json: status 403"
+   }
+  },
+  "https://www.gov.uk": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html; charset=utf-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "805 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'GOV.UK - The best place to find government services and information.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /log-in-register-hmrc-online-services"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (5 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.gov.uk/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.mckinsey.com": {
+   "1": {
+    "verdict": "couldnt-check",
+    "detail": "unreachable for: ClaudeBot, Claude-User, PerplexityBot"
+   },
+   "2a": {
+    "verdict": "couldnt-check",
+    "detail": "The read operation timed out"
+   },
+   "2b": {
+    "verdict": "couldnt-check",
+    "detail": "fetch failed"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "441 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'McKinsey partners with leaders on strategy, innovating to net zero, leading with tech, and building capabilities for a sustainable, inclusiv'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /featured-insights/mckinsey-on-books/strategy-and-value"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "couldnt-check",
+    "detail": "https://www.mckinsey.com/.well-known/ard.json unreachable: ran out of time"
+   }
+  },
+  "https://www.deloitte.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html; charset=iso-8859-1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html;charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1389 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Get forward-thinking business advice. With over 150 years of experience, Deloitte is one of the leading professional services firms in Canad'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works (looked on /ca/en/services/tax/services/transfer-pricing.html too)"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /ca/en/contact/contact-us.html?icid=top_contact-us"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (25 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.deloitte.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.cliffordchance.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html; charset=UTF-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=UTF-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1506 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'One of the largest international law firms, dedicated to creating advantage for our clients. Get in touch today for expert advice.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: https://www.cliffordchance.com/about_us/media_centre/global_media_contacts.html"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.cliffordchance.com/.well-known/ard.json: status 403"
+   }
+  },
+  "https://www.nhs.uk": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "380 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Find information and services to help you manage your health.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /nhs-services/gps/gp-appointments-and-bookings/"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'NHS website' in 5 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.nhs.uk/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.ft.com": {
+   "1": {
+    "verdict": "fail",
+    "detail": "robots.txt blocks ClaudeBot, PerplexityBot"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 403, text/html; charset=UTF-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "status 403"
+   },
+   "2c": {
+    "verdict": "couldnt-check",
+    "detail": "no agent got the page"
+   },
+   "6": {
+    "verdict": "couldnt-check",
+    "detail": "nothing readable to search"
+   },
+   "3": {
+    "verdict": "couldnt-check",
+    "detail": "nothing readable to search"
+   },
+   "5": {
+    "verdict": "couldnt-check",
+    "detail": "nothing readable to search"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "8": {
+    "verdict": "couldnt-check",
+    "detail": "no agent got the page"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.ft.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://www.patagonia.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 200, text/html"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "172 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'We're working on it. System maintenance is in progress.'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: mailto:customerservice.europe@patagonia.com"
+   },
+   "8": {
+    "verdict": "fail",
+    "detail": "no schema.org Organization with name and url (0 JSON-LD nodes)"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.patagonia.com/.well-known/ard.json: 1 errors"
+   }
+  },
+  "https://www.ikea.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/plain; charset=utf-8"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "411 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Furniture, home accessories, design ideas and inspiration for big dreams and small budgets. A better everyday life begins at home!'"
+   },
+   "3": {
+    "verdict": "fail",
+    "detail": "no price, and nothing on how pricing works"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: https://www.ikea.com/global/en/stories/ideas-inspiration/make-space-for-what-you-love-billy-bookcase-living-room-storage"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'IKEA' in 16 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://www.ikea.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://monzo.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html; charset=utf-8"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "2751 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Your salary sorted into Pots. Your spare change turned into savings. Your money, doing what it should with Monzo.'"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found 'from \u00a33'"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /current-account/joint-account"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Monzo Bank' in 2 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://monzo.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://basecamp.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "fail",
+    "detail": "status 404, text/html"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1203 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "page description: 'Trusted by millions, Basecamp puts everything you need to get work done in one place. It\u2019s the calm, organized way to manage projects, work '"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$29 /mo' on /pricing"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "on the page: /assets/css/signup.css?v=1.6.47"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Basecamp' in 24 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://basecamp.com/.well-known/ard.json: status 404"
+   }
+  },
+  "https://calendly.com": {
+   "1": {
+    "verdict": "pass",
+    "detail": "5 agents got the page; robots.txt allows them"
+   },
+   "2a": {
+    "verdict": "pass",
+    "detail": "present, starts with an H1"
+   },
+   "2b": {
+    "verdict": "fail",
+    "detail": "Accept: text/markdown returned text/html"
+   },
+   "2c": {
+    "verdict": "pass",
+    "detail": "1740 words in the raw HTML"
+   },
+   "6": {
+    "verdict": "pass",
+    "detail": "llms.txt: 'Calendly is an AI-powered meeting and scheduling platform that handles the work around meetings \u2014 booking, routing, payments, meeting prep, '"
+   },
+   "3": {
+    "verdict": "pass",
+    "detail": "found '$10      /seat' on /pricing"
+   },
+   "4": {
+    "verdict": "fail",
+    "detail": "no MCP endpoint in llms.txt, page text or /.well-known/mcp.json"
+   },
+   "5": {
+    "verdict": "pass",
+    "detail": "llms.txt: https://calendly.com/scheduling"
+   },
+   "8": {
+    "verdict": "pass",
+    "detail": "Organization 'Calendly' in 10 JSON-LD nodes"
+   },
+   "9": {
+    "verdict": "couldnt-check",
+    "detail": "no public /.well-known/agent-traffic.json; any logging is invisible from outside"
+   },
+   "10": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "11": {
+    "verdict": "couldnt-check",
+    "detail": "no MCP endpoint advertised (see 4)"
+   },
+   "12": {
+    "verdict": "fail",
+    "detail": "https://calendly.com/.well-known/ard.json: status 404"
+   }
+  }
+ }
+}

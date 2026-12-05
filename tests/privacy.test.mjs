@@ -27,7 +27,7 @@ async function liveMcp() {
     return res;
   };
   const init = await call({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { clientInfo: { name: 'privacy-test', version: '9.9' } } });
-  const args = { name: 'Ada Placeholder', agency: 'Zzq Agency', size: '12', goal: 'zzq-goal-text' };
+  const args = { name: 'Ada Placeholder', agency: 'Zzq Agency', size: 'zzq-size', goal: 'zzq-goal-text' };
   const lines = [];
   const log = console.log;
   console.log = (...a) => lines.push(a.join(' '));
