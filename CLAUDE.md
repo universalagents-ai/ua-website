@@ -69,6 +69,8 @@ middleware.js       # Markdown negotiation + AI-crawler sightings
 .well-known/        # mcp.json server card, mcp-registry-auth key
 server.json         # The official MCP registry entry
 scripts/agent-check.py      # Agent-readiness check: python3 scripts/agent-check.py https://universalagents.ai
+api/scorecard.py, src/pages/scorecard.html  # /scorecard: the same checks on any site, in tiers (Essentials, Better, Frontier)
+scripts/calibrate.py        # How often the checker agrees with independent labels on tests/calibration/ (30 public sites)
 public-brain.txt            # The ua-brain files the site's agent may read (whole files, each line public)
 brain/                      # Their copy + manifest.json (source commit, sha256), served at /brain/<path>
 scripts/sync-public-brain.mjs  # Refreshes brain/ from ua-brain: UA_BRAIN=~/Developer/ua-brain node scripts/sync-public-brain.mjs
@@ -77,7 +79,10 @@ assets/fonts/, assets/svg/, assets/video/
 
 ## Agents read this site too
 - Prices and product wording come from ua-brain (the price card in `governance/pricing-rules.md`, the Interplay lexicon). When they change, update `llms.txt` (the MCP server follows) and the JSON-LD offers on `/interplay`; `agent-check` check 8 fails if JSON-LD prices disagree with `llms.txt`.
-- Run `agent-check` after any deploy: 10/10 is the bar.
+- Run `agent-check` after any deploy: every check passes is the bar.
+- A change to a check's rule gets a case in `tests/agent-check-cases.test.mjs`, and a calibration rerun
+  (`python3 scripts/calibrate.py run` then `compare`); report the new agreement in `tests/calibration/README.md`.
+  Never add a client, prospect or partner to the calibration set.
 
 ## Conventions
 - All styles are in `<style>` in `<head>` — no external CSS files
