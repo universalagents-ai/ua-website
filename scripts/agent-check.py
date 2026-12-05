@@ -699,6 +699,30 @@ def tier_summary(results):
     return out
 
 
+# The overall score's weights: the essentials carry most of it, so a business with every essential and
+# every "better" check scores 85 without any frontier standard; the frontier is the last 15.
+WEIGHTS = {"essentials": 60, "better": 25, "frontier": 15}
+BANDS = [(85, "Agent ready"), (50, "Partly agent ready"), (0, "Not agent ready yet")]
+
+
+def overall(tiers):
+    """One score out of 100 from the tier counts, and its band. Each tier gives its weight times the
+    share of its checked checks that passed; a tier we couldn't check at all is left out and the rest
+    scaled up. No score when the essentials couldn't be checked: the rest alone would mislead.
+    "Agent ready" needs every essential to pass, whatever the number."""
+    by = {t["tier"]: t for t in tiers}
+    if not by["essentials"]["checked"]:
+        return {"score": None, "band": "Couldn't score"}
+    scored = [t for t in tiers if t["checked"]]
+    score = round(100 * sum(WEIGHTS[t["tier"]] * t["passed"] / t["checked"] for t in scored)
+                  / sum(WEIGHTS[t["tier"]] for t in scored))
+    band = next(name for floor, name in BANDS if score >= floor)
+    e = by["essentials"]
+    if band == "Agent ready" and e["passed"] < e["checked"]:
+        band = "Partly agent ready"
+    return {"score": score, "band": band}
+
+
 def main(argv):
     sites = argv or ["https://universalagents.ai", "https://interplay.md"]
     verdicts = []
@@ -708,8 +732,11 @@ def main(argv):
         for name, verdict, detail in results:
             verdicts.append(verdict)
             print(f"  {verdict:<14} {tier(name):<11} {name:<26} {detail}")
-        print("  " + " · ".join(f"{t['tier']} {t['passed']}/{t['checked']}" + (f" ({t['unchecked']} couldn't check)" if t["unchecked"] else "")
-                               for t in tier_summary(results)))
+        tiers = tier_summary(results)
+        score = overall(tiers)
+        print(f"  overall {score['score'] if score['score'] is not None else '-'}/100 ({score['band']}) · "
+              + " · ".join(f"{t['tier']} {t['passed']}/{t['checked']}" + (f" ({t['unchecked']} couldn't check)" if t["unchecked"] else "")
+                           for t in tiers))
     passed = verdicts.count(PASS)
     print(f"\n{passed}/{len(verdicts)} pass · {verdicts.count(FAIL)} fail · {verdicts.count(GREY)} couldnt-check")
     return 1 if FAIL in verdicts else 2 if GREY in verdicts else 0

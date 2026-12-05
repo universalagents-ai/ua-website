@@ -79,8 +79,24 @@
     .sc__hint { color: var(--ua-gray); font-size: 0.8125rem; }
     .sc__status { min-height: 1.6em; margin-top: 1rem; }
     .sc__status.is--error { color: #b3261e; }
-    .sc__score { font-size: 2.5rem; font-weight: 700; line-height: 1; margin: 2rem 0 0.25rem; font-variant-numeric: tabular-nums; }
-    .sc__site { color: var(--ua-gray); margin: 0 0 1.5rem; word-break: break-all; }
+    .sc__summary { margin-top: 2rem; padding: 1.5rem; background: #fff; border: 1px solid var(--ip-border); }
+    .sc__site { color: var(--ua-gray); margin: 0; word-break: break-all; font-size: 0.8125rem; }
+    .sc__score { margin: 0.5rem 0 0; line-height: 1; font-variant-numeric: tabular-nums; }
+    .sc__num { font-size: 3.5rem; font-weight: 700; }
+    .sc__num:focus { outline: none; }
+    .sc__outof { font-size: 1.25rem; color: var(--ua-gray); margin-left: 0.25rem; }
+    .sc__band { font-weight: 700; margin: 0.75rem 0 0.25rem; }
+    .sc__band.is--ready { color: #0b7a3b; } .sc__band.is--partly { color: #8a5a00; } .sc__band.is--not { color: #b3261e; }
+    .sc__verdict { margin: 0 0 1.25rem; }
+    .sc .sc__tiers { list-style: none; padding: 0; margin: 0; }
+    .sc .sc__tiers li { margin: 0; border-top: 1px solid var(--ip-border); }
+    .sc__tierline { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 0; color: inherit; text-decoration: none; }
+    a.sc__tierline:hover .sc__tiername { text-decoration: underline; text-underline-offset: 0.2em; }
+    .sc__tiername { flex: 0 0 6.5rem; font-weight: 700; }
+    .sc__bar { flex: 1 1 auto; height: 0.4rem; background: rgba(0, 0, 0, 0.08); }
+    .sc__bar > span { display: block; height: 100%; background: var(--ua-black); }
+    .sc__count { flex: 0 0 auto; min-width: 7.5rem; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+    .sc__weights { color: var(--ua-gray); font-size: 0.8125rem; margin: 0.75rem 0 0; }
     .sc .sc__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ip-border); }
     .sc__list li { display: flex; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--ip-border); margin: 0; }
     .sc__mark { flex: 0 0 6.5rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.15rem; }
@@ -93,9 +109,9 @@
     .sc__next p { margin: 0 0 1rem; }
     .sc__footer a { color: inherit; text-underline-offset: 0.2em; }
     .sc__verdict { margin: 0 0 1rem; }
-    .sc h3.sc__tier { font-size: 1rem; margin: 2rem 0 0.15rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .sc__count { font-variant-numeric: tabular-nums; }
-    .sc__tierwhy { color: var(--ua-gray); margin: 0 0 0.75rem; font-size: 0.8125rem; }
+    .sc__tiersection { margin-top: 2.5rem; scroll-margin-top: 1rem; }
+    .sc h3.sc__tierhead { font-size: inherit; font-weight: inherit; margin: 0; border-bottom: 2px solid var(--ua-black); }
+    .sc__tierwhy { color: var(--ua-gray); margin: 0.6rem 0 0.5rem; font-size: 0.8125rem; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -118,9 +134,14 @@
 <p class="sc__status" id="sc-status" role="status" aria-live="polite"></p>
 
 <section id="sc-result" hidden aria-labelledby="sc-score">
-  <p class="sc__score" id="sc-score" tabindex="-1"></p>
-  <p class="sc__site" id="sc-site"></p>
-  <p class="sc__verdict" id="sc-verdict"></p>
+  <div class="sc__summary">
+    <p class="sc__site" id="sc-site"></p>
+    <p class="sc__score"><span class="sc__num" id="sc-score" tabindex="-1"></span><span class="sc__outof" id="sc-outof">/ 100</span></p>
+    <p class="sc__band" id="sc-band"></p>
+    <p class="sc__verdict" id="sc-verdict"></p>
+    <ul class="sc__tiers" id="sc-tiersum"></ul>
+    <p class="sc__weights">The score: Essentials count for 60 points, Better for 25, Frontier for 15. A check we couldn't run never counts against you.</p>
+  </div>
   <div id="sc-tiers"></div>
   <div class="sc__next">
     <h2>Make your business agent ready</h2>
@@ -161,13 +182,27 @@
     const MARK = { pass: ['Pass', 'is--pass'], fail: ['Not yet', 'is--fail'], 'couldnt-check': ["Couldn't check", 'is--grey'] };
     const $ = id => document.getElementById(id);
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const count = t => t.checked ? `${t.passed} of ${t.checked} pass` + (t.unchecked ? ` \u00b7 ${t.unchecked} couldn't check` : '') : "Couldn't check";
+    const count = t => t.checked ? `${t.passed} of ${t.checked} pass` + (t.unchecked ? ` \u00b7 ${t.unchecked} not checked` : '') : "Couldn't check";
+    const BAND = { 'Agent ready': 'is--ready', 'Partly agent ready': 'is--partly', 'Not agent ready yet': 'is--not' };
 
-    function verdict(e) {
-      if (!e.checked) return "We couldn't check the essentials from outside: the site turned our visits away.";
-      if (e.passed === e.checked && !e.unchecked) return 'Agents can find what they need on your site.';
-      if (e.passed === e.checked) return 'Agents can find what they need here, as far as we could check from outside.';
-      return 'Agents will miss things on your site. The essentials below say what.';
+    // One line per tier, the same in the summary and at the head of its section.
+    function tierLine(t, tag) {
+      const line = el(tag, 'sc__tierline');
+      if (tag === 'a') line.href = `#tier-${t.tier}`;
+      const bar = el('span', 'sc__bar');
+      const fill = el('span');
+      fill.style.width = t.checked ? `${(100 * t.passed) / t.checked}%` : '0';
+      bar.append(fill);
+      bar.setAttribute('aria-hidden', 'true');
+      line.append(el('span', 'sc__tiername', TIERS[t.tier][0]), bar, el('span', 'sc__count', count(t)));
+      return line;
+    }
+
+    function verdict(overall, e) {
+      if (overall.score === null) return "The site turned our visits away, so we couldn't score it from outside.";
+      if (overall.band === 'Agent ready') return 'Agents can find what they need here, and act on it for their person.';
+      if (e.passed < e.checked) return `Agents will miss ${e.checked - e.passed} of the ${e.checked} essentials. Start there: they are below.`;
+      return 'You have the essentials. The rest makes agents surer, and lets them work with you directly.';
     }
 
     async function run(url) {
@@ -180,13 +215,19 @@
         const body = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(body.error || 'The check could not run. Try again in a moment.');
         const essentials = body.tiers.find(t => t.tier === 'essentials');
-        $('sc-score').textContent = essentials.checked ? `${essentials.passed} of ${essentials.checked}` : '\u2014';
-        $('sc-site').textContent = `essentials pass for ${body.site}`;
-        $('sc-verdict').textContent = verdict(essentials);
-        $('sc-tiers').replaceChildren(...body.tiers.flatMap(t => {
-          const [label, why] = TIERS[t.tier];
-          const head = el('h3', 'sc__tier');
-          head.append(el('span', '', label), el('span', 'sc__count', count(t)));
+        const { score, band } = body.overall;
+        $('sc-site').textContent = `Agent readiness of ${body.site}`;
+        $('sc-score').textContent = score === null ? '\u2014' : String(score);
+        $('sc-outof').hidden = score === null;
+        $('sc-band').textContent = band;
+        $('sc-band').className = `sc__band ${BAND[band] || ''}`;
+        $('sc-verdict').textContent = verdict(body.overall, essentials);
+        $('sc-tiersum').replaceChildren(...body.tiers.map(t => { const li = el('li'); li.append(tierLine(t, 'a')); return li; }));
+        $('sc-tiers').replaceChildren(...body.tiers.map(t => {
+          const section = el('section', 'sc__tiersection');
+          section.id = `tier-${t.tier}`;
+          const head = el('h3', 'sc__tierhead');
+          head.append(tierLine(t, 'span'));
           const list = el('ul', 'sc__list');
           list.append(...body.results.filter(r => r.tier === t.tier).map(r => {
             const [what, whyCheck] = CHECKS[r.name.split(' ')[0]] || [r.name, ''];
@@ -197,9 +238,10 @@
             li.append(el('span', `sc__mark ${cls}`, mark), text);
             return li;
           }));
-          return [head, el('p', 'sc__tierwhy', why), list];
+          section.append(head, el('p', 'sc__tierwhy', TIERS[t.tier][1]), list);
+          return section;
         }));
-        const subject = `Agent ready: ${body.site}, essentials ${essentials.passed} of ${essentials.checked}`;
+        const subject = `Agent ready? ${body.site} scored ${score === null ? 'no score' : score + '/100'}`;
         $('sc-mail').href = 'mailto:hello@universalagents.ai?subject=' + encodeURIComponent(subject);
         $('sc-status').textContent = '';
         $('sc-result').hidden = false;

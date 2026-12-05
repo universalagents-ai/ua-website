@@ -159,3 +159,27 @@ test('1 with the rest: when robots.txt blocks agents, the content checks still r
   assert.equal(r.results['5'][0], 'pass');
   assert.equal(r.results['2c'][0], 'pass');
 });
+
+test('overall: one score out of 100, weighted 60/25/15, and "Agent ready" needs every essential', async () => {
+  const t = (tier, passed, checked, unchecked = 0) => ({ tier, passed, checked, unchecked });
+  const score = async tiers => {
+    const child = spawn('python3', ['-c', [
+      'import importlib.util, json, sys',
+      `spec = importlib.util.spec_from_file_location("agent_check", ${JSON.stringify(CHECKER)})`,
+      'm = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)',
+      'print(json.dumps(m.overall(json.loads(sys.argv[1]))))',
+    ].join('\n'), JSON.stringify(tiers)]);
+    let out = '';
+    child.stdout.on('data', d => { out += d; });
+    await new Promise(done => child.on('close', done));
+    return JSON.parse(out);
+  };
+  assert.deepEqual(await score([t('essentials', 5, 5), t('better', 3, 3), t('frontier', 5, 5)]), { score: 100, band: 'Agent ready' });
+  assert.deepEqual(await score([t('essentials', 5, 5), t('better', 3, 3), t('frontier', 0, 2, 3)]), { score: 85, band: 'Agent ready' },
+    'every essential and every better check is agent ready without the frontier');
+  assert.deepEqual(await score([t('essentials', 4, 5), t('better', 3, 3), t('frontier', 5, 5)]), { score: 88, band: 'Partly agent ready' },
+    'a missing essential is never agent ready, whatever the number');
+  assert.deepEqual(await score([t('essentials', 2, 5), t('better', 0, 3), t('frontier', 0, 2, 3)]), { score: 24, band: 'Not agent ready yet' });
+  assert.deepEqual(await score([t('essentials', 0, 0, 5), t('better', 3, 3), t('frontier', 1, 1)]), { score: null, band: "Couldn't score" },
+    'no essentials checked, no score: the rest alone would mislead');
+});

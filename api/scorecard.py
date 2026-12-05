@@ -89,12 +89,14 @@ class handler(BaseHTTPRequestHandler):
         except Exception as e:  # a check that breaks on an odd site must not take the page down
             print(json.dumps({"evt": "scorecard-error", "error": type(e).__name__}))
             return self.reply(502, {"error": "The check stopped partway on that site. Try again, or try another address."})
+        tiers = check.tier_summary(results)
         rows = [{"name": n, "tier": check.tier(n), "verdict": v, "detail": d} for n, v, d in results]
         print(json.dumps({"evt": "scorecard", "checks": len(rows), "ms": int((time.time() - started) * 1000)}))
         return self.reply(200, {
             "site": site,
             "results": rows,
-            "tiers": check.tier_summary(results),
+            "tiers": tiers,
+            "overall": check.overall(tiers),
         })
 
     def do_GET(self):
