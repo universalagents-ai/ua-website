@@ -125,12 +125,12 @@ const CALLS = { ask_universal_agents: askUniversalAgents };
 // Mcp-Session-Id we issue (a random id plus that name), and each tools/call can be logged with it.
 const clip = (value, n) => (typeof value === 'string' ? value.slice(0, n) : null);
 
-function sessionId(clientInfo) {
+export function sessionId(clientInfo) {
   const client = { name: clip(clientInfo?.name, 100), version: clip(clientInfo?.version, 50) };
   return `${randomUUID()}.${Buffer.from(JSON.stringify(client)).toString('base64url')}`;
 }
 
-function clientOf(header) {
+export function clientOf(header) {
   try {
     const { name, version } = JSON.parse(Buffer.from(String(header).split('.')[1], 'base64url').toString());
     return clip(name, 100) ? { name: clip(name, 100), version: clip(version, 50) } : null;
@@ -161,7 +161,7 @@ function badArguments(tool, args) {
   return null;
 }
 
-function handle(msg, client) {
+export function handle(msg, client) {
   if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
     return { jsonrpc: '2.0', id: msg?.id ?? null, error: { code: -32600, message: 'Invalid Request' } };
   }

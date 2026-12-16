@@ -25,6 +25,10 @@
       "destination": "/api/mcp"
     },
     {
+      "source": "/mcp/beta",
+      "destination": "/api/mcp-beta"
+    },
+    {
       "source": "/.well-known/agent-traffic.json",
       "destination": "/api/agent-traffic"
     },
@@ -185,6 +189,9 @@
   "functions": {
     "api/mcp.mjs": {
       "includeFiles": "{llms.txt,src/answers.md}"
+    },
+    "api/mcp-beta.mjs": {
+      "includeFiles": "{llms.txt,src/answers.md,src/skills/**}"
     },
     "api/search.mjs": {
       "includeFiles": "{answers.md,index.md,interplay.md,trust.md,privacy.md,llms.txt}"
