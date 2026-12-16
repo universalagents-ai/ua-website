@@ -60,7 +60,7 @@ Your brain is owned. Models like Claude or ChatGPT are rented. Your brain is own
 
 ### What happens to our proprietary thinking inside these systems?
 
-Your data is safe. AI models process your data and return the result. Under the business terms we use, model providers don't train on it. How long a provider keeps data depends on its terms, and zero-retention arrangements exist for enterprise. The brain holds judgment, not client data: client material stays where its access control lives.
+What happens to your data. AI models process your data and return the result. Under the business terms we use, model providers don't train on it. How long a provider keeps data depends on its terms, and zero-retention arrangements exist for enterprise. The brain holds judgment, not client data: client material stays where its access control lives.
 
 ### Our teams are at different levels with AI. How do we bring everyone along?
 
