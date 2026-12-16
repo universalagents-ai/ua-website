@@ -249,6 +249,21 @@ function audit(tool, client, outcome) {
   console.log(JSON.stringify({ evt: 'mcp-call', ts: new Date().toISOString(), tool: clip(tool, 64), client, outcome }));
 }
 
+// Arguments are checked against the tool's own schema, and a mistake comes back as a tool error the model can act on
+// (MCP: isError with a message), never as a draft built from the wrong data ("I'm [object Object]").
+const MAX_ARG = 1000;
+function badArguments(tool, args) {
+  if (args === null || typeof args !== 'object' || Array.isArray(args)) return 'Arguments must be an object of named values.';
+  const props = tool.inputSchema.properties || {};
+  const takes = Object.keys(props).length ? `It takes: ${Object.keys(props).join(', ')}, all optional text.` : 'It takes no arguments.';
+  for (const [key, value] of Object.entries(args)) {
+    if (!props[key]) return `"${tool.name}" has no argument "${key}". ${takes}`;
+    if (props[key].type === 'string' && typeof value !== 'string') return `"${key}" must be text, not ${Array.isArray(value) ? 'a list' : typeof value}. ${takes}`;
+    if (typeof value === 'string' && value.length > MAX_ARG) return `"${key}" is too long: ${MAX_ARG} characters at most.`;
+  }
+  return null;
+}
+
 function handle(msg, client) {
   if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
     return { jsonrpc: '2.0', id: msg?.id ?? null, error: { code: -32600, message: 'Invalid Request' } };
@@ -277,10 +292,12 @@ function handle(msg, client) {
       return ok({ tools: TOOLS });
     case 'tools/call': {
       const call = CALLS[msg.params?.name];
-      audit(msg.params?.name, client, call ? 'ok' : 'unknown-tool');
-      if (!call) return fail(-32602, `Unknown tool: ${msg.params?.name}`);
+      const wrong = call && badArguments(TOOLS.find(t => t.name === msg.params.name), msg.params?.arguments ?? {});
+      audit(msg.params?.name, client, !call ? 'unknown-tool' : wrong ? 'bad-arguments' : 'ok');
+      if (!call) return fail(-32602, `Unknown tool: ${msg.params?.name}. Tools: ${TOOLS.map(t => t.name).join(', ')}.`);
+      if (wrong) return ok({ content: [{ type: 'text', text: wrong }], isError: true });
       // structuredContent for current clients; the same JSON as text for clients on 2025-03-26.
-      const data = call(msg.params?.arguments || {});
+      const data = call(msg.params?.arguments ?? {});
       return ok({ content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data, isError: false });
     }
     case 'resources/list':
@@ -346,7 +363,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'This MCP server speaks Streamable HTTP: POST JSON-RPC here. No SSE stream.' });
   }
 
-  let body = req.body;
+  // Vercel parses the body on first read and throws on JSON it can't parse: that is a parse error, said as one.
+  let body;
+  try { body = req.body; } catch { body = undefined; }
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { body = undefined; }
   }
