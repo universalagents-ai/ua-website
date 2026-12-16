@@ -114,27 +114,24 @@ Interplay is for independent creative agencies. It is your agency's living libra
 
 ## Who stands behind these answers
 
-Our MCP server gives AI assistants these same kinds of answers. Every reply names its authors, the one person accountable for it, and what an agent may do with it. This is the card the server publishes about itself:
+Our MCP server gives AI assistants these same answers. Every reply names the person accountable for it and what an agent may do with it. This is the card the server publishes about itself:
 
 ```json
 // universalagents.ai/.well-known/mcp/server-card.json (trimmed)
 {
   "name": "universal-agents",
-  "description": "Universal Agents helps businesses become agent-native. Ask what we offer, our pricing, and common questions; draft an intro email. Read-only, no sign-in.",
+  "description": "Universal Agents helps businesses become agent-native. Ask what we offer, what it costs, and how to put AI agents to work in a business; every answer is one we have published. Read-only, no sign-in.",
   "url": "https://universalagents.ai/mcp",
   "authentication": "none",
   "tools": [
-    "about_universal_agents",
-    "get_pricing",
-    "answer_faq",
-    "request_intro"
+    "ask_universal_agents"
   ],
   "trust": {
     "accountable": {
       "name": "Stu Amos",
       "title": "Founder, CEO"
     },
-    "reads": "Public marketing information only: https://universalagents.ai/llms.txt.",
+    "reads": "Public marketing information only: https://universalagents.ai/llms.txt and https://universalagents.ai/answers.",
     "stores": "Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time.",
     "attestations": {
       "held": [],

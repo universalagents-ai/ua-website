@@ -60,8 +60,8 @@ test('the skill names only tools the MCP server has, with their real arguments',
   const skill = read('.well-known/agent-skills/universal-agents/SKILL.md');
   const named = [...skill.matchAll(/`([a-z_]+)`/g)].map(m => m[1]).filter(n => n.includes('_') && !n.startsWith('agent_may'));
   for (const name of named) assert.ok(TOOLS.some(t => t.name === name), name);
-  const intro = TOOLS.find(t => t.name === 'request_intro');
-  for (const arg of Object.keys(intro.inputSchema.properties)) assert.ok(skill.includes(`\`${arg}\``), arg);
+  assert.ok(named.length);
+  for (const tool of TOOLS) for (const arg of Object.keys(tool.inputSchema.properties)) assert.ok(skill.includes(`\`${arg}\``), arg);
 });
 
 test('WebMCP offers the same tools as /mcp, on the pages that load it', () => {

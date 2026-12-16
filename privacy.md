@@ -10,7 +10,7 @@ agent:
 
 > What universalagents.ai collects, why, for how long, who processes it, and how to reach us.
 
-Last updated: 2026-09-29.
+Last updated: 2026-12-16.
 
 ## Who we are
 
@@ -43,8 +43,6 @@ Each such request also writes one line to the runtime log: the user-agent token,
 ## Calls to our MCP server
 
 Our MCP server at https://universalagents.ai/mcp answers questions about Universal Agents. Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time. The arguments of a call are never logged. We keep the line to see which tools are called, by which clients, and whether they work.
-
-`request_intro` drafts an intro email, with a mailto link, for the person to send themselves. It sends nothing and stores nothing.
 
 ## Runtime logs
 

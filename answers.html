@@ -141,25 +141,22 @@
 <h3>What is Interplay?</h3>
 <p>Interplay is for independent creative agencies. It is your agency's living library and playbook, with one universal agent that understands your business. It puts your people's best work in everyone's hands.</p>
 <h2>Who stands behind these answers</h2>
-<p>Our MCP server gives AI assistants these same kinds of answers. Every reply names its authors, the one person accountable for it, and what an agent may do with it. This is the card the server publishes about itself:</p>
+<p>Our MCP server gives AI assistants these same answers. Every reply names the person accountable for it and what an agent may do with it. This is the card the server publishes about itself:</p>
 <pre><code>// universalagents.ai/.well-known/mcp/server-card.json (trimmed)
 {
   &quot;name&quot;: &quot;universal-agents&quot;,
-  &quot;description&quot;: &quot;Universal Agents helps businesses become agent-native. Ask what we offer, our pricing, and common questions; draft an intro email. Read-only, no sign-in.&quot;,
+  &quot;description&quot;: &quot;Universal Agents helps businesses become agent-native. Ask what we offer, what it costs, and how to put AI agents to work in a business; every answer is one we have published. Read-only, no sign-in.&quot;,
   &quot;url&quot;: &quot;https://universalagents.ai/mcp&quot;,
   &quot;authentication&quot;: &quot;none&quot;,
   &quot;tools&quot;: [
-    &quot;about_universal_agents&quot;,
-    &quot;get_pricing&quot;,
-    &quot;answer_faq&quot;,
-    &quot;request_intro&quot;
+    &quot;ask_universal_agents&quot;
   ],
   &quot;trust&quot;: {
     &quot;accountable&quot;: {
       &quot;name&quot;: &quot;Stu Amos&quot;,
       &quot;title&quot;: &quot;Founder, CEO&quot;
     },
-    &quot;reads&quot;: &quot;Public marketing information only: https://universalagents.ai/llms.txt.&quot;,
+    &quot;reads&quot;: &quot;Public marketing information only: https://universalagents.ai/llms.txt and https://universalagents.ai/answers.&quot;,
     &quot;stores&quot;: &quot;Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time.&quot;,
     &quot;attestations&quot;: {
       &quot;held&quot;: [],

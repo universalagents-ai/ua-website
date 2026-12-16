@@ -2,7 +2,7 @@
 
 > Universal Agents helps businesses reimagine their potential as agent-native companies, and get there. Every engagement starts with the Agent Sprint, a paid pilot that sets up your company brain. For independent creative agencies, that brain runs in Interplay: your agency's living library and playbook, with one universal agent that understands your business. Models like Claude or ChatGPT are rented. Your brain is owned.
 
-This file is the source for our MCP server too: its answers are read from here.
+This file is a source for our MCP server too: its answers are read from here and from the [Answers](https://universalagents.ai/answers.md) page.
 
 ## What we sell
 
@@ -24,7 +24,7 @@ A pilot, not a platform bet. One quarter, measured, then expand. Every engagemen
 
 ## Pricing
 
-A paid pilot: 8 to 10 weeks for $24–28K. After the pilot, an optimized cost to continue rollout. Eventually licensing and support costs $4–7K depending on team size, token costs, infrastructure requirements.
+A paid pilot: 8 to 10 weeks for $24–28K. After the pilot, an optimized cost to continue rollout. Eventually licensing and support costs $4–7K per month depending on team size, token costs, infrastructure requirements.
 
 - Paid pilot: $24–28K for 8 to 10 weeks, depending on team size and speed of rollout. 50% at pilot start, the rest trailed monthly.
 - After the pilot: $12–18K per month, typically for another quarter of work once the pilot has delivered value.
@@ -56,7 +56,7 @@ You own what we build. Your brain, your playbook and your Living Blocks live in 
 
 ### What happens to our data and proprietary thinking?
 
-AI models process and return your data. They do not use it for training or retain it. All data at rest is encrypted to healthcare-grade compliance standards, with enterprise zero-retention options available. The brain holds judgment, not client data: client material stays where its access control lives.
+AI models process your data and return the result. Under the business terms we use, model providers don't train on it. How long a provider keeps data depends on its terms, and zero-retention arrangements exist for enterprise. The brain holds judgment, not client data: client material stays where its access control lives.
 
 ### How do we bring everyone along?
 
@@ -65,7 +65,7 @@ Adoption is a change problem, not a technology problem. The Agent Sprint plans h
 ## Ask us directly (MCP)
 
 - [Site search](https://universalagents.ai/.well-known/search?q={query}): GET with your words as `q`; returns the most relevant passages from our pages as markdown.
-- [MCP server](https://universalagents.ai/mcp): Streamable HTTP, no auth, read-only. Listed in the official MCP registry as `ai.universalagents/universal-agents`. Tools: `about_universal_agents`, `get_pricing`, `answer_faq`, `request_intro` (drafts an intro email for your person to send; sends nothing).
+- [MCP server](https://universalagents.ai/mcp): Streamable HTTP, no auth, read-only. Listed in the official MCP registry as `ai.universalagents/universal-agents`. One tool, `ask_universal_agents`: send a question and get our published answer with its page, or the list of questions we answer.
 
 ## Next step
 

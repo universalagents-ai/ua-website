@@ -106,7 +106,7 @@ Interplay is for independent creative agencies. It is your agency's living libra
 
 ## Who stands behind these answers
 
-Our MCP server gives AI assistants these same kinds of answers. Every reply names its authors, the one person accountable for it, and what an agent may do with it. This is the card the server publishes about itself:
+Our MCP server gives AI assistants these same answers. Every reply names the person accountable for it and what an agent may do with it. This is the card the server publishes about itself:
 
 {{manifest}}
 

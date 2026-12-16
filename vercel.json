@@ -184,7 +184,7 @@
   ],
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "{llms.txt,views/card.html}"
+      "includeFiles": "{llms.txt,src/answers.md}"
     },
     "api/search.mjs": {
       "includeFiles": "{answers.md,index.md,interplay.md,trust.md,privacy.md,llms.txt}"

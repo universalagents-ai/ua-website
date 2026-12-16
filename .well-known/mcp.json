@@ -1,20 +1,17 @@
 {
   "name": "universal-agents",
   "title": "Universal Agents",
-  "description": "Universal Agents helps businesses become agent-native. Ask what we offer, our pricing, and common questions; draft an intro email. Read-only, no sign-in.",
+  "description": "Universal Agents helps businesses become agent-native. Ask what we offer, what it costs, and how to put AI agents to work in a business; every answer is one we have published. Read-only, no sign-in.",
   "url": "https://universalagents.ai/mcp",
   "transport": "streamable-http",
   "authentication": "none",
   "tools": [
-    "about_universal_agents",
-    "get_pricing",
-    "answer_faq",
-    "request_intro"
+    "ask_universal_agents"
   ],
   "toolsDigest": {
     "algorithm": "sha-256",
     "of": "the tools/list result as JSON, keys sorted, no whitespace",
-    "value": "d1668929485a8460f4b7657df9d6ed8151cebe62057150d49641d804e7580259"
+    "value": "a25b752a576ff5d0baad4fd727c406bfdd5dabcd91dcfc1e067d5a8ca2e58466"
   },
   "contact": "hello@universalagents.ai",
   "registryName": "ai.universalagents/universal-agents",
@@ -48,9 +45,9 @@
       }
     ],
     "data_reach": {
-      "reads": "Public marketing information only: https://universalagents.ai/llms.txt.",
+      "reads": "Public marketing information only: https://universalagents.ai/llms.txt and https://universalagents.ai/answers.",
       "stores": "Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time.",
-      "request_intro": "Its arguments are never logged. The server drafts the email and sends nothing."
+      "arguments": "The question in a call is never logged. The server sends nothing."
     },
     "auth": "none — public information only, by design",
     "attestations": {
@@ -63,10 +60,12 @@
       "document": "https://universalagents.ai/.well-known/did.json",
       "statement": "did:web ties this identity to control of the domain: resolving it fetches the DID document from the domain over HTTPS. It proves nothing more: nothing is signed with its key yet."
     },
-    "provenance_schema": 1,
+    "provenance_schema": 2,
     "fields": {
-      "provenance": "answer_type (code, pricing or product); authors, each with name and title; the one accountable person, with name, title and contact; for pricing and product answers, the ua-brain source (repo, path) and the date it took effect. answer_faq carries it on the reply and on each answer.",
-      "agent_may": "What an agent may do with the answer unsupervised: level, label and note, a level on the Delegation Map Trust Scale, 1 Tell to 7 Hands Off.",
+      "provenance": "Once per reply: one entry for each answer type in it. An entry has answer_type (pricing, product or guidance; code when no answer matched); authors, each with name and title (none when no answer matched); the one accountable person, with name and title; the source (a public page, or a ua-brain repo and path) and the date it took effect; and agent_may.",
+      "agent_may": "In each provenance entry: what an agent may do with those answers unsupervised, as level, label and note. The level is on the Delegation Map Trust Scale, 1 Tell to 7 Hands Off.",
+      "answer_type": "On each answer: which provenance entry stands behind it.",
+      "contact": "Once per reply: where to ask what the answers do not cover.",
       "levels": {
         "1": {
           "label": "Tell",

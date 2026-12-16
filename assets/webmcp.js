@@ -14,76 +14,24 @@
   };
   for (const tool of [
     {
-      "name": "about_universal_agents",
-      "title": "About Universal Agents",
-      "description": "What Universal Agents sells (Interplay: the brain, the playbook, Living Blocks, the universal agent), how an engagement starts, and who it is for.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "get_pricing",
-      "title": "Get pricing",
-      "description": "Universal Agents pricing: the paid pilot, the cost to continue rollout, and licensing and support.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "answer_faq",
-      "title": "Answer a frequently asked question",
-      "description": "Answers common questions about Universal Agents: agent readiness, working with teams, industries, timeline, what makes us different, data safety, adoption. Omit the question to get all of them.",
+      "name": "ask_universal_agents",
+      "title": "Ask Universal Agents",
+      "description": "Looks up a question in the published answers of Universal Agents, a company that helps businesses become agent-native and makes Interplay, a product for creative agencies. Use it when the user asks about Universal Agents or Interplay (what they offer, who they are for, what they cost, how to get in touch), or wants published guidance on company AI playbooks, agent orchestration, or what an AI agent may do without approval. Do not use it for general AI or coding questions, for other companies, or to decide what you may do in this conversation. It matches words in fixed English text, so ask one short question at a time: it returns up to three answers with their page links, or match \"none\" with the list of questions it can answer.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "question": {
             "type": "string",
-            "description": "The question or a keyword, e.g. \"data\" or \"how long\"."
+            "description": "One question in English, e.g. \"What does an Agent Sprint cost?\" or \"What should stay out of a playbook?\""
           }
-        }
+        },
+        "required": [
+          "question"
+        ]
       },
       "annotations": {
         "readOnlyHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "request_intro",
-      "title": "Request an intro call",
-      "description": "Drafts an intro email to Universal Agents for the person you are helping, with a mailto link they can send. Sends nothing itself.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Their name."
-          },
-          "agency": {
-            "type": "string",
-            "description": "Their agency."
-          },
-          "size": {
-            "type": "string",
-            "description": "Roughly how many people."
-          },
-          "goal": {
-            "type": "string",
-            "description": "What they want AI to change."
-          }
-        }
-      },
-      "annotations": {
-        "readOnlyHint": true,
+        "destructiveHint": false,
         "openWorldHint": false
       }
     }

@@ -142,7 +142,7 @@ test('/trust explains, from provenance.json, who stands behind the server and ea
       has(a.what, `what ${type} covers`);
       has(`Authors: ${people(a.authors).map(p => `${p.name} (${p.title})`).join(', ')}`, `${type} authors`);
       has(`Accountable: ${people([a.accountable]).map(p => `${p.name} (${p.title})`)}`, `${type} accountable`);
-      if (a.source) has(a.source, `${type} source`);
+      if (a.source ?? a.page) has(a.source ?? a.page, `${type} source`);
       has(`level ${a.agent_may.level}, ${a.agent_may.label}`, `${type} level`);
     }
     has('provenance_schema', 'the field set version');
@@ -168,9 +168,9 @@ test('/trust explains, from provenance.json, who stands behind the server and ea
   assert.equal(json('.well-known/mcp.json').trust.page, `${SITE}/trust`);
 });
 
-test('the server card documents provenance and agent_may as a versioned field set (provenance_schema: 1)', () => {
+test('the server card documents provenance and agent_may as a versioned field set (provenance_schema: 2)', () => {
   const { trust } = json('.well-known/mcp.json');
-  assert.equal(trust.provenance_schema, 1);
+  assert.equal(trust.provenance_schema, 2);
   assert.match(trust.fields?.provenance ?? '', /answer_type.*authors.*accountable.*source/s);
   assert.match(trust.fields?.agent_may ?? '', /level, label and note/);
   assert.deepEqual(trust.fields.levels, P.delegation_map.levels);

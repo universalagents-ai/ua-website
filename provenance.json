@@ -4,7 +4,7 @@
     "stu-amos": {
       "name": "Stu Amos",
       "title": "Founder, CEO",
-      "role": "Accountable for the server, its code and its product answers; code author; product answer author."
+      "role": "Accountable for the server, its code, and its product and guidance answers; code author; product and guidance answer author."
     },
     "mathew-wendell": {
       "name": "Mathew Wendell",
@@ -31,9 +31,9 @@
     "accountable": "stu-amos",
     "contact": "hello@universalagents.ai",
     "data_reach": {
-      "reads": "Public marketing information only: https://universalagents.ai/llms.txt.",
+      "reads": "Public marketing information only: https://universalagents.ai/llms.txt and https://universalagents.ai/answers.",
       "stores": "Nothing a caller sends is stored, except one line per tools/call in the runtime log: the tool name, the client name and version given at initialize, the outcome and the time.",
-      "request_intro": "Its arguments are never logged. The server drafts the email and sends nothing."
+      "arguments": "The question in a call is never logged. The server sends nothing."
     },
     "auth": "none — public information only, by design",
     "attestations": {
@@ -63,17 +63,17 @@
   },
   "answers": {
     "code": {
-      "what": "The server and its code, and what the code makes itself: the request_intro draft.",
+      "what": "The server and its code, and the reply it gives when no answer matches a question.",
       "authors": ["stu-amos", "mathew-wendell", "ingo-eichhorst", "mario-jembrih"],
       "accountable": "stu-amos",
       "agent_may": {
         "level": 3,
         "label": "Consult",
-        "note": "The draft is for the person: the agent proposes it and the person sends it. The server never sends."
+        "note": "Nothing was answered. The agent may suggest a listed question or the contact; the person decides."
       }
     },
     "pricing": {
-      "what": "get_pricing, and FAQ answers that quote a price.",
+      "what": "Answers that quote a price.",
       "authors": ["mathew-wendell"],
       "accountable": "mathew-wendell",
       "source": "governance/pricing-rules.md",
@@ -85,7 +85,7 @@
       }
     },
     "product": {
-      "what": "about_universal_agents, and FAQ answers that quote no price.",
+      "what": "Answers about Universal Agents from llms.txt that quote no price.",
       "authors": ["stu-amos", "mathew-wendell"],
       "accountable": "stu-amos",
       "source": "knowledge/01-products-commercial/interplay-lexicon.md",
@@ -94,6 +94,18 @@
         "level": 1,
         "label": "Tell",
         "note": "Restate as given. Nothing is presented as shipping unless the answer states it."
+      }
+    },
+    "guidance": {
+      "what": "Answers from the public answers page that quote no price.",
+      "authors": ["stu-amos"],
+      "accountable": "stu-amos",
+      "page": "https://universalagents.ai/answers",
+      "effective": "2026-12-16",
+      "agent_may": {
+        "level": 1,
+        "label": "Tell",
+        "note": "Restate as given, with the page. It is general guidance, not advice on one person's situation."
       }
     }
   }
