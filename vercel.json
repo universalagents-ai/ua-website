@@ -41,6 +41,10 @@
       "destination": "/answers.html"
     },
     {
+      "source": "/.well-known/search",
+      "destination": "/api/search"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
@@ -181,6 +185,9 @@
   "functions": {
     "api/mcp.mjs": {
       "includeFiles": "{llms.txt,views/card.html}"
+    },
+    "api/search.mjs": {
+      "includeFiles": "{answers.md,index.md,interplay.md,trust.md,privacy.md,llms.txt}"
     }
   },
   "crons": [
