@@ -295,12 +295,52 @@ function handle(msg, client) {
   }
 }
 
+// The page a person or an agent gets when they open /mcp as a link (a browser, a chat app reading a pasted URL).
+// A pasted /mcp once read as an error, so the assistant guessed at what we are (16 Dec). Built from llms.txt and
+// the tools, like every answer. An MCP client asking for a stream still gets 405.
+const SITE = PROVENANCE.server.operator.website;
+const PAGE = [
+  ['p', summary],
+  ['p', 'This address is our MCP server: your AI assistant can ask Universal Agents directly. It is read-only, needs no sign-in, and sends nothing on your behalf.'],
+  ['h', 'Add it to your assistant'],
+  ['li', [
+    `Claude: Settings, then Connectors, then Add custom connector. Paste ${SITE}/mcp`,
+    `Any other MCP client: Streamable HTTP at ${SITE}/mcp, no authentication.`,
+  ]],
+  ['h', 'What your assistant can ask'],
+  ['li', TOOLS.map(t => `${t.title} (${t.name}): ${t.description}`)],
+  ['h', 'Who stands behind the answers'],
+  ['p', `${TRUST.accountable.name}, ${TRUST.accountable.title}, is accountable for every answer. Each reply names its authors and its source. Contact: ${CONTACT}.`],
+  ['h', 'More'],
+  ['li', [`Everything we say about ourselves, as plain text: ${SITE}/llms.txt`, `Server card: ${SITE}/.well-known/mcp/server-card.json`, `How we handle trust: ${TRUST.page}`]],
+];
+const TITLE = 'Universal Agents · MCP server';
+const PAGE_MD = [`# ${TITLE}`, ...PAGE.map(([kind, v]) => kind === 'h' ? `## ${v}` : kind === 'li' ? v.map(x => `- ${x}`).join('\n') : v)].join('\n\n') + '\n';
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const linked = s => esc(s).replace(/https:\/\/[^\s,)]+[^\s,.)]/g, u => `<a href="${u}">${u}</a>`);
+const PAGE_HTML = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${TITLE}</title><meta name="description" content="${esc(summary)}">
+<link rel="service-desc" type="application/json" href="/.well-known/mcp/server-card.json">
+<style>body{margin:0;background:#0a0a0a;color:#e8e8e8;font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}main{max-width:44rem;margin:0 auto;padding:4rem 1.5rem}h1{font-size:1.5rem;color:#fff}h2{font-size:1rem;color:#3FFF8C;margin-top:2.5rem}a{color:#3FFF8C}li{margin:.4rem 0}</style>
+</head><body><main><h1>${TITLE}</h1>
+${PAGE.map(([kind, v]) => kind === 'h' ? `<h2>${esc(v)}</h2>` : kind === 'li' ? `<ul>${v.map(x => `<li>${linked(x)}</li>`).join('')}</ul>` : `<p>${linked(v)}</p>`).join('\n')}
+</main></body></html>
+`;
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version');
   res.setHeader('Access-Control-Expose-Headers', 'Mcp-Session-Id');
   if (req.method === 'OPTIONS') return res.status(204).end();
+  const accept = String(req.headers?.accept || '');
+  if (req.method === 'GET' && !/text\/event-stream/i.test(accept)) {
+    const html = /text\/html/i.test(accept);
+    res.setHeader('Content-Type', html ? 'text/html; charset=utf-8' : 'text/markdown; charset=utf-8');
+    res.setHeader('Vary', 'Accept');
+    return res.status(200).send(html ? PAGE_HTML : PAGE_MD);
+  }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST, OPTIONS');
     return res.status(405).json({ error: 'This MCP server speaks Streamable HTTP: POST JSON-RPC here. No SSE stream.' });

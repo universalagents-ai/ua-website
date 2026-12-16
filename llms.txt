@@ -1,6 +1,6 @@
 # Universal Agents
 
-> Your agency in your pocket. Universal Agents builds Interplay for independent creative agencies: your agency's living library and playbook, with one universal agent that understands your business. Models like Claude or ChatGPT are rented. Your brain is owned.
+> Universal Agents helps businesses reimagine their potential as agent-native companies, and get there. Every engagement starts with the Agent Sprint, a paid pilot that sets up your company brain. For independent creative agencies, that brain runs in Interplay: your agency's living library and playbook, with one universal agent that understands your business. Models like Claude or ChatGPT are rented. Your brain is owned.
 
 This file is the source for our MCP server too: its answers are read from here.
 

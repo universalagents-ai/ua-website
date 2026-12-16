@@ -5,7 +5,7 @@
       "displayName": "Universal Agents",
       "type": "application/mcp-server-card+json",
       "url": "https://universalagents.ai/.well-known/mcp/server-card.json",
-      "description": "Ask Universal Agents what we sell, our pricing, and common questions; draft an intro email. Read-only.",
+      "description": "Universal Agents helps businesses become agent-native. Ask what we offer, our pricing, and common questions; draft an intro email. Read-only, no sign-in.",
       "capabilities": [
         "about_universal_agents",
         "get_pricing",
