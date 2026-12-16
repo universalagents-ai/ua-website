@@ -1,9 +1,11 @@
 ---
 name: learn-from-my-edits
-description: Teaches Claude a person's writing style and rules from the edits they make, so it stops making the same mistakes. Use it whenever someone shows you how they changed something you or another AI wrote, for example "you drafted this, I sent this instead" or "I changed it to this", even if they only ask for the next piece. Also use it when they want you to write like them, learn their style, remember a correction, or stop repeating a mistake. It names each lesson, guesses why, asks whose rule it is, and writes a short dated note they can keep.
+description: Teach Claude your writing style and rules from the edits you make, so it stops making the same mistakes. Use it whenever someone shows you how they changed something you or another AI wrote, for example "you drafted this, I sent this instead" or "I changed it to this", even if they only ask for the next piece. Also use it when they want you to write like them, learn their style, remember a correction, or stop repeating a mistake. It names each lesson, guesses why, asks whose rule it is, and writes a short dated note they can keep.
 ---
 
-# Learn from my edits
+# Teach Claude your writing style
+
+*From the edits you make.*
 
 The person has changed something an AI wrote. Each change is a lesson, but not yet a rule.
 

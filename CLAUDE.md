@@ -64,7 +64,7 @@ llms.txt            # The agent summary; the MCP server's facts, prices and FAQ 
 index.md, interplay.md      # Markdown mirrors of the pages (served on Accept: text/markdown)
 src/answers.md      # The /answers page, and the MCP server's guidance answers
 api/mcp.mjs         # MCP server at /mcp: one tool, ask_universal_agents
-api/mcp-beta.mjs    # Beta for invited testers at /mcp/beta: /mcp plus the "Learn from my edits" skill, prompt and note
+api/mcp-beta.mjs    # Beta for invited testers at /mcp/beta: /mcp plus the "Teach Claude your writing style" skill, prompt and note
 src/skills/         # Skills the beta serves over MCP (lib/skill.mjs reads them). Not the published .well-known/agent-skills/
 lib/ask.mjs         # What it can answer and how a question is matched (tests/ask.test.mjs holds the question table)
 api/agent-traffic.mjs, api/cron-agent-traffic.mjs, lib/agent-traffic.mjs  # AI-crawler log + daily report

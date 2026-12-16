@@ -1,4 +1,4 @@
-// The beta server at /mcp/beta: /mcp's tools plus the "Learn from my edits" skill, prompt and blank note.
+// The beta server at /mcp/beta: /mcp's tools plus the "Teach Claude your writing style" skill, prompt and blank note.
 // Held to the MCP Skills extension and revision 2026-07-28. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -121,6 +121,19 @@ test('the prompt of the same name carries the skill, the blank note and both tex
 test('the skill, the prompt and the page use the words people search with', async () => {
   const said = [(await now('skills/list')).body.result.skills[0].frontmatter.description, (await now('prompts/list')).body.result.prompts[0].description, (await send(beta, { method: 'GET' })).body];
   for (const text of said) for (const words of [/writing style/, /rules/, /from the edits (they|you) make/, /stops making the same mistakes/]) assert.match(text, words);
+});
+
+test('every name a person sees is "Teach Claude your writing style"; only the id keeps the old one', async () => {
+  const { result } = (await now('server/discover')).body;
+  const [prompt] = (await now('prompts/list')).body.result.prompts;
+  const page = (await send(beta, { method: 'GET' })).body;
+  assert.equal(prompt.title, 'Teach Claude your writing style');
+  assert.match(read(`${DIR}/SKILL.md`), /^# Teach Claude your writing style\n\n\*From the edits you make\.\*$/m);
+  assert.match(page, /^# Teach Claude your writing style \(beta\)/);
+  for (const text of [read(`${DIR}/SKILL.md`), JSON.stringify(prompt), result.instructions, page]) {
+    assert.ok(text.includes('Teach Claude your writing style'));
+    assert.doesNotMatch(text, /learn from my edits/i);
+  }
 });
 
 test('nothing a person pastes is logged', async () => {

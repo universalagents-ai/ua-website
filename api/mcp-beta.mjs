@@ -1,6 +1,6 @@
 /**
  * The beta of our MCP server, at https://universalagents.ai/mcp/beta (rewrite in vercel.json): everything /mcp does,
- * plus "Learn from my edits" as a skill, as a prompt for apps that can't load skills, and its blank lesson note.
+ * plus "Teach Claude your writing style" as a skill, as a prompt for apps that can't load skills, and its blank lesson note.
  *
  * For invited testers: it is in no catalog, card or llms.txt. /mcp doesn't import this file.
  * A skill needs MCP revision 2026-07-28, which has no handshake: each request says who and what it is in params._meta.
@@ -25,11 +25,11 @@ const LIVE = handle({ jsonrpc: '2.0', id: 0, method: 'initialize' }).result;
 const SERVER = { name: 'universal-agents-beta', title: 'Universal Agents (beta)', version: `${LIVE.serverInfo.version}-beta.1` };
 const LEGACY = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const CAPABILITIES = { ...LIVE.capabilities, prompts: { listChanged: false }, resources: { listChanged: false } };
-const INSTRUCTIONS = `${LIVE.instructions} It also has "Learn from my edits" (${SKILL.entry.uri}): it teaches you their writing style and rules from the edits they make. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`;
+const INSTRUCTIONS = `${LIVE.instructions} It also has "Teach Claude your writing style" (${SKILL.entry.uri}): it teaches you their writing style and rules from the edits they make. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`;
 
 const PROMPT = {
   name,
-  title: 'Learn from my edits',
+  title: 'Teach Claude your writing style',
   description: 'Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. Give it the draft and your version, and get the lessons as a short note you can keep.',
   arguments: [
     { name: 'draft', title: 'The draft', description: 'What the AI wrote.', required: true },
@@ -158,8 +158,8 @@ const isModern = (msg, headers) => {
 
 // The page a person gets when they open the address: one paragraph.
 const SITE = TRUST.operator.website;
-const TITLE = 'Learn from my edits (beta) · Universal Agents';
-const PARAGRAPH = `Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. This is a beta for invited testers, and it may change or stop. Show Claude something an AI wrote and the version you changed it to. It names each lesson, guesses why you made the change, asks whose rule it is, and writes a short dated note. Save that note where Claude will read it, such as your project instructions: this doesn't change Claude's memory by itself. To add it in Claude, open https://claude.ai/customize/connectors, click "+ Add", then "Add custom connector", enter ${SITE}/mcp/beta, click "Continue", choose "No sign-in", and click "Add". On a Team or Enterprise plan, an owner adds it first. We don't store or log what you paste. If you use the "Learn from my edits" prompt instead of the skill, your text passes through our server to fill it in. Questions: ${TRUST.accountable.contact}.`;
+const TITLE = 'Teach Claude your writing style (beta) · Universal Agents';
+const PARAGRAPH = `Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. This is a beta for invited testers, and it may change or stop. Show Claude something an AI wrote and the version you changed it to. It names each lesson, guesses why you made the change, asks whose rule it is, and writes a short dated note. Save that note where Claude will read it, such as your project instructions: this doesn't change Claude's memory by itself. To add it in Claude, open https://claude.ai/customize/connectors, click "+ Add", then "Add custom connector", enter ${SITE}/mcp/beta, click "Continue", choose "No sign-in", and click "Add". On a Team or Enterprise plan, an owner adds it first. We don't store or log what you paste. If you use the "Teach Claude your writing style" prompt instead of the skill, your text passes through our server to fill it in. Questions: ${TRUST.accountable.contact}.`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const linked = s => esc(s).replace(/https:\/\/[^\s,)]+[^\s,.)]/g, u => `<a href="${u}">${u}</a>`);
 const PAGE_HTML = `<!DOCTYPE html>
