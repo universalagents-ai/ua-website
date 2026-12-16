@@ -450,7 +450,7 @@ test("a buyer's own words find the answer we have, and nothing when we have none
 });
 
 test('every question we say we answer gets its own answer when asked', async () => {
-  for (const { question } of CORPUS) assert.equal((await ask(question)).answers[0]?.question, question);
+  for (const { question } of CORPUS) assert.deepEqual((await ask(question)).answers.map(a => a.question), [question], 'and no other');
   for (const question of ARD.entries[0].representativeQueries) assert.equal((await ask(question)).match, 'best', question);
 });
 

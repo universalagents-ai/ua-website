@@ -11,7 +11,7 @@
   "toolsDigest": {
     "algorithm": "sha-256",
     "of": "the tools/list result as JSON, keys sorted, no whitespace",
-    "value": "a25b752a576ff5d0baad4fd727c406bfdd5dabcd91dcfc1e067d5a8ca2e58466"
+    "value": "9df56a48f3037862e7567b0707de1abfdcf7f796175744ddc175974c3eb8ded2"
   },
   "contact": "hello@universalagents.ai",
   "registryName": "ai.universalagents/universal-agents",

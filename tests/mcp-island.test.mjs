@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import handler, { TRUST } from '../api/mcp.mjs';
+import { CORPUS } from '../lib/ask.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf-8');
@@ -271,6 +272,9 @@ test('the server offers one read-only tool, and no cards, resources or extension
   assert.deepEqual(tool.annotations, { readOnlyHint: true, destructiveHint: false, openWorldHint: false });
   assert.ok(!('_meta' in tool));
   assert.match(tool.description, /Use it when .*Do not use it for /, 'says when to use it and when not');
+  const { question } = tool.inputSchema.properties;
+  assert.deepEqual([...question.description.matchAll(/^- (.+)$/gm)].map(m => m[1]), CORPUS.map(e => e.question), 'lists every question it answers, to pick from');
+  assert.ok(!question.enum, 'free text still goes through, so a question we do not answer can end in none');
 });
 
 test('the server names no one: people and the contact live only in provenance.json', () => {
