@@ -1,6 +1,6 @@
 /**
  * The beta of our MCP server, at https://universalagents.ai/mcp/beta (rewrite in vercel.json): everything /mcp does,
- * plus "Learn from my edits" as a skill, as a prompt for apps that can't load skills, and its blank lesson note.
+ * plus "Teach Claude your writing style" as a skill, as a prompt for apps that can't load skills, and its blank lesson note.
  *
  * For invited testers: it is in no catalog, card or llms.txt. /mcp doesn't import this file.
  * A skill needs MCP revision 2026-07-28, which has no handshake: each request says who and what it is in params._meta.
@@ -8,7 +8,7 @@
  * Skills: https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx
  */
 
-import { clientOf, handle, sessionId, TRUST } from './mcp.mjs';
+import { clientOf, handle, sessionId, TOOLS, TRUST } from './mcp.mjs';
 import { loadSkill } from '../lib/skill.mjs';
 
 const MODERN = '2026-07-28';
@@ -16,20 +16,38 @@ const EXTENSION = 'io.modelcontextprotocol/skills';
 const META = 'io.modelcontextprotocol/';
 const INVALID = -32602;
 
-const SKILL = loadSkill('learn-from-my-edits');
+const SKILL = loadSkill('teach-claude-your-writing-style');
 const { name, description } = SKILL.entry.frontmatter;
 const [NOTE] = SKILL.files.filter(f => f.uri.endsWith('/lesson-note.md'));
 
-// What /mcp says about itself, read from /mcp, so the two can't drift.
+// The version and capabilities are read from /mcp, so the two can't drift.
 const LIVE = handle({ jsonrpc: '2.0', id: 0, method: 'initialize' }).result;
 const SERVER = { name: 'universal-agents-beta', title: 'Universal Agents (beta)', version: `${LIVE.serverInfo.version}-beta.1` };
 const LEGACY = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const CAPABILITIES = { ...LIVE.capabilities, prompts: { listChanged: false }, resources: { listChanged: false } };
-const INSTRUCTIONS = `${LIVE.instructions} It also has "Learn from my edits" (${SKILL.entry.uri}): it teaches you their writing style and rules from the edits they make. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`;
+// The beta leads with the skill. Questions about the company are answered when someone asks, not offered (Stu's yes, 16 Dec).
+const INSTRUCTIONS = [
+  `Teach Claude your writing style (${SKILL.entry.uri}): it teaches you a person's writing style and rules from the edits they make, so you stop making the same mistakes. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`,
+  'This server also has published guidance, through ask_universal_agents: company AI playbooks, agent orchestration, and what an AI agent may do without approval.',
+  'If someone asks what this connector does, describe the skill first, then the guidance.',
+  'The tool can also answer questions about Universal Agents and Interplay themselves. Use it for those, and mention them, only when the person asks about them.',
+  'Read-only. Every answer from the tool names who is accountable for it.',
+].join(' ');
+
+// /mcp's tool, described in the same order. Its limits stay /mcp's own words.
+const [ASK] = TOOLS;
+const LIMITS = ASK.description.slice(ASK.description.indexOf('Do not use it for '));
+const TOOL = {
+  ...ASK,
+  description: 'Looks up a question in the published guidance of Universal Agents on company AI playbooks, agent orchestration, and what an AI agent may do without approval. '
+    + 'Use it when the user wants that guidance, or when they ask about Universal Agents or its product Interplay. '
+    + LIMITS,
+  inputSchema: { ...ASK.inputSchema, properties: { question: { type: 'string', description: 'One question in English, e.g. "What should stay out of a playbook?"' } } },
+};
 
 const PROMPT = {
   name,
-  title: 'Learn from my edits',
+  title: 'Teach Claude your writing style',
   description: 'Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. Give it the draft and your version, and get the lessons as a short note you can keep.',
   arguments: [
     { name: 'draft', title: 'The draft', description: 'What the AI wrote.', required: true },
@@ -77,8 +95,9 @@ function getSkill({ uri }) {
   return { skill: SKILL.entry };
 }
 
-// What the beta adds to /mcp, for every client.
+// What the beta adds to /mcp, or says its own way, for every client.
 const ADDED = {
+  'tools/list': () => ({ tools: [TOOL] }),
   'prompts/list': () => ({ prompts: [PROMPT] }),
   'prompts/get': getPrompt,
   'resources/list': () => ({ resources: RESOURCES }),
@@ -95,15 +114,15 @@ const MODERN_ONLY = {
   'skills/list': () => ({ skills: [SKILL.entry] }),
   'skills/get': getSkill,
 };
-// The tools are /mcp's own, answered by /mcp's own code. 2026-07-28 removed `initialize` and `ping`.
-const FROM_LIVE = ['tools/list', 'tools/call'];
+// The answers are /mcp's own, from /mcp's own code. 2026-07-28 removed `initialize` and `ping`.
+const FROM_LIVE = ['tools/call'];
 // Results that must say how long they may be kept. Five minutes is the spec's own example.
 const UNCACHED = ['tools/call', 'prompts/get'];
 const KEEP = { ttlMs: 300000, cacheScope: 'public' };
 
 const errorOf = (id, { code, message, data }) => ({ jsonrpc: '2.0', id, error: { code, message, ...(data && { data }) } });
 
-// Earlier revisions: /mcp answers, and the beta adds its prompt and resources.
+// Earlier revisions: /mcp answers, and the beta adds its prompt, its resources and its own description of the tool.
 function legacy(msg, client) {
   const add = msg?.jsonrpc === '2.0' && msg.id !== undefined && Object.hasOwn(ADDED, msg.method) && ADDED[msg.method];
   if (add) {
@@ -158,8 +177,8 @@ const isModern = (msg, headers) => {
 
 // The page a person gets when they open the address: one paragraph.
 const SITE = TRUST.operator.website;
-const TITLE = 'Learn from my edits (beta) · Universal Agents';
-const PARAGRAPH = `Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. This is a beta for invited testers, and it may change or stop. Show Claude something an AI wrote and the version you changed it to. It names each lesson, guesses why you made the change, asks whose rule it is, and writes a short dated note. Save that note where Claude will read it, such as your project instructions: this doesn't change Claude's memory by itself. To add it in Claude, open https://claude.ai/customize/connectors, click "+ Add", then "Add custom connector", enter ${SITE}/mcp/beta, click "Continue", choose "No sign-in", and click "Add". On a Team or Enterprise plan, an owner adds it first. We don't store or log what you paste. If you use the "Learn from my edits" prompt instead of the skill, your text passes through our server to fill it in. Questions: ${TRUST.accountable.contact}.`;
+const TITLE = 'Teach Claude your writing style (beta) · Universal Agents';
+const PARAGRAPH = `Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. This is a beta for invited testers, and it may change or stop. Show Claude something an AI wrote and the version you changed it to. It names each lesson, guesses why you made the change, asks whose rule it is, and writes a short dated note. Save that note where Claude will read it, such as your project instructions: this doesn't change Claude's memory by itself. To add it in Claude, open https://claude.ai/customize/connectors, click "+ Add", then "Add custom connector", enter ${SITE}/mcp/beta, click "Continue", choose "No sign-in", and click "Add". On a Team or Enterprise plan, an owner adds it first. We don't store or log what you paste. If you use the "Teach Claude your writing style" prompt instead of the skill, your text passes through our server to fill it in. Questions: ${TRUST.accountable.contact}.`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const linked = s => esc(s).replace(/https:\/\/[^\s,)]+[^\s,.)]/g, u => `<a href="${u}">${u}</a>`);
 const PAGE_HTML = `<!DOCTYPE html>

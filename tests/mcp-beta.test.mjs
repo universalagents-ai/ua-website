@@ -1,4 +1,4 @@
-// The beta server at /mcp/beta: /mcp's tools plus the "Learn from my edits" skill, prompt and blank note.
+// The beta server at /mcp/beta: /mcp's tools plus the "Teach Claude your writing style" skill, prompt and blank note.
 // Held to the MCP Skills extension and revision 2026-07-28. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,9 +9,9 @@ import live, { TOOLS } from '../api/mcp.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf-8');
-const SKILL_URI = 'skill://learn-from-my-edits/SKILL.md';
-const NOTE_URI = 'skill://learn-from-my-edits/assets/lesson-note.md';
-const DIR = 'src/skills/learn-from-my-edits';
+const SKILL_URI = 'skill://teach-claude-your-writing-style/SKILL.md';
+const NOTE_URI = 'skill://teach-claude-your-writing-style/assets/lesson-note.md';
+const DIR = 'src/skills/teach-claude-your-writing-style';
 const MODERN = '2026-07-28';
 const META = { 'io.modelcontextprotocol/protocolVersion': MODERN, 'io.modelcontextprotocol/clientInfo': { name: 'beta-test', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': {} };
 
@@ -51,7 +51,7 @@ test('server/discover declares the Skills extension, resources and prompts on re
 
 test('every complete result says so, names the server, and the cacheable ones carry ttlMs and cacheScope', async () => {
   const cacheable = [['server/discover'], ['tools/list'], ['prompts/list'], ['resources/list'], ['resources/templates/list'], ['resources/read', { uri: NOTE_URI }], ['skills/list'], ['skills/get', { uri: SKILL_URI }]];
-  const plain = [['tools/call', { name: 'ask_universal_agents', arguments: { question: 'What does it cost?' } }], ['prompts/get', { name: 'learn-from-my-edits', arguments: { draft: 'a', edited: 'b' } }]];
+  const plain = [['tools/call', { name: 'ask_universal_agents', arguments: { question: 'What does it cost?' } }], ['prompts/get', { name: 'teach-claude-your-writing-style', arguments: { draft: 'a', edited: 'b' } }]];
   for (const [method, params] of [...cacheable, ...plain]) {
     const { code, body: { result } } = await now(method, params);
     assert.equal(code, 200, method);
@@ -76,7 +76,7 @@ test('skills/list is a complete manifest: each file once, with the digest and si
     assert.deepEqual([contents[0].uri, contents[0].mimeType], [uri, 'text/markdown']);
     assert.equal(digest, sha(contents[0].text));
     assert.equal(size, Buffer.byteLength(contents[0].text));
-    assert.equal(contents[0].text, read(uri.replace('skill://learn-from-my-edits', DIR)), 'served as written');
+    assert.equal(contents[0].text, read(uri.replace('skill://teach-claude-your-writing-style', DIR)), 'served as written');
   }
   assert.deepEqual((await now('skills/get', { uri: SKILL_URI })).body.result.skill, skill, 'skills/get returns the same entry');
 });
@@ -106,9 +106,9 @@ test('the skill says what the brief asks, and leaves out what it must not say', 
 
 test('the prompt of the same name carries the skill, the blank note and both texts, and asks for what is missing', async () => {
   const { prompts: [prompt, ...rest] } = (await now('prompts/list')).body.result;
-  assert.deepEqual([prompt.name, rest], ['learn-from-my-edits', []]);
+  assert.deepEqual([prompt.name, rest], ['teach-claude-your-writing-style', []]);
   assert.deepEqual(prompt.arguments.map(a => [a.name, a.required]), [['draft', true], ['edited', true], ['who', false]]);
-  const get = args => now('prompts/get', { name: 'learn-from-my-edits', arguments: args });
+  const get = args => now('prompts/get', { name: 'teach-claude-your-writing-style', arguments: args });
   const { messages } = (await get({ draft: 'DRAFT $& TEXT', edited: 'EDITED TEXT', who: 'Sam' })).body.result;
   const { text } = messages[0].content;
   for (const part of ['Name each lesson in one sentence', '**Who said so:**', '<draft>\nDRAFT $& TEXT\n</draft>', '<edited>\nEDITED TEXT\n</edited>', 'Who made the edits: Sam']) assert.ok(text.includes(part), part);
@@ -123,8 +123,35 @@ test('the skill, the prompt and the page use the words people search with', asyn
   for (const text of said) for (const words of [/writing style/, /rules/, /from the edits (they|you) make/, /stops making the same mistakes/]) assert.match(text, words);
 });
 
+test('every name a person sees is "Teach Claude your writing style", and the id says the same', async () => {
+  const { result } = (await now('server/discover')).body;
+  const [prompt] = (await now('prompts/list')).body.result.prompts;
+  const page = (await send(beta, { method: 'GET' })).body;
+  assert.equal(prompt.title, 'Teach Claude your writing style');
+  assert.equal(prompt.name, prompt.title.toLowerCase().replaceAll(' ', '-'), 'apps that show the id show the same words');
+  assert.match(read(`${DIR}/SKILL.md`), /^# Teach Claude your writing style\n\n\*From the edits you make\.\*$/m);
+  assert.match(page, /^# Teach Claude your writing style \(beta\)/);
+  for (const text of [read(`${DIR}/SKILL.md`), JSON.stringify(prompt), result.instructions, page]) {
+    assert.ok(text.includes('Teach Claude your writing style'));
+    assert.doesNotMatch(text, /learn[ -]from[ -]my[ -]edits/i);
+  }
+});
+
+test('the beta leads with the skill; the company comes last, and only when someone asks', async () => {
+  const { instructions } = (await now('server/discover')).body.result;
+  const [{ description, inputSchema }] = (await now('tools/list')).body.result.tools;
+  assert.ok(instructions.startsWith('Teach Claude your writing style'));
+  assert.ok(instructions.includes('Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.'));
+  assert.ok(instructions.indexOf('playbooks') < instructions.indexOf('Interplay'));
+  assert.match(instructions, /only when the person asks/);
+  assert.match(description, /when they ask about Universal Agents/);
+  assert.match(description, /Do not use it for /);
+  for (const text of [instructions, description, inputSchema.properties.question.description]) assert.doesNotMatch(text, /\$|cost|pric|pilot|sprint/i);
+  assert.equal((await old(beta, 'initialize', {})).body.result.instructions, instructions);
+});
+
 test('nothing a person pastes is logged', async () => {
-  const { logs } = await now('prompts/get', { name: 'learn-from-my-edits', arguments: { draft: 'secret', edited: 'secret' } });
+  const { logs } = await now('prompts/get', { name: 'teach-claude-your-writing-style', arguments: { draft: 'secret', edited: 'secret' } });
   assert.deepEqual(logs, []);
   const call = await now('tools/call', { name: 'ask_universal_agents', arguments: { question: 'secret cost' } });
   assert.equal(call.logs.length, 1);
@@ -136,7 +163,7 @@ test('resources/list offers the blank lesson note as markdown', async () => {
   const { resources } = (await now('resources/list')).body.result;
   const note = resources.find(r => r.uri === NOTE_URI);
   assert.deepEqual([note.title, note.mimeType], ['Blank lesson note', 'text/markdown']);
-  assert.equal(resources.find(r => r.uri === SKILL_URI).name, 'learn-from-my-edits');
+  assert.equal(resources.find(r => r.uri === SKILL_URI).name, 'teach-claude-your-writing-style');
 });
 
 test('2026-07-28 requests that break the rules are refused with the code the spec names', async () => {
@@ -151,7 +178,7 @@ test('2026-07-28 requests that break the rules are refused with the code the spe
   await refused(now('ping'), 404, -32601);
   await refused(now('toString'), 404, -32601);
   await refused(now('skills/get', { uri: 'skill://other/SKILL.md' }), 200, -32602);
-  await refused(now('resources/read', { uri: 'skill://learn-from-my-edits/../../llms.txt' }), 200, -32602);
+  await refused(now('resources/read', { uri: 'skill://teach-claude-your-writing-style/../../llms.txt' }), 200, -32602);
   await refused(now('skills/list', {}, { id: null }), 400, -32600);
   const encoded = `=?base64?${Buffer.from(NOTE_URI).toString('base64')}?=`;
   assert.equal((await now('resources/read', { uri: NOTE_URI }, { headers: { 'mcp-name': encoded } })).code, 200, 'an encoded Mcp-Name is decoded first');
@@ -172,8 +199,11 @@ test('clients on earlier revisions still get a handshake, the tools, the prompt 
   assert.equal((await send(beta, { body: '{bad' })).body.error.code, -32700);
 });
 
-test('the beta\'s tools are /mcp\'s own', async () => {
-  assert.deepEqual((await now('tools/list')).body.result.tools, TOOLS);
+test('the beta\'s tool is /mcp\'s own, with its own description', async () => {
+  const { tools } = (await now('tools/list')).body.result;
+  const plain = ({ description, inputSchema: { properties: { question: { description: _, ...question } }, ...schema }, ...tool }) => ({ ...tool, schema, question });
+  assert.deepEqual(tools.map(plain), TOOLS.map(plain));
+  assert.deepEqual((await old(beta, 'tools/list')).body.result.tools, tools, 'the same for clients on earlier revisions');
   const params = { name: 'ask_universal_agents', arguments: { question: 'What does it cost?' } };
   assert.deepEqual((await now('tools/call', params)).body.result.structuredContent, (await old(live, 'tools/call', params)).body.result.structuredContent);
 });
@@ -185,7 +215,7 @@ test('/mcp offers none of it, and nothing we publish points to the beta', async 
   for (const method of ['server/discover', 'skills/list', 'skills/get', 'prompts/list', 'prompts/get', 'resources/list', 'resources/read']) assert.equal((await old(live, method, {})).body.error.code, -32601, method);
   const published = ['llms.txt', 'server.json', 'sitemap.xml', 'robots.txt', 'index.md', 'trust.md', 'answers.md', 'interplay.md', 'privacy.md', 'assets/webmcp.js',
     ...readdirSync(new URL('.well-known', root), { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`.split('/').slice(`${root.pathname}`.split('/').length - 1).join('/'))];
-  for (const path of published) assert.doesNotMatch(read(path), /mcp\/beta|learn-from-my-edits/, path);
+  for (const path of published) assert.doesNotMatch(read(path), /mcp\/beta|teach-claude-your-writing-style/, path);
 });
 
 test('GET /mcp/beta is one paragraph: that it is a beta, what it does, how to add it', async () => {
