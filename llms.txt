@@ -74,6 +74,7 @@ Adoption is a change problem, not a technology problem. The Agent Sprint plans h
 
 - [Home](https://universalagents.ai/index.md): mission, the Agent Sprint, our stack, FAQ
 - [Interplay](https://universalagents.ai/interplay.md): the platform, Living Blocks, and how to start
+- [Answers](https://universalagents.ai/answers.md): plain answers on agents, playbooks, orchestration and control
 
 ## Optional
 

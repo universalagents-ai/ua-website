@@ -37,6 +37,10 @@
       "destination": "/trust.html"
     },
     {
+      "source": "/answers",
+      "destination": "/answers.html"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
