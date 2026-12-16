@@ -437,7 +437,7 @@ test('a question with no answer gets "none": one line, the questions we do answe
   for (const question of [...NONE, ...NEAR_MISS]) {
     const reply = await ask(question);
     assert.deepEqual([reply.match, reply.answers.map(a => a.question)], ['none', []], question);
-    assert.match(reply.message, /haven't answered that/);
+    assert.equal(reply.message, "We couldn't match that. If one of these questions means the same thing, ask it again in these exact words.");
     assert.deepEqual(reply.questions_answered, CORPUS.map(a => a.question));
   }
 });

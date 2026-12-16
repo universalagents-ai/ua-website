@@ -112,7 +112,7 @@ function askUniversalAgents({ question }) {
   const answers = ask(question);
   if (!answers.length) {
     return {
-      match: 'none', answers, message: "We haven't answered that. These are the questions we do answer.",
+      match: 'none', answers, message: "We couldn't match that. If one of these questions means the same thing, ask it again in these exact words.",
       questions_answered: CORPUS.map(a => a.question), provenance: [NO_ANSWER], contact: CONTACT,
     };
   }
