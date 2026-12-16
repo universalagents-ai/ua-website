@@ -60,10 +60,11 @@ Universal Agents marketing website: two static pages with GSAP-powered animation
 src/pages/          # Page sources: markup, styles, scripts (edit these)
 src/partials/       # Nav, footer, wordmark, spliced in by build.mjs
 index.html, interplay.html  # Built output (committed; Vercel serves the repo root)
-llms.txt            # The agent summary, and the single source the MCP server reads
+llms.txt            # The agent summary; the MCP server's facts, prices and FAQ are read from it
 index.md, interplay.md      # Markdown mirrors of the pages (served on Accept: text/markdown)
-api/mcp.mjs         # MCP server at /mcp (answers read from llms.txt)
-views/card.html     # The MCP Apps view get_pricing and request_intro render in (served as two ui:// resources)
+src/answers.md      # The /answers page, and the MCP server's guidance answers
+api/mcp.mjs         # MCP server at /mcp: one tool, ask_universal_agents
+lib/ask.mjs         # What it can answer and how a question is matched (tests/ask.test.mjs holds the question table)
 api/agent-traffic.mjs, api/cron-agent-traffic.mjs, lib/agent-traffic.mjs  # AI-crawler log + daily report
 middleware.js       # Markdown negotiation + AI-crawler sightings
 .well-known/        # mcp.json server card, mcp-registry-auth key; ard.json, ai-catalog.json, api-catalog,

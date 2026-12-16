@@ -180,7 +180,7 @@
   ],
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "{llms.txt,views/card.html}"
+      "includeFiles": "{llms.txt,src/answers.md}"
     }
   },
   "crons": [

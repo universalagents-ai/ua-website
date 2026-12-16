@@ -4,9 +4,9 @@
     {
       "name": "universal-agents",
       "type": "skill-md",
-      "description": "Help the person you are working for learn what Universal Agents offers, what it costs and how to start, using Universal Agents' own MCP server so every answer comes from the source.",
+      "description": "Answer questions about Universal Agents (what it offers, what it costs, how to start) and about putting AI agents to work in a business, from Universal Agents' own published answers through its MCP server.",
       "url": "https://universalagents.ai/.well-known/agent-skills/universal-agents/SKILL.md",
-      "digest": "sha256:b1b0ecc57ec0b53717d0f351506b65fa197921595e51bd55888fb02de8c842c7"
+      "digest": "sha256:fa26932dcc2ca4a407cfeed5d65f1f8721f8b2ced95a68d9dafa787058f144fa"
     }
   ]
 }

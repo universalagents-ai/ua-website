@@ -1,4 +1,4 @@
-// Bad input gets an error the model can act on, never a draft built from the wrong data. Run: node --test tests/
+// Bad input gets an error the model can act on, never an answer to something that wasn't asked. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/mcp.mjs';
@@ -18,31 +18,33 @@ async function post(body, { throws = false } = {}) {
 }
 const call = (name, args) => post({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } });
 
-test('a non-text argument is refused with what the tool takes, not drafted into the email', async () => {
-  const { body } = await call('request_intro', { name: { first: 'A' }, size: 40 });
+const refused = async (name, args, message) => {
+  const { body } = await call(name, args);
   assert.equal(body.result.isError, true);
-  assert.match(body.result.content[0].text, /"name" must be text/);
-  assert.match(body.result.content[0].text, /It takes: name, agency, size, goal/);
+  assert.match(body.result.content[0].text, message);
+};
+
+test('a question that is not text is refused with what the tool takes', () =>
+  refused('ask_universal_agents', { question: 123 }, /"question" must be text.*It takes: question \(required text\)/));
+
+test('a missing or empty question is refused, not answered with everything', async () => {
+  for (const args of [undefined, {}, { question: '' }, { question: '  ' }]) await refused('ask_universal_agents', args, /"question" is missing or empty/);
 });
 
-test('an argument the tool does not have is named in the error', async () => {
-  const { body } = await call('answer_faq', { query: 'data' });
-  assert.equal(body.result.isError, true);
-  assert.match(body.result.content[0].text, /no argument "query"/);
-});
+test('an argument the tool does not have is named in the error', () =>
+  refused('ask_universal_agents', { question: 'pricing', currency: 'EUR' }, /no argument "currency"/));
 
 test('arguments that are not an object, and over-long text, are refused', async () => {
-  assert.equal((await call('get_pricing', ['x'])).body.result.isError, true);
-  assert.match((await call('answer_faq', { question: 'x'.repeat(1001) })).body.result.content[0].text, /too long/);
+  await refused('ask_universal_agents', ['x'], /must be an object/);
+  await refused('ask_universal_agents', { question: 'x'.repeat(1001) }, /too long/);
 });
 
-test('good arguments, and none, still work', async () => {
-  assert.equal((await call('request_intro', { name: 'Sam', size: '40' })).body.result.isError, false);
-  assert.equal((await call('get_pricing')).body.result.isError, false);
+test('a good question still works', async () => {
+  assert.equal((await call('ask_universal_agents', { question: 'What does it cost?' })).body.result.isError, false);
 });
 
-test('an unknown tool lists the real ones', async () => {
-  assert.match((await call('nope', {})).body.error.message, /Tools: about_universal_agents, get_pricing, answer_faq, request_intro/);
+test('an unknown tool, or one from before 2.0.0, lists the real one', async () => {
+  for (const name of ['nope', 'get_pricing']) assert.match((await call(name, {})).body.error.message, /Tools: ask_universal_agents\./);
 });
 
 test('JSON the host cannot parse is a JSON-RPC parse error, not an empty 400', async () => {

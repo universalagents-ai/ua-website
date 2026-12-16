@@ -30,6 +30,11 @@ for (const [accept, type] of [['text/html,application/xhtml+xml,*/*;q=0.8', 'tex
     assert.match(text, /no sign-in/);
     assert.match(text, /Add custom connector/);
     for (const t of TOOLS) assert.ok(text.includes(t.name), t.name);
+    // Who is accountable, from provenance.json: one person for the server and most answers, another for pricing.
+    const { people, answers } = JSON.parse(readFileSync(new URL('../provenance.json', import.meta.url), 'utf-8'));
+    const who = type => `${people[answers[type].accountable].name} (${people[answers[type].accountable].title})`;
+    assert.ok(text.includes(`${who('code')} for the server and most answers, ${who('pricing')} for pricing`));
+    assert.doesNotMatch(text, /accountable for every answer/);
   });
 }
 

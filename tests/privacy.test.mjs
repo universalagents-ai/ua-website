@@ -19,7 +19,7 @@ const SRC = readdirSync(new URL('src/', root), { recursive: true }).filter(f => 
 const OTHER = ['privacy.md', 'trust.md', 'sitemap.xml', 'vercel.json', 'middleware.js', 'lib/agent-traffic.mjs', '.well-known/mcp.json'];
 const FILES = Object.fromEntries([...BUILT, ...SRC, ...OTHER].filter(f => existsSync(new URL(f, root))).map(f => [f, read(f)]));
 
-// What the MCP server actually does, from a live call: the keys of its audit line and what request_intro returns.
+// What the MCP server actually does, from a live call: the keys of its audit line.
 async function liveMcp() {
   const call = async (body, headers = {}) => {
     const res = { headers: {}, setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, status() { return this; }, json(b) { this.body = b; return this; }, end() { return this; } };
@@ -27,17 +27,16 @@ async function liveMcp() {
     return res;
   };
   const init = await call({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { clientInfo: { name: 'privacy-test', version: '9.9' } } });
-  const args = { name: 'Ada Placeholder', agency: 'Zzq Agency', size: 'zzq-size', goal: 'zzq-goal-text' };
+  const args = { question: 'Ada Placeholder of Zzq Agency asks what it costs' };
   const lines = [];
   const log = console.log;
   console.log = (...a) => lines.push(a.join(' '));
-  let reply;
   try {
-    reply = await call({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'request_intro', arguments: args } }, { 'mcp-session-id': init.headers['mcp-session-id'] });
+    await call({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'ask_universal_agents', arguments: args } }, { 'mcp-session-id': init.headers['mcp-session-id'] });
   } finally {
     console.log = log;
   }
-  return { lines, args, audit: lines.map(line => JSON.parse(line)), intro: reply.body.result.structuredContent };
+  return { lines, args, audit: lines.map(line => JSON.parse(line)) };
 }
 const MCP = await liveMcp();
 
@@ -101,12 +100,11 @@ function check(files, mcp) {
   assert.deepEqual(Object.keys(mcp.audit[0]), ['evt', 'ts', 'tool', 'client', 'outcome'], 'audit: the audit line is no longer the one the policy describes');
   assert.deepEqual(Object.keys(mcp.audit[0].client ?? {}), ['name', 'version'], 'audit: the client is no longer name and version');
   for (const value of Object.values(mcp.args)) assert.ok(!mcp.lines.join('\n').includes(value), `audit: the log carries an argument: ${value}`);
-  assert.equal(mcp.intro.sent, false, 'intro: request_intro sent something');
 
   // Consistent with /trust and the server card: the same data_reach, the same contact, the same audit fields.
   const card = JSON.parse(files['.well-known/mcp.json']).trust;
   assert.ok(files['trust.md'].includes(card.data_reach.stores), 'consistent: /trust does not state the card\'s data_reach.stores');
-  assert.ok(/arguments are never logged.*sends nothing/.test(card.data_reach.request_intro), 'consistent: the card no longer says request_intro logs no arguments and sends nothing');
+  assert.ok(/never logged.*sends nothing/.test(card.data_reach.arguments), 'consistent: the card no longer says the question is never logged and nothing is sent');
   assert.equal(JSON.parse(files['.well-known/mcp.json']).contact, P.server.contact, 'consistent: the card\'s contact is not the policy\'s');
   for (const field of ['the tool name', 'the client name and version', 'the outcome', 'the time']) {
     assert.ok(card.data_reach.stores.includes(field), `consistent: the card's data_reach.stores does not name ${field}`);
@@ -124,7 +122,6 @@ function check(files, mcp) {
     else says('crawler', 'Nothing deletes them.');
     says('audit', card.data_reach.stores);
     for (const phrase of ['The arguments of a call are never logged.', 'Vercel keeps runtime logs for 1 hour on our plan.']) says('audit', phrase);
-    says('intro', 'It sends nothing and stores nothing.');
     for (const phrase of [`Email to ${P.server.contact} is handled by Google Workspace.`]) says('email', phrase);
     const processors = text.slice(text.indexOf('Who processes it'));
     for (const phrase of ['Vercel: hosting, analytics, runtime logs and Blob storage.', 'Google: email, through Google Workspace.', 'jsDelivr: the scripts our pages load']) {
@@ -168,7 +165,6 @@ test('each check catches a deliberate break of it', () => {
     ['no-cookies', 'privacy.md', 'The site sets no cookies.', 'The site sets few cookies.'],
     ['vercel-analytics', 'privacy.md', 'after 24 hours', 'after 30 days'],
     ['audit', 'privacy.md', 'for 1 hour on our plan', 'for 30 days on our plan'],
-    ['intro', 'privacy.md', 'It sends nothing and stores nothing.', 'It sends nothing.'],
     ['email', 'privacy.md', 'handled by Google Workspace', 'handled by our mail host'],
     ['processors', 'privacy.md', '- jsDelivr: the scripts our pages load', '- A CDN: the scripts our pages load'],
     ['contact', 'privacy.md', `Contact: ${P.server.contact}.`, 'Contact: privacy@example.com.'],
@@ -176,7 +172,7 @@ test('each check catches a deliberate break of it', () => {
     ['claims', 'privacy.md', 'The site sets no cookies.', 'The site sets no cookies. We are GDPR compliant.'],
     ['consistent', 'trust.md', P.server.data_reach.stores, 'Nothing is stored.'],
     ['consistent', '.well-known/mcp.json', `"contact": "${P.server.contact}"`, '"contact": "someone@example.com"'],
-    ['consistent', '.well-known/mcp.json', 'The server drafts the email and sends nothing.', 'The server drafts the email and sends it.'],
+    ['consistent', '.well-known/mcp.json', 'The server sends nothing.', 'The server sends it on.'],
   ];
   for (const [name, target, from, to] of BREAKS) {
     const broken = { ...FILES };
@@ -196,7 +192,6 @@ test('each check catches a deliberate break of it', () => {
   assert.throws(() => check(FILES, { ...MCP, audit: [line, line] }), { message: /^audit:/ }, 'two audit lines for one call went unnoticed');
   assert.throws(() => check(FILES, { ...MCP, audit: [{ ...line, client: { ...line.client, ip: '203.0.113.9' } }] }), { message: /^audit:/ }, 'a client with more than name and version went unnoticed');
   assert.throws(() => check(FILES, { ...MCP, lines: [...MCP.lines, JSON.stringify(MCP.args)] }), { message: /^audit:/ }, 'a logged argument went unnoticed');
-  assert.throws(() => check(FILES, { ...MCP, intro: { ...MCP.intro, sent: true } }), { message: /^intro:/ }, 'request_intro sending went unnoticed');
 });
 
 // A privacy.html whose <main> says what the given markdown says, so a break in the markdown reaches the statement checks.
