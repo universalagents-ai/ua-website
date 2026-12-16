@@ -8,7 +8,8 @@
  * Skills: https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx
  */
 
-import { clientOf, handle, sessionId, TOOLS, TRUST } from './mcp.mjs';
+import { clientOf, handle, pickFrom, sessionId, TOOLS, TRUST } from './mcp.mjs';
+import { CORPUS } from '../lib/ask.mjs';
 import { loadSkill } from '../lib/skill.mjs';
 
 const MODERN = '2026-07-28';
@@ -34,15 +35,17 @@ const INSTRUCTIONS = [
   'Read-only. Every answer from the tool names who is accountable for it.',
 ].join(' ');
 
-// /mcp's tool, described in the same order. Its limits stay /mcp's own words.
+// /mcp's tool, described in the same order: the questions on the answers page first, our own facts last. Its limits stay
+// /mcp's own words.
 const [ASK] = TOOLS;
 const LIMITS = ASK.description.slice(ASK.description.indexOf('Do not use it for '));
+const onAnswers = e => e.url.endsWith('/answers');
 const TOOL = {
   ...ASK,
   description: 'Looks up a question in the published guidance of Universal Agents on company AI playbooks, agent orchestration, and what an AI agent may do without approval. '
     + 'Use it when the user wants that guidance, or when they ask about Universal Agents or its product Interplay. '
     + LIMITS,
-  inputSchema: { ...ASK.inputSchema, properties: { question: { type: 'string', description: 'One question in English, e.g. "What should stay out of a playbook?"' } } },
+  inputSchema: { ...ASK.inputSchema, properties: { question: { type: 'string', description: pickFrom([...CORPUS.filter(onAnswers), ...CORPUS.filter(e => !onAnswers(e))]) } } },
 };
 
 const PROMPT = {

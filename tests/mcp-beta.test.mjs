@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import beta from '../api/mcp-beta.mjs';
 import live, { TOOLS } from '../api/mcp.mjs';
+import { CORPUS } from '../lib/ask.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = path => readFileSync(new URL(path, root), 'utf-8');
@@ -146,7 +147,12 @@ test('the beta leads with the skill; the company comes last, and only when someo
   assert.match(instructions, /only when the person asks/);
   assert.match(description, /when they ask about Universal Agents/);
   assert.match(description, /Do not use it for /);
-  for (const text of [instructions, description, inputSchema.properties.question.description]) assert.doesNotMatch(text, /\$|cost|pric|pilot|sprint/i);
+  for (const text of [instructions, description]) assert.doesNotMatch(text, /\$|cost|pric|pilot|sprint/i);
+  // The tool lists every question we answer, so the caller can pick one: here the guidance comes first.
+  const listed = [...inputSchema.properties.question.description.matchAll(/^- (.+)$/gm)].map(m => m[1]);
+  assert.deepEqual(listed.toSorted(), CORPUS.map(e => e.question).toSorted());
+  assert.ok(listed.indexOf('What is an AI playbook?') < listed.indexOf('What is an Agent Sprint?'));
+  assert.ok(listed.indexOf('What is an Agent Sprint?') < listed.indexOf('What does Universal Agents cost?'));
   assert.equal((await old(beta, 'initialize', {})).body.result.instructions, instructions);
 });
 

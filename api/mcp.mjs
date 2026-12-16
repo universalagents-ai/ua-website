@@ -5,7 +5,8 @@
  * Served at https://universalagents.ai/mcp (rewrite in vercel.json).
  * One tool. Every answer is read from llms.txt or the answers page (lib/ask.mjs finds it), and who stands behind it
  * from provenance.json; edit those, not this file.
- * Changing a tool changes the tools/list digest pinned in .well-known/mcp.json; tests/ fails until it is updated.
+ * Changing a tool, or the wording of a question it lists, changes the tools/list digest pinned in .well-known/mcp.json;
+ * tests/ fails until it is updated.
  */
 
 import { randomUUID } from 'node:crypto';
@@ -69,6 +70,12 @@ const object = (properties, optional = []) =>
 const who = object({ name: text, title: text });
 const answerType = { type: 'string', enum: Object.keys(STAMP) };
 
+// The AI asking understands a rewording better than our word matching does, so it is shown our questions and picks one.
+// Free text stays for everything else: a question we don't answer must still end in an honest "none".
+export const pickFrom = entries => 'One question in English. If one of these covers what the user wants to know, however they put it, send it in these exact words:\n'
+  + entries.map(e => `- ${e.question}\n`).join('')
+  + 'If none of them does, send the user\'s question in a few plain words instead of the nearest one here.';
+
 export const TOOLS = [
   {
     name: 'ask_universal_agents',
@@ -76,10 +83,10 @@ export const TOOLS = [
     description: 'Looks up a question in the published answers of Universal Agents, a company that helps businesses become agent-native and makes Interplay, a product for creative agencies. '
       + 'Use it when the user asks about Universal Agents or Interplay (what they offer, who they are for, what they cost, how to get in touch), or wants published guidance on company AI playbooks, agent orchestration, or what an AI agent may do without approval. '
       + 'Do not use it for general AI or coding questions, for other companies, or to decide what you may do in this conversation. '
-      + 'It matches words in fixed English text, so ask one short question at a time: it returns up to three answers with their page links, or match "none" with the list of questions it can answer.',
+      + 'Ask one question at a time, picked from the questions listed with the tool when one means the same: it returns the published answer with its page link, or match "none" when there is no answer.',
     inputSchema: {
       type: 'object',
-      properties: { question: { type: 'string', description: 'One question in English, e.g. "What does an Agent Sprint cost?" or "What should stay out of a playbook?"' } },
+      properties: { question: { type: 'string', description: pickFrom(CORPUS) } },
       required: ['question'],
     },
     outputSchema: object({
