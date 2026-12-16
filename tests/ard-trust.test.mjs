@@ -177,7 +177,7 @@ test('the server card documents provenance and agent_may as a versioned field se
 
 test('no name is typed anywhere but provenance.json: every other file that carries one is generated from it', () => {
   // The generated files are stale-checked above, so a name in them came from provenance.json.
-  const GENERATED = ['.well-known/mcp.json', '.well-known/ard.json', '.well-known/ai-catalog.json', 'trust.html', 'trust.md'];
+  const GENERATED = ['.well-known/mcp.json', '.well-known/ard.json', '.well-known/ai-catalog.json', 'trust.html', 'trust.md', 'answers.html', 'answers.md'];
   const SKIP = new Set(['node_modules', '.git', '.vercel', 'assets', 'tests', 'provenance.json', 'LAP-HANDOVER.md', '.lap-prompt.md', ...GENERATED]);
   const files = [];
   const walk = dir => readdirSync(path(dir || '.')).forEach(name => {
