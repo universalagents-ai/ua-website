@@ -4,12 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { answersHtml, answersMarkdown, pilotPrice } from '../lib/answers.mjs';
+import { withFront } from '../lib/agent-search.mjs';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf-8');
 const questions = [...read('src/answers.md').matchAll(/^### (.+)$/gm)].map(m => m[1]);
 
 test('the built answers.md and answers.html are current with src/answers.md', () => {
-  assert.equal(read('answers.md'), answersMarkdown());
+  assert.equal(read('answers.md'), withFront(answersMarkdown()));
   const html = read('answers.html');
   assert.ok(html.includes(answersHtml()), 'answers.html holds the current body: run node build.mjs');
   for (const q of questions) assert.ok(html.includes(`<h3>${q}</h3>`), q);

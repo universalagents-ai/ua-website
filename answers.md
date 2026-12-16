@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+  endpoint: "https://universalagents.ai/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+---
+
 # Answers
 
 > Plain answers to the questions businesses ask on the way to becoming agent-native: agents, playbooks, orchestration and control. From Universal Agents.

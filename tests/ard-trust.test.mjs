@@ -2,6 +2,7 @@
 // Run: node --test tests/
 
 import { test } from 'node:test';
+import { withFront } from '../lib/agent-search.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -104,7 +105,7 @@ test('node build.mjs writes ard.json, the card\'s trust block and /trust; each i
   assert.deepEqual(json('.well-known/ai-catalog.json'), AI_CATALOG, '.well-known/ai-catalog.json is stale: run node build.mjs');
   assert.deepEqual(json('.well-known/api-catalog'), API_CATALOG, '.well-known/api-catalog is stale: run node build.mjs');
   assert.deepEqual(json('.well-known/mcp.json').trust, TRUST, 'the card\'s trust block is stale: run node build.mjs');
-  assert.equal(read('trust.md'), trustMarkdown(), 'trust.md is stale: run node build.mjs');
+  assert.equal(read('trust.md'), withFront(trustMarkdown()), 'trust.md is stale: run node build.mjs');
   assert.ok(read('trust.html').includes(trustHtml()), 'trust.html is stale: run node build.mjs');
   const build = read('build.mjs');
   for (const out of ['.well-known/ard.json', '.well-known/did.json', 'trust.md', '.well-known/mcp.json']) assert.ok(build.includes(`'${out}'`), `build.mjs does not write ${out}`);
