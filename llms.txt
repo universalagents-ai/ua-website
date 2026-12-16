@@ -64,6 +64,7 @@ Adoption is a change problem, not a technology problem. The Agent Sprint plans h
 
 ## Ask us directly (MCP)
 
+- [Site search](https://universalagents.ai/.well-known/search?q={query}): GET with your words as `q`; returns the most relevant passages from our pages as markdown.
 - [MCP server](https://universalagents.ai/mcp): Streamable HTTP, no auth, read-only. Listed in the official MCP registry as `ai.universalagents/universal-agents`. One tool, `ask_universal_agents`: send a question and get our published answer with its page, or the list of questions we answer.
 
 ## Next step

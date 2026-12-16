@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+  endpoint: "https://universalagents.ai/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+---
+
 # Trust: who stands behind the Universal Agents MCP server
 
 > Who is accountable for https://universalagents.ai/mcp and for each kind of answer it gives, what the `provenance` on its replies means, and what we do and do not hold.

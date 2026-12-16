@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import handler from '../api/mcp.mjs';
 import middleware from '../middleware.js';
+import { metaTags } from '../lib/agent-search.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf-8');
@@ -45,7 +46,8 @@ const htmlText = html => (html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? ''
   .replace(/<[^>]+>/g, '')
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
   .replace(/\s+/g, ' ').trim();
-const mdText = md => md.replace(/^(#+|>|-) /gm, '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+// The agent: front matter (Search for Agents) is for agents, not page text, so it is left out of the comparison.
+const mdText = md => md.replace(/^---\n[\s\S]*?\n---\n+/, '').replace(/^(#+|>|-) /gm, '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
 
 // The keys of the object literal a line of source serialises, e.g. JSON.stringify({ day, first: x }) → day, first.
 const keysOf = (source, pattern) => {
@@ -69,7 +71,7 @@ function check(files, mcp) {
 
   const vercel = JSON.parse(files['vercel.json']);
   assert.ok(files['src/pages/privacy.html'], 'page: src/pages/privacy.html is missing');
-  assert.equal(files['privacy.html'], files['src/pages/privacy.html'], 'page: privacy.html is stale: run node build.mjs');
+  assert.equal(files['privacy.html'], files['src/pages/privacy.html'].replace('<!-- @agent_search -->', metaTags()), 'page: privacy.html is stale: run node build.mjs');
   assert.ok(vercel.rewrites.some(r => r.source === '/privacy' && r.destination === '/privacy.html'), 'page: no rewrite from /privacy to /privacy.html');
   assert.ok(files['privacy.html'].includes(`<link rel="canonical" href="${SITE}/privacy">`), 'page: no canonical link to /privacy');
 
@@ -196,7 +198,7 @@ test('each check catches a deliberate break of it', () => {
 
 // A privacy.html whose <main> says what the given markdown says, so a break in the markdown reaches the statement checks.
 function mirrorOf(md, html) {
-  const body = md.split('\n').map(line => line.replace(/^(#+|>|-) /, '')).join('\n').replace(/`/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const body = md.replace(/^---\n[\s\S]*?\n---\n+/, '').split('\n').map(line => line.replace(/^(#+|>|-) /, '')).join('\n').replace(/`/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
   return html.replace(/<main([^>]*)>[\s\S]*?<\/main>/, `<main$1>${body}</main>`);
 }
 
