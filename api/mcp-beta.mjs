@@ -8,7 +8,7 @@
  * Skills: https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx
  */
 
-import { clientOf, handle, sessionId, TRUST } from './mcp.mjs';
+import { clientOf, handle, sessionId, TOOLS, TRUST } from './mcp.mjs';
 import { loadSkill } from '../lib/skill.mjs';
 
 const MODERN = '2026-07-28';
@@ -16,16 +16,34 @@ const EXTENSION = 'io.modelcontextprotocol/skills';
 const META = 'io.modelcontextprotocol/';
 const INVALID = -32602;
 
-const SKILL = loadSkill('learn-from-my-edits');
+const SKILL = loadSkill('teach-claude-your-writing-style');
 const { name, description } = SKILL.entry.frontmatter;
 const [NOTE] = SKILL.files.filter(f => f.uri.endsWith('/lesson-note.md'));
 
-// What /mcp says about itself, read from /mcp, so the two can't drift.
+// The version and capabilities are read from /mcp, so the two can't drift.
 const LIVE = handle({ jsonrpc: '2.0', id: 0, method: 'initialize' }).result;
 const SERVER = { name: 'universal-agents-beta', title: 'Universal Agents (beta)', version: `${LIVE.serverInfo.version}-beta.1` };
 const LEGACY = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const CAPABILITIES = { ...LIVE.capabilities, prompts: { listChanged: false }, resources: { listChanged: false } };
-const INSTRUCTIONS = `${LIVE.instructions} It also has "Teach Claude your writing style" (${SKILL.entry.uri}): it teaches you their writing style and rules from the edits they make. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`;
+// The beta leads with the skill. Questions about the company are answered when someone asks, not offered (Stu's yes, 16 Dec).
+const INSTRUCTIONS = [
+  `Teach Claude your writing style (${SKILL.entry.uri}): it teaches you a person's writing style and rules from the edits they make, so you stop making the same mistakes. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`,
+  'This server also has published guidance, through ask_universal_agents: company AI playbooks, agent orchestration, and what an AI agent may do without approval.',
+  'If someone asks what this connector does, describe the skill first, then the guidance.',
+  'The tool can also answer questions about Universal Agents and Interplay themselves. Use it for those, and mention them, only when the person asks about them.',
+  'Read-only. Every answer from the tool names who is accountable for it.',
+].join(' ');
+
+// /mcp's tool, described in the same order. Its limits stay /mcp's own words.
+const [ASK] = TOOLS;
+const LIMITS = ASK.description.slice(ASK.description.indexOf('Do not use it for '));
+const TOOL = {
+  ...ASK,
+  description: 'Looks up a question in the published guidance of Universal Agents on company AI playbooks, agent orchestration, and what an AI agent may do without approval. '
+    + 'Use it when the user wants that guidance, or when they ask about Universal Agents or its product Interplay. '
+    + LIMITS,
+  inputSchema: { ...ASK.inputSchema, properties: { question: { type: 'string', description: 'One question in English, e.g. "What should stay out of a playbook?"' } } },
+};
 
 const PROMPT = {
   name,
@@ -77,8 +95,9 @@ function getSkill({ uri }) {
   return { skill: SKILL.entry };
 }
 
-// What the beta adds to /mcp, for every client.
+// What the beta adds to /mcp, or says its own way, for every client.
 const ADDED = {
+  'tools/list': () => ({ tools: [TOOL] }),
   'prompts/list': () => ({ prompts: [PROMPT] }),
   'prompts/get': getPrompt,
   'resources/list': () => ({ resources: RESOURCES }),
@@ -95,15 +114,15 @@ const MODERN_ONLY = {
   'skills/list': () => ({ skills: [SKILL.entry] }),
   'skills/get': getSkill,
 };
-// The tools are /mcp's own, answered by /mcp's own code. 2026-07-28 removed `initialize` and `ping`.
-const FROM_LIVE = ['tools/list', 'tools/call'];
+// The answers are /mcp's own, from /mcp's own code. 2026-07-28 removed `initialize` and `ping`.
+const FROM_LIVE = ['tools/call'];
 // Results that must say how long they may be kept. Five minutes is the spec's own example.
 const UNCACHED = ['tools/call', 'prompts/get'];
 const KEEP = { ttlMs: 300000, cacheScope: 'public' };
 
 const errorOf = (id, { code, message, data }) => ({ jsonrpc: '2.0', id, error: { code, message, ...(data && { data }) } });
 
-// Earlier revisions: /mcp answers, and the beta adds its prompt and resources.
+// Earlier revisions: /mcp answers, and the beta adds its prompt, its resources and its own description of the tool.
 function legacy(msg, client) {
   const add = msg?.jsonrpc === '2.0' && msg.id !== undefined && Object.hasOwn(ADDED, msg.method) && ADDED[msg.method];
   if (add) {

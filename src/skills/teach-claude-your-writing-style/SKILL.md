@@ -1,5 +1,5 @@
 ---
-name: learn-from-my-edits
+name: teach-claude-your-writing-style
 description: Teach Claude your writing style and rules from the edits you make, so it stops making the same mistakes. Use it whenever someone shows you how they changed something you or another AI wrote, for example "you drafted this, I sent this instead" or "I changed it to this", even if they only ask for the next piece. Also use it when they want you to write like them, learn their style, remember a correction, or stop repeating a mistake. It names each lesson, guesses why, asks whose rule it is, and writes a short dated note they can keep.
 ---
 
