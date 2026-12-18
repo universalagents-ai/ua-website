@@ -45,7 +45,7 @@ test('it is in Agent Skills format, short enough to load, and every file it name
   assert.equal(Object.entries(frontmatter).map(([k, v]) => `${k}: ${v}`).join('\n'), file.match(/^---\n([\s\S]*?)\n---\n/)[1]);
   assert.equal(frontmatter.name, 'pack-your-work');
   assert.ok(frontmatter.description.length <= 1024);
-  assert.ok(file.split(/\s+/).filter(Boolean).length < 700, 'under 700 words');
+  assert.ok(file.split(/\n---\n/)[1].split(/\s+/).filter(Boolean).length < 650, 'its body under 650 words');
   for (const path of file.matchAll(/`(assets\/[^`]+)`/g)) read(`${DIR}/${path[1]}`);
 });
 

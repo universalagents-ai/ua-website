@@ -1,6 +1,6 @@
 ---
 name: pack-your-work
-description: Pack up how a person works, so they can bring it to another assistant, such as the one their agency or company uses. Use it when someone says "pack my work", wants to move or export their instructions, memory, projects or skills, or is switching to their team's assistant and doesn't want to start from nothing. It writes their instructions and memory word for word, finds the jobs they do again and again, writes each method they repeat as a skill with no client named, and files each client's work apart, in one Markdown file they check and then download.
+description: Get a person ready to move to a new assistant, such as Interplay or the one their agency or company is bringing in, by packing up how they work. Use it whenever someone mentions moving, switching or getting set up in another assistant or tool, asks you to bring their stuff, work, projects or skills over, asks what you know about how they work so they can take it with them, or wants to export their instructions or memory. It writes their instructions and memory word for word, finds the jobs they repeat, writes each method as a skill with no client named, and files each client's work apart, in one Markdown file they check and download.
 ---
 
 # Pack your work
