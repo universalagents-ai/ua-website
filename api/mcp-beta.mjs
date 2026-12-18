@@ -1,6 +1,7 @@
 /**
  * The beta of our MCP server, at https://universalagents.ai/mcp/beta (rewrite in vercel.json): everything /mcp does,
- * plus "Teach Claude your writing style" as a skill, as a prompt for apps that can't load skills, and its blank lesson note.
+ * plus two skills, each also a prompt for apps that can't load skills, with its blank form: "Teach Claude your writing style"
+ * (a lesson note) and "Pack your work" (a work pack).
  *
  * For invited testers: it is in no catalog, card or llms.txt. /mcp doesn't import this file.
  * A skill needs MCP revision 2026-07-28, which has no handshake: each request says who and what it is in params._meta.
@@ -18,8 +19,12 @@ const META = 'io.modelcontextprotocol/';
 const INVALID = -32602;
 
 const SKILL = loadSkill('teach-claude-your-writing-style');
-const { name, description } = SKILL.entry.frontmatter;
+const PACK = loadSkill('pack-your-work');
+const SKILLS = [SKILL, PACK];
+const FILES = SKILLS.flatMap(s => s.files);
+const { name } = SKILL.entry.frontmatter;
 const [NOTE] = SKILL.files.filter(f => f.uri.endsWith('/lesson-note.md'));
+const [FORM] = PACK.files.filter(f => f.uri.endsWith('/assets/pack.md'));
 
 // The version and capabilities are read from /mcp, so the two can't drift.
 const LIVE = handle({ jsonrpc: '2.0', id: 0, method: 'initialize' }).result;
@@ -29,8 +34,9 @@ const CAPABILITIES = { ...LIVE.capabilities, prompts: { listChanged: false }, re
 // The beta leads with the skill. Questions about the company are answered when someone asks, not offered (Stu's yes, 16 Dec).
 const INSTRUCTIONS = [
   `Teach Claude your writing style (${SKILL.entry.uri}): it teaches you a person's writing style and rules from the edits they make, so you stop making the same mistakes. Use it when they show you how they changed something an AI wrote, even if they only ask for the next piece.`,
+  `Pack your work (${PACK.entry.uri}): it packs up how a person works (their instructions, memory, the jobs they repeat, their methods as skills, and each client's work) into one file they check and bring to another assistant. Use it when they want to move or export their work, or say "pack my work".`,
   'This server also has published guidance, through ask_universal_agents: company AI playbooks, agent orchestration, and what an AI agent may do without approval.',
-  'If someone asks what this connector does, describe the skill first, then the guidance.',
+  'If someone asks what this connector does, describe the skills first, then the guidance.',
   'The tool can also answer questions about Universal Agents and Interplay themselves. Use it for those, and mention them, only when the person asks about them.',
   'Read-only. Every answer from the tool names who is accountable for it.',
 ].join(' ');
@@ -59,20 +65,45 @@ const PROMPT = {
   ],
 };
 
-const RESOURCES = SKILL.files.map(f => ({
+const PACK_PROMPT = {
+  name: PACK.entry.frontmatter.name,
+  title: 'Pack your work',
+  description: 'Pack up how you work, so you can bring it to another assistant: your instructions and memory word for word, the jobs you repeat, your methods as skills, and each client\'s work, in one file you check and download.',
+  arguments: [
+    { name: 'what', title: 'What to bring', description: 'Everything, or the projects, clients or methods to bring.', required: false },
+  ],
+};
+
+const FORMS = new Map([
+  [NOTE, { name: 'lesson-note.md', title: 'Blank lesson note', description: 'A short form for one lesson: the lesson, why, who said so, who it is for, and the date.' }],
+  [FORM, { name: 'pack.md', title: 'Blank work pack', description: 'The layout of a work pack: about me, the jobs I repeat, my methods, my clients\' work, and what was left out.' }],
+]);
+const RESOURCES = SKILLS.flatMap(s => s.files.map(f => ({
   uri: f.uri,
-  ...(f === NOTE ? { name: 'lesson-note.md', title: 'Blank lesson note', description: 'A short form for one lesson: the lesson, why, who said so, who it is for, and the date.' } : { name, description }),
+  ...(FORMS.get(f) ?? { name: s.entry.frontmatter.name, description: s.entry.frontmatter.description }),
   mimeType: 'text/markdown',
   size: f.size,
-}));
+})));
 
 class RpcError extends Error {
   constructor(code, message, { status = 200, data } = {}) { super(message); Object.assign(this, { code, status, data }); }
 }
 
+// The pack prompt carries the whole skill and the blank pack. Nothing a person pastes goes into it.
+function getPackPrompt(args) {
+  if (args?.what !== undefined && typeof args.what !== 'string') throw new RpcError(INVALID, '"what" must be text.');
+  const text = [
+    PACK.body,
+    `The blank pack, assets/pack.md:\n\n${FORM.text.trim()}`,
+    ...(args?.what?.trim() ? [`What to bring: ${args.what.trim()}`] : []),
+  ].join('\n\n');
+  return { description: PACK_PROMPT.description, messages: [{ role: 'user', content: { type: 'text', text } }] };
+}
+
 // The prompt carries the whole skill and the blank note, because the app asking for it may not load either.
 function getPrompt({ name: asked, arguments: args = {} }) {
-  if (asked !== name) throw new RpcError(INVALID, `Unknown prompt: ${asked}. Prompts: ${name}.`);
+  if (asked === PACK_PROMPT.name) return getPackPrompt(args);
+  if (asked !== name) throw new RpcError(INVALID, `Unknown prompt: ${asked}. Prompts: ${name}, ${PACK_PROMPT.name}.`);
   for (const { name: key, required } of PROMPT.arguments) {
     if (args?.[key] !== undefined && typeof args[key] !== 'string') throw new RpcError(INVALID, `"${key}" must be text.`);
     if (required && !args?.[key]?.trim()) throw new RpcError(INVALID, `"${key}" is missing or empty.`);
@@ -88,20 +119,21 @@ function getPrompt({ name: asked, arguments: args = {} }) {
 }
 
 function readResource({ uri }) {
-  const file = SKILL.files.find(f => f.uri === uri);
+  const file = FILES.find(f => f.uri === uri);
   if (!file) throw new RpcError(INVALID, 'Resource not found', { data: { uri } });
   return { contents: [{ uri, mimeType: 'text/markdown', text: file.text }] };
 }
 
 function getSkill({ uri }) {
-  if (uri !== SKILL.entry.uri) throw new RpcError(INVALID, `No skill is served at ${uri}`);
-  return { skill: SKILL.entry };
+  const skill = SKILLS.find(s => s.entry.uri === uri);
+  if (!skill) throw new RpcError(INVALID, `No skill is served at ${uri}`);
+  return { skill: skill.entry };
 }
 
 // What the beta adds to /mcp, or says its own way, for every client.
 const ADDED = {
   'tools/list': () => ({ tools: [TOOL] }),
-  'prompts/list': () => ({ prompts: [PROMPT] }),
+  'prompts/list': () => ({ prompts: [PROMPT, PACK_PROMPT] }),
   'prompts/get': getPrompt,
   'resources/list': () => ({ resources: RESOURCES }),
   'resources/templates/list': () => ({ resourceTemplates: [] }),
@@ -114,7 +146,7 @@ const MODERN_ONLY = {
     capabilities: { ...CAPABILITIES, extensions: { [EXTENSION]: {} } },
     instructions: INSTRUCTIONS,
   }),
-  'skills/list': () => ({ skills: [SKILL.entry] }),
+  'skills/list': () => ({ skills: SKILLS.map(s => s.entry) }),
   'skills/get': getSkill,
 };
 // The answers are /mcp's own, from /mcp's own code. 2026-07-28 removed `initialize` and `ping`.
@@ -181,7 +213,7 @@ const isModern = (msg, headers) => {
 // The page a person gets when they open the address: one paragraph.
 const SITE = TRUST.operator.website;
 const TITLE = 'Teach Claude your writing style (beta) · Universal Agents';
-const PARAGRAPH = `Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. This is a beta for invited testers, and it may change or stop. Show Claude something an AI wrote and the version you changed it to. It names each lesson, guesses why you made the change, asks whose rule it is, and writes a short dated note. Save that note where Claude will read it, such as your project instructions: this doesn't change Claude's memory by itself. To add it in Claude, open https://claude.ai/customize/connectors, click "+ Add", then "Add custom connector", enter ${SITE}/mcp/beta, click "Continue", choose "No sign-in", and click "Add". On a Team or Enterprise plan, an owner adds it first. We don't store or log what you paste. If you use the "Teach Claude your writing style" prompt instead of the skill, your text passes through our server to fill it in. Questions: ${TRUST.accountable.contact}.`;
+const PARAGRAPH = `Teach Claude your writing style and your rules from the edits you make, so it stops making the same mistakes. This is a beta for invited testers, and it may change or stop. Show Claude something an AI wrote and the version you changed it to. It names each lesson, guesses why you made the change, asks whose rule it is, and writes a short dated note. Save that note where Claude will read it, such as your project instructions: this doesn't change Claude's memory by itself. To add it in Claude, open https://claude.ai/customize/connectors, click "+ Add", then "Add custom connector", enter ${SITE}/mcp/beta, click "Continue", choose "No sign-in", and click "Add". On a Team or Enterprise plan, an owner adds it first. We don't store or log what you paste. If you use the "Teach Claude your writing style" prompt instead of the skill, your text passes through our server to fill it in. It also has a second skill, Pack your work: say "pack my work" and Claude writes how you work, the jobs you repeat, your methods and each client's work into one file you check and download for another assistant, such as your agency's. Your work never passes through our server. Questions: ${TRUST.accountable.contact}.`;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const linked = s => esc(s).replace(/https:\/\/[^\s,)]+[^\s,.)]/g, u => `<a href="${u}">${u}</a>`);
 const PAGE_HTML = `<!DOCTYPE html>

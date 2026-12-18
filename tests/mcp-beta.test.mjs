@@ -1,4 +1,5 @@
 // The beta server at /mcp/beta: /mcp's tools plus the "Teach Claude your writing style" skill, prompt and blank note.
+// "Pack your work", the second skill, has its own file: tests/mcp-beta-pack.test.mjs.
 // Held to the MCP Skills extension and revision 2026-07-28. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -65,7 +66,7 @@ test('every complete result says so, names the server, and the cacheable ones ca
 
 test('skills/list is a complete manifest: each file once, with the digest and size of the bytes resources/read returns', async () => {
   const { body: { result: { skills } } } = await now('skills/list');
-  assert.equal(skills.length, 1);
+  assert.deepEqual(skills.map(s => s.uri), [SKILL_URI, 'skill://pack-your-work/SKILL.md']);
   const [skill] = skills;
   assert.equal(skill.uri, SKILL_URI);
   const onDisk = readdirSync(new URL(DIR, root), { recursive: true, withFileTypes: true }).filter(f => f.isFile() && !f.name.startsWith('.')).length;
@@ -107,7 +108,7 @@ test('the skill says what the brief asks, and leaves out what it must not say', 
 
 test('the prompt of the same name carries the skill, the blank note and both texts, and asks for what is missing', async () => {
   const { prompts: [prompt, ...rest] } = (await now('prompts/list')).body.result;
-  assert.deepEqual([prompt.name, rest], ['teach-claude-your-writing-style', []]);
+  assert.deepEqual([prompt.name, rest.map(p => p.name)], ['teach-claude-your-writing-style', ['pack-your-work']]);
   assert.deepEqual(prompt.arguments.map(a => [a.name, a.required]), [['draft', true], ['edited', true], ['who', false]]);
   const get = args => now('prompts/get', { name: 'teach-claude-your-writing-style', arguments: args });
   const { messages } = (await get({ draft: 'DRAFT $& TEXT', edited: 'EDITED TEXT', who: 'Sam' })).body.result;
@@ -198,7 +199,7 @@ test('clients on earlier revisions still get a handshake, the tools, the prompt 
   assert.ok(capabilities.prompts && capabilities.resources && !capabilities.extensions);
   assert.equal(serverInfo.name, 'universal-agents-beta');
   const headers = { 'mcp-protocol-version': '2025-11-25' };
-  assert.equal((await old(beta, 'prompts/list', {}, headers)).body.result.prompts.length, 1);
+  assert.equal((await old(beta, 'prompts/list', {}, headers)).body.result.prompts.length, 2);
   assert.ok((await old(beta, 'resources/read', { uri: NOTE_URI }, headers)).body.result.contents[0].text.startsWith('# Lesson note'));
   assert.equal((await old(beta, 'resources/read', { uri: 'nope' }, headers)).body.error.code, -32602);
   assert.equal((await send(beta, { body: { jsonrpc: '2.0', method: 'notifications/initialized' } })).code, 202);
