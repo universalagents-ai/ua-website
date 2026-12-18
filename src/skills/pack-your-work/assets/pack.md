@@ -15,13 +15,27 @@ Checked by me before download. Lines marked "inferred" are the assistant's readi
 ### What you remember about me (word for word)
 
 ```text
-[exactly as stored, or "none stored"]
+[exactly as stored, or "none stored"; "as recalled, may be incomplete" if not from their export]
 ```
 
 ### How I work
 
 - [one line] · stated by me
 - [one line] · inferred, [the evidence: "in 9 chats since March"]
+
+## This project (in a project pack only)
+
+### This project's instructions (word for word)
+
+```text
+[exactly as stored, or "none"]
+```
+
+### This project's memory (word for word)
+
+```text
+[exactly as stored, or "none"]
+```
 
 ## The jobs I do again and again
 

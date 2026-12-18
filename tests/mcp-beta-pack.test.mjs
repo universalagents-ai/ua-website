@@ -45,13 +45,13 @@ test('it is in Agent Skills format, short enough to load, and every file it name
   assert.equal(Object.entries(frontmatter).map(([k, v]) => `${k}: ${v}`).join('\n'), file.match(/^---\n([\s\S]*?)\n---\n/)[1]);
   assert.equal(frontmatter.name, 'pack-your-work');
   assert.ok(frontmatter.description.length <= 1024);
-  assert.ok(file.split(/\n---\n/)[1].split(/\s+/).filter(Boolean).length < 650, 'its body under 650 words');
+  assert.ok(file.split(/\n---\n/)[1].split(/\s+/).filter(Boolean).length < 800, 'its body under 800 words');
   for (const path of file.matchAll(/`(assets\/[^`]+)`/g)) read(`${DIR}/${path[1]}`);
 });
 
 test('it keeps their words, keeps method and client apart, and carries nothing it must not', () => {
   const skill = read(`${DIR}/SKILL.md`);
-  for (const says of [/word for word, exactly as stored/, /"stated by me" or "inferred"/, /Count only what you found/, /Name no client in a method/,
+  for (const says of [/word for word, exactly as stored/, /"stated by me" or "inferred"/, /Count only what you found/, /Export memory/, /count nothing from memory alone/, /project's own instructions and memory word for word/, /pack-files\.zip/, /Name no client in a method/,
     /never a decision later reversed/, /never the contents/, /final or replaced/, /pack this project/, /strike anything/, /wait for their answer before you save/, /exactly as written/, /fenced block/,
     /Never invent/, /Never write a password, key or token/, /Leave out anything personal/, /only by its kind/, /by role/]) assert.match(skill, says);
   const form = read(`${DIR}/assets/pack.md`);
