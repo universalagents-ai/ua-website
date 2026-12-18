@@ -64,11 +64,12 @@ Checked by me before download. Lines marked "inferred" are the assistant's readi
 
 #### Sources
 
-- [document name] · [full link] · [what we took from it]
+- [document name] · lives in [SharePoint, Drive, the web…]: [full link] · [what we took from it]
+- [document name] · only here: download it and bring it · [what we took from it]
 
 #### Files made
 
-- [exact file name] · final
+- [exact file name] · final · [lives in …: full link, or only here: download it and bring it]
 - [exact file name] · replaced
 
 #### What the visuals show
